@@ -36,6 +36,9 @@ object PlayerHub {
     private val _state = MutableStateFlow(PState())
     val state: StateFlow<PState> = _state.asStateFlow()
 
+    /** Film branch only. */
+    fun film(s: PState) { handler.removeCallbacks(ticker); _state.value = s }
+
     private var controller: MediaController? = null
     private var started = false
     private var rounds = 1

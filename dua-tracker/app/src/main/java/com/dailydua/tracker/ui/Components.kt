@@ -414,12 +414,12 @@ fun GlassBackground(hold: Boolean = false, content: @Composable BoxScope.() -> U
     Box(
         Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(bgTop, bgMid, bgBot))),
+            .background(Film.matte?.let { androidx.compose.ui.graphics.SolidColor(it) } ?: Brush.verticalGradient(listOf(bgTop, bgMid, bgBot))),
     ) {
         // Own layer: the moving background redraws without re-drawing the screens on top, and vice versa.
         // It is kept as a finished picture, so frames where it does not change cost almost nothing.
         Canvas(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }) {
-            if (!style.waves) return@Canvas
+            if (!style.waves || Film.matte != null) return@Canvas
             // With animations off, one still moment is drawn.
             val ms = if (reduceMotion) 31000L else clock
             val voice = if (reduceMotion) 0f else AudioLevel.level * playGain
@@ -896,3 +896,6 @@ fun RepeatButton(modifier: Modifier = Modifier, alwaysLabel: Boolean = false) {
         }
     }
 }
+
+/** Film branch only: a flat colour behind the app, so its screens can be cut out for the promo video. */
+object Film { var matte by mutableStateOf<Color?>(null) }
