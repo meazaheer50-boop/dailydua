@@ -207,6 +207,28 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
         if (bar) part(n, Rect(0f, cuts.last(), 1080f, 2400f))
     }
     val pageInk get() = page32
+    // ---- the Settings screen as one long page. [sc] is how far it is scrolled; [q] 0..1 lets the saved reminder in.
+    val row0 = 2073f; val rowH = 176f
+    fun page(n: String, sc: Float, q: Float = 1f, a: Float = 1f) {
+        if (a <= 0f) return; val im = pic(n)
+        fun band(y0: Float, y1: Float, dy: Float) { val o = IntOffset(0, y0.roundToInt()); val z = IntSize(1080, (y1 - y0).roundToInt()); translate(0f, dy) { drawImage(im, o, z, o, z, alpha = cl(a), filterQuality = FilterQuality.Medium) } }
+        band(0f, 130f, 0f)
+        clipRect(0f, 130f, 1080f, 2115f) {
+            if (q >= 1f) band(maxOf(0f, floor(sc) + 128f), minOf(4925f, floor(sc) + 2118f), -sc)
+            else { clipRect(0f, -sc, 1080f, row0 + rowH * q - sc) { band(0f, row0 + rowH, -sc) }; band(row0 + rowH, 4925f, -sc - rowH * (1 - q)) }
+        }
+        band(4930f, 5200f, -2800f)
+    }
+    /** A flick: the page follows the finger for the first part, then runs on and slows down. */
+    val flickEnd = .35f
+    fun flick(x: Float): Float { val k = cl(x); val p = flickEnd; val v = 1 / (p / 2 + (1 - p) / 3); return if (k < p) v * k * k / (2 * p) else 1 - v * (1 - p) / 3 * ((1 - k) / (1 - p)).pow(3) }
+    /** The finger of a flick. It comes over from [from], or fades in where it starts. */
+    fun flickFinger(at: Float, d: Float, start: Offset, dist: Float, from: Pair<Float, Offset>? = null) {
+        val t0 = from?.first ?: (at - .2f); val up = at + d * flickEnd; if (t < t0 || t > up + .18f) return
+        val a = (if (from == null) cl((t - t0) / .15f) else 1f) * (1 - cl((t - up) / .18f)); val go = ease((t - t0) / (at - t0)); val s0 = from?.second ?: start
+        val pos = s0 + (start - s0) * go - Offset(0f, dist * flick((t - at) / d)); val pr = 1 - .12f * ease((t - at + .1f) / .1f)
+        drawCircle(Color.Black.copy(alpha = .28f * a), 58f * pr, pos + Offset(0f, 10f)); drawCircle(Color.White.copy(alpha = .84f * a), 52f * pr, pos); drawCircle(Color(0xFF0A6B57).copy(alpha = .5f * a), 52f * pr, pos, style = Stroke(5f))
+    }
     val todayCuts = listOf(126f, 400f, 890f, 1065f, 1245f, 1336f, 1577f, 1814f, 2050f, 2131f); val setCuts = listOf(126f, 418f, 1620f, 2131f)
     val card = Rect(42f, 1356f, 1038f, 1561f)
     /** The highlight in the tab bar slides from Today to Settings, stretching like a drop. */
@@ -248,6 +270,7 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
     fun draw() {
         val a0 = f(9.4f); val aSheet = f(13.25f); val aListen = f(16.68f); val aRead = f(21.5f); val aCount = f(26.55f); val aOff = f(30.5f); val aYours = f(32.62f)
         val aSet = f(34.45f); val aBg = f(37.1f); val aWall = f(38.5f); val aFull = f(41.0f); val aLight = f(41.7f); val aRem = f(43.75f); val aText = f(48.6f); val aSaved = f(53.6f); val aEnd = f(58.45f)
+        val scRem = 1400f; val scD = .8f; val sc1 = f(43.0f) + .48f; val sc2 = aText + .02f; val aRem1 = sc1
         val bob = sin(t * 1.1f) * 7
 
         when {
@@ -401,8 +424,8 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
                 val rise = (1 - out((t - aFull + .05f) / .6f)) * 1700
                 phone(Cam(W / 2, 1168f + bob + rise, 660f * (if (i == 0) 1f else 1 + .05f * (1 - out((t - aFull - i * d) / .4f))))) { bg(id); ui("today_done3") }
             }
-            // 10. Light and dark
-            t < aRem -> {
+            // 10-12. Settings: one screen that scrolls from Theme to Reminders to Reading
+            t < aRem1 -> {
                 val on = f(41.98f); val back = f(43.0f); val k = ease((t - on) / .55f); val b = ease((t - back) / .55f); val r0 = 2300f
                 ground("moon"); val lt = { ground("moon", dark = false, dim = .20f) }
                 val c0 = Offset(W / 2, 1168f)
@@ -412,18 +435,19 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
                 phone(Cam(W / 2, 1168f + bob, 660f), dark = !lit) { bg("moon"); scr("settings_d", 1f, Press(Rect(396f, 1427f, 685f, 1542f), 57f, on - .05f, .05f), Press(Rect(694f, 1427f, 983f, 1542f), 57f, back - .05f, .05f))
                     if (k > 0 && b < 1) clipPath(Path().apply { fillType = PathFillType.EvenOdd; val c1 = Offset(540f, 1420f); addOval(Rect(c1, 2700f * k)); if (b > 0) addOval(Rect(c1, 2700f * b)) }) { bg("moon", dark = false); ui("settings_l")
                         clipPath(Path().apply { addRoundRect(RoundRect(Rect(766f, 893f, 963f, 1232f), CornerRadius(45f))) }) { backdrop("moon", "emerald", false, 766f, 893f, 197f, 998f, 1717f, 7f) } }
-                    finger(on - .05f to Offset(540f, 1485f), back - .05f to Offset(840f, 1485f)) }
+                    if (t < back + .2f) finger(on - .05f to Offset(540f, 1485f), back - .05f to Offset(840f, 1485f)) else flickFinger(sc1, scD, Offset(700f, 1560f), scRem, back + .2f to Offset(840f, 1485f)) }
             }
-            // 11. Reminders
             t < aText -> {
-                ground("minarets")
+                ground("moon"); val back = f(43.0f); val sc = scRem * flick((t - sc1) / scD)
+                head("Go dark", 168f, back + .22f, aRem - .15f, 104f)
                 val z = ease((t - f(44.2f)) / .6f) * (1 - ease((t - f(48.0f)) / .45f))
                 val mm = ease((t - f(44.93f) - .02f) / .32f) * (1 - ease((t - f(45.5f) - .18f) / .38f))
                 phone(Cam(W / 2, mix(1168f, 1330f, z) + bob - 370f * mm, mix(660f, 880f, z))) {
-                    bg("minarets"); val add = f(44.12f); val op = add + .08f; val sv = f(47.95f); val cl0 = sv + .1f; val dlg = Rect(118f, 521f, 962f, 1937f)
+                    bg("moon"); val add = f(44.12f); val op = add + .08f; val sv = f(47.95f); val cl0 = sv + .1f; val dlg = Rect(118f, 521f, 962f, 1937f)
                     val opens = Rect(183f, 1539f, 897f, 1689f); val menu = Rect(183f, 1505f, 917f, 2334f); val mo = f(44.93f); val mc = f(45.5f); val hr = f(46.05f); val sa = f(47.1f); val su = f(47.38f)
                     val k = if (t < cl0) (t - op) / .34f else 1 - (t - cl0) / .16f
-                    if (t < cl0) scr("settings_rem", 1f, Press(Rect(70f, 1986f, 760f, 2112f), 40f, add, .05f)) else live(.3f, listOf(0f to "settings_rem", cl0 + .02f to "rem_saved"))
+                    val q = ease((t - cl0 - .06f) / .34f); val row = Rect(70f, 2092f - sc, 760f, 2218f - sc); val sw = maxOf(0f, swell(add))
+                    if (sw > .001f) { hole(rr(row, 40f)) { page("tall_settings", sc, q) }; scale(1 + .05f * sw, 1 + .022f * sw, row.center) { clipPath(rr(row, 40f)) { page("tall_settings", sc, q); drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = .42f * sw), Color.Transparent), row.center, 345f), 345f, row.center) } } } else page("tall_settings", sc, q)
                     if (k > 0f) { drawRect(Color.Black.copy(alpha = .60f * ease(k)), size = Size(1080f, 2400f)); val z = if (t < cl0) .82f + .18f * snap((t - op) * 1.25f) else mix(.9f, 1f, cl(k))
                         layer(cl(k * 2f)) { scale(z, z, dlg.center) { clipPath(rr(dlg, 74f)) {
                             val hour = Rect(366f, 1034f, 502f, 1140f); val up = Press(Rect(373f, 890f, 499f, 1016f), 63f, hr, .10f); val typed = cl((t - f(44.5f)) / .34f)
@@ -440,21 +464,16 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
                         val m = if (t < mc) (t - mo - .06f) / .22f else 1 - (t - mc - .1f) / .13f
                         if (m > 0f) { val u = if (t < mc) out(m) else cl(m); layer(cl(m * 2.5f)) { scale(mix(.86f, 1f, u), mix(.72f, 1f, u), Offset(menu.center.x, menu.top)) { shadow(menu.left, menu.top + 10, menu.right, menu.bottom + 10, 12f, .4f, 18f); clipPath(rr(menu, 12f)) { part("rem_4", menu); val g = cl((t - mc + .08f) / .08f); drawRect(mint.copy(alpha = .16f * g), Offset(menu.left, 2150f), Size(menu.width, 124f)) } } } }
                     }
-                    finger(add to Offset(330f, 2050f), mo to Offset(520f, 1614f), mc to Offset(480f, 2210f), hr to Offset(436f, 953f), hr + .2f to Offset(436f, 953f), hr + .4f to Offset(436f, 953f), sa to Offset(744f, 1450f), su to Offset(847f, 1450f), sv to Offset(820f, 1814f))
+                    flickFinger(sc1, scD, Offset(700f, 1560f), scRem, back + .2f to Offset(840f, 1485f)); finger(add to Offset(330f, 756f), mo to Offset(520f, 1614f), mc to Offset(480f, 2210f), hr to Offset(436f, 953f), hr + .2f to Offset(436f, 953f), hr + .4f to Offset(436f, 953f), sa to Offset(744f, 1450f), su to Offset(847f, 1450f), sv to Offset(820f, 1814f))
                 }
                 veil(z); head("Set your reminders", 168f, aRem + .05f, aText - .2f, 84f)
             }
-            // 12. Reading settings, with the live preview
             t < aSaved -> {
-                ground("mihrab"); head("Read it your way", 168f, aText + .05f, aSaved - .2f, 90f)
+                ground("moon"); head("Read it your way", 168f, aText + .05f, aSaved - .2f, 90f)
                 val z = ease((t - f(48.9f)) / .6f)
                 phone(Cam(W / 2, mix(1168f, 1185f, z) + bob, mix(660f, 700f, z))) {
-                    bg("mihrab"); val top = 2848f
+                    bg("moon"); val top = 2848f; val sc = mix(scRem, 2718f, flick((t - sc2) / scD))
                     val st = listOf(0f to "tall_settings", f(49.55f) to "tall_a40", f(50.65f) to "tall_notrans", f(51.8f) to "tall_nomeaning"); val i = st.indexOfLast { t >= it.first }; val k = ease((t - st[i].first) / .22f)
-                    fun part(n: String, a: Float) {
-                        if (a <= 0) return; val im = pic(n); fun p(sy: Int, h: Int, dy: Int) = drawImage(im, IntOffset(0, sy), IntSize(1080, h), IntOffset(0, dy), IntSize(1080, h), alpha = a, filterQuality = FilterQuality.Medium)
-                        p(0, 130, 0); p(top.toInt(), 1985, 130); p(4930, 270, 2130)
-                    }
                     val ddy = 130f - top; val big = f(49.55f)
                     fun moving() {
                         // Medium to Large: the highlight slides, and the preview grows
@@ -464,8 +483,8 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
                         for ((at, y) in listOf(f(50.65f) to 3124.5f, f(51.8f) to 3300.5f)) if (t in at - .02f..at + .30f) { val q = out((t - at) / .26f); val yy = y + ddy
                             drawRoundRect(lerp(Color(0xFF1B5A48), Color(0xFF3A4C46), q), Offset(859f, yy - 42), Size(137f, 84f), CornerRadius(42f)); drawCircle(lerp(mint, Color(0xFF93A8A0), q), 31.5f * (1 - .12f * sin(q * PI.toFloat())), Offset(mix(953.5f, 901f, q), yy)) }
                     }
-                    if (i > 0 && k < 1) { part(st[i - 1].second, 1 - k * k); part(st[i].second, 1 - (1 - k) * (1 - k)) } else part(st[i].second, 1f); moving()
-                    val dy = 130f - top; finger(f(49.5f) to Offset(880f, 2922f + dy), f(50.6f) to Offset(905f, 3126f + dy), f(51.75f) to Offset(905f, 3303f + dy))
+                    if (i > 0 && k < 1) { page(st[i - 1].second, sc, a = 1 - k * k); page(st[i].second, sc, a = 1 - (1 - k) * (1 - k)) } else page(st[i].second, sc); moving()
+                    val dy = 130f - top; flickFinger(sc2, scD, Offset(700f, 1500f), 2718f - scRem); finger(f(49.5f) to Offset(880f, 2922f + dy), f(50.6f) to Offset(905f, 3126f + dy), f(51.75f) to Offset(905f, 3303f + dy))
                 }
             }
             // 13. What stays saved
@@ -488,7 +507,7 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
             }
         }
         // cut flashes stay soft: a short dip between chapters
-        for (c in listOf(aListen, aRead, aCount, aSet, aRem, aText, aSaved, aEnd)) { val d = abs(t - c); if (d < .12f) drawRect(deep.copy(alpha = .55f * (1 - d / .12f))) }
+        for (c in listOf(aListen, aRead, aCount, aSet, aSaved, aEnd)) { val d = abs(t - c); if (d < .12f) drawRect(deep.copy(alpha = .55f * (1 - d / .12f))) }
         if (t < .3f) drawRect(deep.copy(alpha = 1 - t / .3f)); if (t > DUR - .5f) drawRect(deep.copy(alpha = cl((t - DUR + .5f) / .45f)))
     }
 }
