@@ -15,9 +15,9 @@ import com.dailydua.tracker.ui.theme.*
 import kotlin.math.*
 
 const val W = 1080f; const val H = 1920f; const val DEN = 2.625f
-const val DUR = 70.1f
+const val DUR = 69.2f
 /** Voice time to film time: the pauses added between sections. Must match cut.py. */
-fun f(v: Float) = v + when { v < 1.55f -> 0.6f; v < 32.5f -> 1.5f; v < 41.65f -> 2.7f; v < 43.7f -> 4.2f; v < 58.4f -> 4.5f; else -> 5.1f }
+fun f(v: Float) = v + when { v < 1.55f -> 0.6f; v < 32.5f -> 1.5f; v < 41.65f -> 1.75f; v < 43.7f -> 3.25f; v < 58.4f -> 3.55f; else -> 4.15f }
 
 fun cl(x: Float) = x.coerceIn(0f, 1f)
 fun ease(x: Float): Float { val k = cl(x); return if (k < .5f) 4 * k * k * k else 1 - (-2 * k + 2).pow(3) / 2 }
@@ -326,19 +326,19 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
             t < aYours -> {
                 ground("tasbih")
                 val n = ((t - f(27.85f)) / .27f).let { if (it < 0) 0 else floor(it).toInt() + 1 }.coerceAtMost(if (t < aOff) 9 else 9)
-                val z = ease((t - f(27.2f)) / .7f) * (1 - ease((t - aOff + .5f) / .6f)); val wake = f(32.45f); val dark = listOf(f(31.0f), f(31.4f), f(31.8f)); val pulse = dark.maxOf { exp(-((t - it) / .075f).pow(2)) }
+                val z = ease((t - f(27.2f)) / .7f) * (1 - ease((t - aOff + .5f) / .6f)); val wake = f(32.06f); val leave = ((t - aYours + .36f) / .36f).coerceIn(0f, 1f).pow(3); val dark = listOf(f(30.95f), f(31.3f), f(31.65f)); val pulse = dark.maxOf { exp(-((t - it) / .075f).pow(2)) }
                 val off = ease((t - aOff - .08f) / .2f) * (1 - ease((t - wake) / .22f))
                 val vol = t > f(29.05f) && t < aOff - .15f; val shake = if (off > .9f) sin(t * 95) * 2.4f * pulse else 0f
-                val cam = Cam(W / 2 - 60 * z + shake, mix(1168f, 860f, z) + bob, mix(660f, 880f, z))
+                val cam = Cam(W / 2 - 60 * z + shake, mix(1168f, 860f, z) + bob + 1750f * leave, mix(660f, 880f, z))
                 phone(cam) {
-                    bg("tasbih"); val m = if (t > wake) 12 else n; val at0 = aCount + .1f; val ring = Rect(88f, 1861f, 302f, 2075f)
+                    bg("tasbih"); val m = if (t > wake) (10 + ((t - wake - .06f) / .1f).toInt()).coerceIn(10, 12) else n; val at0 = aCount + .1f; val ring = Rect(88f, 1861f, 302f, 2075f)
                     if (t < at0 + .47f) sheet("count_00", { val y = 2658f; part("tall_today", Rect(0f, 0f, 1080f, 126f)); clipRect(0f, 126f, 1080f, 2131f) { part("tall_today", Rect(0f, y, 1080f, y + 2005f), dy = 126f - y) }; part("today_d", Rect(0f, 2131f, 1080f, 2400f)) }, 815f, at0)
-                    else { val last = if (m in 1..9) f(27.85f) + (m - 1) * .27f else if (m == 12) wake + .18f else -9f; scr("count_%02d".format(m), 1f, Press(ring, 107f, last + .02f, if (m <= 5) .13f else .08f)) }
+                    else { val last = if (m in 1..9) f(27.85f) + (m - 1) * .27f else if (m >= 10) wake + .28f else -9f; scr("count_%02d".format(m), 1f, Press(ring, 107f, last + .02f, if (m <= 5) .13f else .08f)) }
                     if (t < f(29.05f)) for (i in 0 until 5) { val at = f(27.85f) + i * .27f; if (abs(t - at) < .3f) { val d = t - at; if (d > 0) drawCircle(Color.White.copy(alpha = .5f * (1 - d / .3f)), 70f + 120f * d / .3f, Offset(195f, 1968f), style = Stroke(8f)) } }
                     if (t < f(29.05f) && t > f(27.5f)) { val b = abs(sin((t - f(27.85f)) / .27f * PI.toFloat())); drawCircle(Color.White.copy(alpha = .8f), 48f + 10f * b, Offset(195f, 1968f)) ; drawCircle(Color(0xFF0A6B57), 48f + 10f * b, Offset(195f, 1968f), style = Stroke(5f)) }
                     if (off > 0) drawRect(Color.Black.copy(alpha = off), size = Size(1080f, 2400f))
                 }
-                veil(z); head("Count your zikr", 168f, aCount + .05f, aOff - .25f); head("Even with the screen off", 168f, aOff, aYours - .2f, 76f)
+                veil(z); head("Count your zikr", 168f, aCount + .05f, aOff - .25f); head("Even with the screen off", 168f, aOff, aYours - .24f, 76f)
                 // the volume key, pressed
                 if (vol || (off > .5f && t > dark[0] - .15f && t < dark[2] + .3f)) { val k = cam.w / 1080; val b = if (vol) abs(sin((t - f(27.85f)) / .27f * PI.toFloat())) else pulse; val x = cam.cx + cam.w / 2 + 24 * k; val y = cam.cy - 1200 * k + 830 * k
                     drawRoundRect(gold, Offset(x - 2 - 5 * b, y - 72 * k), Size(14 * k, 144 * k), CornerRadius(7 * k))
