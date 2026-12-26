@@ -1,7 +1,7 @@
 import numpy as np,soundfile as sf,subprocess
-SR=48000;DUR=69.4
+SR=48000;DUR=70.1
 v,_=sf.read('audio/voice.wav',dtype='float32')
-off=lambda x:.6 if x<1.55 else 1.5 if x<32.5 else 2.0 if x<41.65 else 3.5 if x<43.7 else 3.8 if x<58.4 else 4.4
+off=lambda x:.6 if x<1.55 else 1.5 if x<32.5 else 2.7 if x<41.65 else 4.2 if x<43.7 else 4.5 if x<58.4 else 5.1
 f=lambda x:x+off(x)
 out=np.zeros(int(DUR*SR),np.float32);b=[0,1.55,32.5,41.65,43.7,58.4,len(v)/SR]
 for a,c in zip(b,b[1:]):
@@ -15,7 +15,7 @@ def grab(t,pre,post):
 B={'tap':grab(21.45,.08,.3),'pop':grab(15.05,.25,.55),'glide':grab(8.65,.4,.7),'cloth':grab(3.62,.3,.5),'tick':grab(18.8,.03,.1),'swell':grab(35.7,1.0,.5)}
 C=[('glide',f(7.25),-24),('tap',f(13.17),-20),('pop',f(13.35),-25),('tap',f(16.45),-21),('tap',f(16.68)+.32,-21),('tap',f(18.02),-18),('tap',f(34.45)+.42,-21)]
 C+=[('cloth',f(22.75),-23),('cloth',f(23.65),-23),('tap',f(25.28),-21),('tap',f(25.78),-21)]
-C+=[('tap',f(27.85)+i*.27,-22) for i in range(5)]+[('tick',f(27.85)+i*.27,-26) for i in range(5,9)]
+C+=[('tap',f(27.85)+i*.27,-22) for i in range(5)]+[('tick',f(27.85)+i*.27,-26) for i in range(5,9)]+[('tick',f(x),-22) for x in (31.0,31.4,31.8)]
 C+=[('swell',f(32.62),-20),('pop',f(33.6),-20)]
 C+=[('tap',f(x),-22) for x in (35.65,36.0,36.35,36.7,37.55,37.95,38.3)]
 C+=[('pop',f(38.62),-20),('glide',f(40.6),-20)]+[('tick',f(41.0)+i*(f(41.7)-f(41.0))/4,-24) for i in (1,2,3)]
