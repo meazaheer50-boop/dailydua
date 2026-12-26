@@ -200,11 +200,6 @@ fun DuaApp(vm: DuaViewModel = duaViewModel(), launchDuaId: String? = null, onLau
                                 if (targetTab !in enteredTabs) enteredTabs.add(targetTab)
                             }
                         }
-                        // While it slides and fades, the page is one finished picture and not dozens of glass cards.
-                        val sliding = transition.isRunning
-                        Box(Modifier.fillMaxSize().graphicsLayer {
-                            compositingStrategy = if (sliding) androidx.compose.ui.graphics.CompositingStrategy.Offscreen else androidx.compose.ui.graphics.CompositingStrategy.Auto
-                        }) {
                         androidx.compose.runtime.CompositionLocalProvider(LocalEntrance provides !settled) {
                         when (targetTab) {
                             0 -> TodayScreen(ui, onOpen = { openId = it.id }, onFavorite = vm::toggleFavorite)
@@ -212,7 +207,6 @@ fun DuaApp(vm: DuaViewModel = duaViewModel(), launchDuaId: String? = null, onLau
                             2 -> FavoritesScreen(ui, onOpen = { openId = it.id }, onFavorite = vm::toggleFavorite)
                             3 -> PlaylistScreen(ui, vm, onOpen = { openId = it.id })
                             else -> SettingsScreen(ui, vm)
-                        }
                         }
                         }
                     }

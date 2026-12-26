@@ -110,3 +110,4 @@ sharing a dua as a picture, qibla.
 - Removed Veil and Contour (do not bring back). Added Classic crescent (`hilal0`, the first Crescent) and Plain (nothing drawn). The waves in both Crescents must move without the player.
 - He noticed that navigation had become less smooth. The background is now kept as a finished picture (offscreen layer), stands still while screens change or a reader covers it (`GlassBackground(hold)`), and moves at half rate on 90/120 Hz. A glass surface has one animation, not five. Settings previews are drawn once, after the page has slid in.
 - `dua-perf.yml` measures tab switching against an older commit; run it before and after anything that touches the glass or the background.
+- Tried and measured slower: drawing the sliding tab as one offscreen picture. Do not add it back.
