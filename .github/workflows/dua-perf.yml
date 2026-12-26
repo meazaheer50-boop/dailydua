@@ -12,12 +12,13 @@ permissions:
   contents: write
 
 env:
-  BEFORE: 9393f3c
+  # Compared in this order, twice over: older versions first, this commit last.
+  OLDER: 9393f3c 7f4cbc2
 
 jobs:
   perf:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,11 +32,17 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Build both versions
+      - name: Build every version
         run: |
-          (cd dua-tracker && gradle :app:assembleDebug -q --console=plain) && cp dua-tracker/app/build/outputs/apk/debug/app-debug.apk after.apk
-          git worktree add ../before "$BEFORE"
-          (cd ../before/dua-tracker && gradle :app:assembleDebug -q --console=plain) && cp ../before/dua-tracker/app/build/outputs/apk/debug/app-debug.apk before.apk
+          (cd dua-tracker && gradle :app:assembleDebug -q --console=plain) && cp dua-tracker/app/build/outputs/apk/debug/app-debug.apk 9_now.apk
+          n=1
+          for c in $OLDER; do
+            git worktree add ../old "$c"
+            (cd ../old/dua-tracker && gradle :app:assembleDebug -q --console=plain) && cp ../old/dua-tracker/app/build/outputs/apk/debug/app-debug.apk "${n}_$c.apk"
+            git worktree remove --force ../old
+            n=$((n + 1))
+          done
+          ls -l ./*.apk
       - name: Measure
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -49,10 +56,7 @@ jobs:
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none
           working-directory: dua-tracker
           script: |
-            sh tools/perf.sh ../before.apk before 2>&1 | tee ../perf.txt
-            sh tools/perf.sh ../after.apk after 2>&1 | tee -a ../perf.txt
-            sh tools/perf.sh ../before.apk before2 2>&1 | tee -a ../perf.txt
-            sh tools/perf.sh ../after.apk after2 2>&1 | tee -a ../perf.txt
+            for pass in a b; do for f in ../*.apk; do sh tools/perf.sh "$f" "$(basename "$f" .apk)$pass" 2>&1 | tee -a ../perf.txt; done; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
