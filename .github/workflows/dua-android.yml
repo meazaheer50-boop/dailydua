@@ -3,6 +3,8 @@ name: Build Dua Tracker APK
 on:
   workflow_dispatch:
   push:
+    # Only this branch may publish the app people download.
+    branches: [dua-tracker]
     paths:
       - 'dua-tracker/**'
       - '.github/workflows/dua-android.yml'
