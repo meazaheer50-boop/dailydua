@@ -545,7 +545,7 @@ class Backdrop(
         orb(cream.a(0.4f * g), mx + r * 1.05f, my - r * 0.35f, r * 0.8f)
         sparkle(mx + r * 1.05f, my - r * 0.35f, r * (0.20f + 0.07f * g), if (dark) Color.White else gold)
         // The hills roll like slow waves, each against the one behind it.
-        hill(h * (0.71f + 0.010f * dA), h * 0.034f, 0.55f, 1.1f, 0.4f, 2f, if (dark) lerp(style.b, Color.Black, 0.62f).a(0.62f) else shade.a(0.13f), crest.x(1.3f), 0.4f, 0.8f)
+        hill(h * (0.71f + 0.010f * dA), h * 0.034f, 0.55f, 1.1f, 0.4f, 2f, if (dark) lerp(lerp(style.a, style.b, 0.45f), Color.Black, 0.70f).a(0.62f) else shade.a(0.13f), crest.x(1.3f), 0.4f, 0.8f)
         hill(h * (0.80f + 0.010f * dB), h * 0.036f, 0.70f, 1.4f, 2.6f, -2f, if (dark) lerp(style.a, Color.Black, 0.62f).a(0.72f) else shade.a(0.17f), crest.x(1.3f), 0.4f, 0.8f)
         hill(h * (0.90f + 0.008f * dA), h * 0.028f, 0.90f, 1.7f, 4.4f, 2f, if (dark) lerp(style.a, Color.Black, 0.45f).a(0.80f) else shade.a(0.22f), crest.x(1.2f), 0.4f, 0.8f)
     }

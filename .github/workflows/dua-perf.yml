@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 env:
-  BEFORE: 97d9d46762fa2328bf88437c630725d5aff6b920
+  BEFORE: 9393f3c
 
 jobs:
   perf:
