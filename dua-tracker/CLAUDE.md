@@ -1,5 +1,7 @@
 # Daily Dua: context for the next chat
 
+**The app is called Tamam (تمام, "complete") since version 1.6 (27 Dec 2026).** The name under the icon is in Arabic; English sentences say "Tamam". The package `com.dailydua.tracker`, the signing key, `DailyDua.apk`, the download link and the `Documents/DailyDua` backup folder keep their old names on purpose, so people's data and updates carry on. Icon: a gold crescent with the word in it, the two dots of the ta drawn as stars (Zaheer's choice; keep the letters readable as ta, meem, alif, meem). Not renamed yet: the download page, the intro video, the iPhone app and its icon.
+
 Read this before changing anything. Last updated 25 Dec 2026.
 
 ## The project

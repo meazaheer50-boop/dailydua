@@ -578,7 +578,9 @@ class ScreenTour {
             val bmp = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888)
             pm.getApplicationIcon(info).apply { setBounds(0, 0, 512, 512); draw(android.graphics.Canvas(bmp)) }
             val dir = File(inst.targetContext.getExternalFilesDir(null), "shots").apply { mkdirs() }
-            FileOutputStream(File(dir, "29_app_icon.png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            val f = File(dir, "29_app_icon.png")
+            FileOutputStream(f).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            shell("cp ${f.absolutePath} /data/local/tmp/shots/29_app_icon.png")
         }
     }
 }
