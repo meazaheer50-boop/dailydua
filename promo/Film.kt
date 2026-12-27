@@ -15,9 +15,11 @@ import com.dailydua.tracker.ui.theme.*
 import kotlin.math.*
 
 const val W = 1080f; const val H = 1920f; const val DEN = 2.625f
-const val DUR = 69.2f
+/** Time added in the opening (none now), and for the prayer times scene. */
+const val NEWL = 0f; const val PRAY = 4.6f
+const val DUR = 69.2f + NEWL + .5f + PRAY
 /** Voice time to film time: the pauses added between sections. Must match cut.py. */
-fun f(v: Float) = v + when { v < 1.55f -> 0.6f; v < 32.5f -> 1.5f; v < 41.65f -> 1.75f; v < 43.7f -> 3.25f; v < 58.4f -> 3.55f; else -> 4.15f }
+fun f(v: Float) = v + when { v < 1.55f -> 0.6f; v < 3.3f -> 1.5f; v < 16.5f -> 1.5f + NEWL; v < 32.5f -> 1.5f + NEWL + PRAY; v < 41.65f -> 1.75f + NEWL + PRAY; v < 43.7f -> 3.25f + NEWL + PRAY; v < 58.4f -> 3.55f + NEWL + PRAY; else -> 4.15f + NEWL + PRAY }
 
 fun cl(x: Float) = x.coerceIn(0f, 1f)
 fun ease(x: Float): Float { val k = cl(x); return if (k < .5f) 4 * k * k * k else 1 - (-2 * k + 2).pow(3) / 2 }
@@ -152,16 +154,21 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
         if (k <= 0) return; val z = size * k; val l = cx - z / 2; val tp = cy - z / 2
         shadow(l, tp + 22, l + z, tp + z + 22, z * .235f, .45f, 26f)
         clipPath(Path().apply { addRoundRect(RoundRect(Rect(l, tp, l + z, tp + z), CornerRadius(z * .235f))) }) {
-            drawRect(Brush.linearGradient(listOf(Color(0xFF14967C), Color(0xFF053B30)), Offset(l - z * .25f, tp - z * .25f), Offset(l + z * .65f, tp + z * 1.25f)), Offset(l, tp), Size(z, z))
-            drawRect(Brush.radialGradient(listOf(Color(0x47FFFFFF), Color(0x00FFFFFF)), Offset(cx, tp + z * .39f), z * .66f), Offset(l, tp), Size(z, z))
-            // the launcher shows the middle 72 of the icon's 108 units
-            val u = z / 72f; translate(l - 18 * u, tp - 18 * u) { scale(u, u, Offset.Zero) {
-                val gr = Brush.verticalGradient(listOf(Color(0xFFFFE08A), Color(0xFFE9A817)), 30f, 78f)
-                fun p(d: String) = PathParser().parsePathString(d).toPath()
-                drawPath(p("M33,78 L33,51 A21,21 0 0 1 75,51 L75,78"), gr, style = Stroke(2.6f, cap = StrokeCap.Round, join = StrokeJoin.Round))
-                drawPath(p("M38.5,78 L38.5,52 A15.5,15.5 0 0 1 69.5,52 L69.5,78"), Color(0x73FFFFFF), style = Stroke(1.3f, cap = StrokeCap.Round))
-                drawPath(p("M55.99,40.69 A10.5,10.5 0 1 0 63.26,55.96 A8.6,8.6 0 1 1 55.99,40.69 Z"), gr)
-                drawPath(p("M64.5,38.8 Q64.5,42 67.7,42 Q64.5,42 64.5,45.2 Q64.5,42 61.3,42 Q64.5,42 64.5,38.8 Z"), Color(0xFFFFF3C4))
+            drawRect(Brush.verticalGradient(listOf(Color(0xFF0F8A74), Color(0xFF03302A)), tp, tp + z), Offset(l, tp), Size(z, z))
+            drawRect(Brush.radialGradient(listOf(Color(0x6158E0C4), Color(0x0058E0C4)), Offset(l + z * .58f, tp + z * .40f), z * .56f), Offset(l, tp), Size(z, z))
+            // the same shapes as the launcher icon, on a square of 100 units
+            val u = z / 100f; translate(l, tp) { scale(u, u, Offset.Zero) {
+                fun p(d: String, eo: Boolean = false) = PathParser().parsePathString(d).toPath().apply { if (eo) fillType = PathFillType.EvenOdd }
+                rotate(32f, Offset(48f, 52f)) { drawPath(p("M15.86,29.91A39,39 0 1 0 80.14,29.91A34,34 0 1 1 15.86,29.91Z"), Brush.linearGradient(0f to Color(0xFFFFE9A0), .45f to Color(0xFFFFC63F), 1f to Color(0xFFE08E12), start = Offset(20f, 16f), end = Offset(70f, 92f))) }
+                rotate(14f, Offset(48f, 52f)) { drawPath(p("M11.73,53.95A36.27,36.27 0 0 0 59.70,86.32"), Color(0xCCFFF6D6), style = Stroke(1.1f, cap = StrokeCap.Round)) }
+                translate(-6.2f, -8f) { scale(1.06f, 1.06f, Offset.Zero) {
+                    val gr = Brush.verticalGradient(listOf(Color.White, Color(0xFFFFF1CC)), 28f, 66f)
+                    drawPath(p("M49.72,31.49L54.65,30.39V53.67H60V58.61H51.1Q49.72,58.61 49.72,57.4Z M71,53.67H76.16V47.71L81.1,46.62V57.4Q81.1,58.61 79.7,58.61H71ZM61.800000000000004,50.4Q64.7,48.8 65.4,45.8Q66.10000000000001,48.8 69.0,50.4ZM38.0,50.4Q40.9,48.8 41.6,45.8Q42.300000000000004,48.8 45.2,50.4Z"), gr)
+                    drawPath(p("M58.7,55.4A6.7,6.7 0 1 1 72.10000000000001,55.4A6.7,6.7 0 1 1 58.7,55.4ZM63.35000000000001,55.4A2.05,2.05 0 1 0 67.45,55.4A2.05,2.05 0 1 0 63.35000000000001,55.4Z", true), gr)
+                    drawPath(p("M34.9,55.4A6.7,6.7 0 1 1 48.300000000000004,55.4A6.7,6.7 0 1 1 34.9,55.4ZM39.550000000000004,55.4A2.05,2.05 0 1 0 43.65,55.4A2.05,2.05 0 1 0 39.550000000000004,55.4Z", true), gr)
+                    drawPath(p("M34.9,55.4H37A4.6,4.6 0 0 0 40,59.699999999999996V66.89999999999999L34.9,68.6Z"), gr)
+                    drawPath(p("M73.7,34.2 Q74.668,37.632 78.10000000000001,38.6 Q74.668,39.568000000000005 73.7,43.0 Q72.732,39.568000000000005 69.3,38.6 Q72.732,37.632 73.7,34.2 ZM83.7,34.2 Q84.668,37.632 88.10000000000001,38.6 Q84.668,39.568000000000005 83.7,43.0 Q82.732,39.568000000000005 79.3,38.6 Q82.732,37.632 83.7,34.2 Z"), Color(0xFFFFD25A))
+                } }
             } }
         }
     }
@@ -268,7 +275,7 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
     }
 
     fun draw() {
-        val a0 = f(9.4f); val aSheet = f(13.25f); val aListen = f(16.68f); val aRead = f(21.5f); val aCount = f(26.55f); val aOff = f(30.5f); val aYours = f(32.62f)
+        val a0 = f(9.4f); val aSheet = f(13.25f); val aListen = f(16.68f); val aPray = aListen - PRAY; val aRead = f(21.5f); val aCount = f(26.55f); val aOff = f(30.5f); val aYours = f(32.62f)
         val aSet = f(34.45f); val aBg = f(37.1f); val aWall = f(38.5f); val aFull = f(41.0f); val aLight = f(41.7f); val aRem = f(43.75f); val aText = f(48.6f); val aSaved = f(53.6f); val aEnd = f(58.45f)
         val scRem = 1400f; val scD = .8f; val sc1 = f(43.0f) + .48f; val sc2 = aText + .02f; val aRem1 = sc1
         val bob = sin(t * 1.1f) * 7
@@ -291,22 +298,42 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
                 val up = ease((t - f(6.95f)) / .8f)
                 val y0 = mix(610f, 168f, up) - 40f * ease((t - a0 + .3f) / .3f); layer(1 - ease((t - a0 + .3f) / .3f)) { icon(W / 2, y0, mix(300f, 140f, up), snap(t - t0))
                 val name = cl((t - f(2.1f)) / .2f)
-                text("Daily Dua", W / 2, y0 + mix(200f, 84f, up) + (1 - out((t - f(2.1f)) / .5f)) * 40, mix(132f, 88f, up), 800, ink, name) }
+                text("Tamam", W / 2, y0 + mix(200f, 84f, up) + (1 - out((t - f(2.1f)) / .5f)) * 40, mix(132f, 88f, up), 800, ink, name) }
                 pill("Duas", 262f, 1100f, f(3.72f), f(6.95f), 50f); pill("Surahs", 530f, 1100f, f(4.85f), f(6.95f), 50f); pill("Tasbih", 822f, 1100f, f(5.98f), f(6.95f), 50f)
                 val r = out((t - f(6.95f)) / 1.1f)
                 phone(Cam(W / 2, mix(2700f, 1168f, r) + bob, 660f)) { bg("hilal"); stagger("today_d", todayCuts, f(6.95f) + .38f) }
             }
             // 3. Today and one dua
-            t < aListen -> {
+            t < aPray -> {
                 ground("hilal", dim = .18f)
-                val z = ease((t - aSheet) / .7f) * (1 - ease((t - aListen + .35f) / .35f))
+                val z = ease((t - aSheet) / .7f) * (1 - ease((t - aPray + .35f) / .35f))
                 phone(Cam(W / 2, mix(1168f, 900f, z) + bob, mix(660f, 900f, z))) {
                     bg("hilal"); val done = f(16.45f)
                     if (t < aSheet + .47f) sheet("sheet_waking", { scr("today_d", 1f, Press(card, 63f, aSheet - .08f, .035f)) }, 815f, aSheet) else scr("sheet_waking", 1f, Press(Rect(443f, 2142f, 1030f, 2283f), 70f, done, .05f))
                     tap(500f, 1490f, aSheet - .08f); tap(736f, 2212f, done)
                     ring(Rect(60f, 1262f, 1020f, 1662f), f(13.45f), f(14.4f)); ring(Rect(78f, 1702f, 1002f, 1846f), f(14.42f), f(15.75f), 28f); ring(Rect(78f, 1850f, 930f, 1986f), f(15.78f), f(16.28f), 28f)
                 }
-                veil(z); head("Your day, ready", 168f, a0 - .02f, aSheet - .1f); head("Read, say, understand", 168f, aSheet + .05f, aListen - .25f, 80f)
+                veil(z); head("Your day, ready", 168f, a0 - .02f, aSheet - .1f); head("Read, say, understand", 168f, aSheet + .05f, aPray - .25f, 80f)
+            }
+            // 3b. The prayer times: the card drops in and moves the rest of the page down
+            t < aListen -> {
+                ground("madinah"); val dr = aPray + .55f; val u = snap((t - dr) * 1.05f); val card = Rect(42f, 436f, 1038f, 918f); val all = f(16.35f) + 2.7f
+                head("Prayer times", 150f, aPray + .05f, aListen - .25f, 100f); sub("for Mauritius, every day", 282f, aPray + .5f, aListen - .25f, 46f)
+                val z = ease((t - aPray - 1.0f) / .8f) * (1 - ease((t - aListen + .35f) / .35f))
+                phone(Cam(W / 2, mix(1200f, 1560f, z) + bob, mix(660f, 930f, z))) {
+                    bg("madinah")
+                    if (t < dr) ui("today_d") else {
+                        part("today_d", Rect(0f, 0f, 1080f, 430f))
+                        clipRect(0f, 430f, 1080f, 2112f) {
+                            if (u < .97f || t < dr + .5f) part("today_d", Rect(0f, 430f, 1080f, 2112f), dy = 512f * u) else part("today_p", Rect(0f, 942f, 1080f, 2112f), dy = 512f * (u - 1))
+                            val v = snap((t - dr - .1f) * 1.05f); part("today_p", card, dy = (1 - v) * -90f, sx = mix(.94f, 1f, v), a = cl((t - dr - .1f) / .2f))
+                        }
+                        part("today_d", Rect(0f, 2112f, 1080f, 2400f))
+                    }
+                    // the five times light up one after another
+                    for (i in 0..4) { val x = 137f + 187f * i; ring(Rect(x - 86f, 643f, x + 86f, 812f), all - 1.5f + i * .2f, all - 1.3f + i * .2f, 40f) }
+                    ring(card, all - .25f, aListen - .35f, 54f)
+                }
             }
             // 4. Listening
             t < aRead -> {
@@ -502,12 +529,12 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
             // 14. The end
             else -> {
                 ground("quds", dim = .10f); val g = cl((t - aEnd) / .3f); drawRect(deep.copy(alpha = .25f * g))
-                icon(W / 2, 520f, 290f, snap(t - aEnd - .12f)); text("Daily Dua", W / 2, 715f + (1 - out((t - f(58.7f)) / .5f)) * 40, 140f, 800, ink, cl((t - f(58.7f)) / .2f))
-                sub("A little remembrance, every day", 918f, f(59.95f), 99f, 50f, ink)
+                icon(W / 2, 520f, 290f, snap(t - aEnd - .12f)); text("Tamam", W / 2, 715f + (1 - out((t - f(58.7f)) / .5f)) * 40, 140f, 800, ink, cl((t - f(58.7f)) / .2f))
+                sub("A little remembrance, for a complete day", 918f, f(58.56f) + 1.24f, 99f, 46f, ink)
             }
         }
         // cut flashes stay soft: a short dip between chapters
-        for (c in listOf(aListen, aRead, aCount, aSet, aSaved, aEnd)) { val d = abs(t - c); if (d < .12f) drawRect(deep.copy(alpha = .55f * (1 - d / .12f))) }
+        for (c in listOf(aPray, aListen, aRead, aCount, aSet, aSaved, aEnd)) { val d = abs(t - c); if (d < .12f) drawRect(deep.copy(alpha = .55f * (1 - d / .12f))) }
         if (t < .3f) drawRect(deep.copy(alpha = 1 - t / .3f)); if (t > DUR - .5f) drawRect(deep.copy(alpha = cl((t - DUR + .5f) / .45f)))
     }
 }
