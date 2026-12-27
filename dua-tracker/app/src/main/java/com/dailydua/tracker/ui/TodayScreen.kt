@@ -92,6 +92,9 @@ fun TodayScreen(ui: UiState, onOpen: (Dua) -> Unit, onFavorite: (String) -> Unit
                 }
             }
         }
+        item(key = "prayers") {
+            StaggeredEntrance(index = 1) { PrayerCard(ui.settings.earlyAsr) }
+        }
         item(key = "hero") {
             StaggeredEntrance(index = 1) { Hero(doneCount, daily.size) }
         }

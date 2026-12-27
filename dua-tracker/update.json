@@ -1,8 +1,10 @@
 {
-  "release": 1,
-  "version": "1.3",
+  "release": 2,
+  "announce": false,
+  "version": "1.4",
   "notes": [
-    "The app now tells you when there is a new version."
+    "Prayer times for Mauritius, on the Today page.",
+    "The Islamic date now follows Mauritius."
   ],
   "url": "https://github.com/meazaheer50-boop/dailydua/releases/download/dua-tracker-latest/DailyDua.apk"
 }

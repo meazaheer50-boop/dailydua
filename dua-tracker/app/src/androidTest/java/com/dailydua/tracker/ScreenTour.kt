@@ -124,6 +124,7 @@ class ScreenTour {
         rule.waitForIdle()
         step("today") {
             shot("01_today_light", 1500)
+            rule.onNodeWithTag("prayers").assertExists()
             scrollTo("Dua al-Qunoot")
             shot("02_today_recitations")
             scrollTo("Janazah prayer guide")
@@ -442,6 +443,9 @@ class ScreenTour {
             shot("20b_reminder_dropdown", 1000)
             back()
             rule.onNodeWithText("Cancel").performClick()
+            rule.onNodeWithText("Shafi\u2019i").performScrollTo().performClick()
+            shot("20b2_asr_setting", 700)
+            rule.onNodeWithText("Hanafi").performScrollTo().performClick()
             // Moving the Islamic date in Settings shows on Today.
             scrollTo("Islamic date")
             rule.onNodeWithText("\u22121").performScrollTo().performClick()
@@ -457,7 +461,23 @@ class ScreenTour {
                 check(day.toString() == real.toString() && com.dailydua.tracker.data.Day.parse(real.toString()) == day) { "Wrong date: $day, $real" }
                 check(day.short() == real.format(java.time.format.DateTimeFormatter.ofPattern("EEE d MMM", java.util.Locale.ENGLISH))) { "Wrong date: ${day.short()}" }
             }
-            check(com.dailydua.tracker.data.IslamicDate.text(com.dailydua.tracker.data.Day.of(2026, 6, 16), 0) == "1 Muharram 1448")
+            check(com.dailydua.tracker.data.IslamicDate.text(com.dailydua.tracker.data.Day.of(2026, 6, 17), 0) == "1 Muharram 1448")
+            // The month starts given by the Mauritius Hilaal Committee, and one worked out.
+            for ((d, want) in listOf(
+                Triple(2026, 7, 16) to "1 Safar 1448", Triple(2026, 9, 13) to "1 Rabi\u2019 al-Thani 1448", Triple(2026, 11, 11) to "1 Jumada al-Akhirah 1448",
+                Triple(2026, 12, 11) to "1 Rajab 1448", Triple(2026, 12, 27) to "17 Rajab 1448", Triple(2027, 2, 9) to "1 Ramadan 1448",
+            )) com.dailydua.tracker.data.IslamicDate.text(com.dailydua.tracker.data.Day.of(d.first, d.second, d.third), 0).let { check(it == want) { "$it, not $want" } }
+            // Start times against the Jummah Mosque's website: all of 27 Dec 2026, sehri and iftar of 29 Nov.
+            val pt = com.dailydua.tracker.data.PrayerTimes
+            fun hm(h: Int, m: Int) = h * 60 + m
+            pt.of(com.dailydua.tracker.data.Day.of(2026, 12, 27)).let {
+                check(it == com.dailydua.tracker.data.PrayerDay(hm(4, 4), hm(4, 14), hm(5, 30), hm(12, 17), hm(16, 50), hm(18, 54), hm(20, 13))) { "Prayer times: $it" }
+            }
+            pt.of(com.dailydua.tracker.data.Day.of(2026, 11, 29)).let { check(it.sehriEnds == hm(3, 56) && it.maghrib == hm(18, 38)) { "Prayer times: $it" } }
+            for (n in 0L..4000L) pt.of(com.dailydua.tracker.data.Day(20800 + n)).let { p ->
+                val t = listOf(p.sehriEnds, p.fajr, p.sunrise, p.zohr, p.asr, p.maghrib, p.esha)
+                check(t == t.sorted() && p.fajr in 240..345 && p.maghrib in 1055..1145) { "Day $n: $p" }
+            }
             tab("Settings")
             rule.onNodeWithText("0").performScrollTo().performClick()
         }
