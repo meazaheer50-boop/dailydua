@@ -111,3 +111,10 @@ sharing a dua as a picture, qibla.
 - He noticed that navigation had become less smooth. The background is now kept as a finished picture (offscreen layer), stands still while screens change or a reader covers it (`GlassBackground(hold)`), and moves at half rate on 90/120 Hz. A glass surface has one animation, not five. Settings previews are drawn once, after the page has slid in.
 - `dua-perf.yml` measures tab switching against an older commit; run it before and after anything that touches the glass or the background.
 - Tried and measured slower: drawing the sliding tab as one offscreen picture. Do not add it back.
+
+## Download link and update notice (27 Dec 2026)
+- **Link to share:** https://meazaheer50-boop.github.io/snoring-cat/dua/ (branch `main`, folder `dua/`, published by `pages.yml`). Its button is the fixed link to the APK in release `dua-tracker-latest`.
+- **Telling people about a new version:** `dua-tracker/update.json` holds `release`, `version`, `notes` and `url`. CI publishes it as `latest.json` beside the APK. The app (`platform/Updates.kt`, `ui/UpdateNotice.kt`) reads it on opening and at most every 3 hours; a higher `release` than its own shows a card on Today, a gold dot on Settings and a row under "About the app".
+- **Raise `release` by 1, set `version`, and write short plain `notes` (the first shows on the card) only when people should be told.** Leave the file alone for small pushes, so nobody gets a notice for every build.
+- The version name and `BuildConfig.RELEASE` come from the same file. INTERNET permission is only for this check. Copies older than 1.3 have no check and must be updated by hand once.
+- The iPhone version has an empty `Updates` (it cannot install from a link).
