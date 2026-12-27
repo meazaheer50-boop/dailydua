@@ -1,6 +1,6 @@
 {
   "release": 5,
-  "announce": false,
+  "announce": true,
   "version": "1.7",
   "notes": [
     "You can hide the “Daily remembrance” card in Settings."
