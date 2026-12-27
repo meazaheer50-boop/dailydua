@@ -5,7 +5,7 @@ Read this before changing anything. Last updated 25 Dec 2026.
 ## The project
 
 Zaheer's Android app of duas, adhkar and selected surahs. He shares the APK with friends.
-Repo `meazaheer50-boop/snoring-cat`, branch **`dua-tracker`**, folder `dua-tracker/`, package `com.dailydua.tracker`.
+Repo `meazaheer50-boop/dailydua` (called `snoring-cat` until 27 Dec 2026; a session attached under the old name keeps using it; never create a new repo called snoring-cat, or the redirect that version 1.3 may rely on stops), branch **`dua-tracker`**, folder `dua-tracker/`, package `com.dailydua.tracker`.
 Kotlin 2.0.20, Compose (BOM 2024.09.03), Material 3, media3, DataStore, minSdk 26, targetSdk 35.
 
 **How he works:** short messages, often with a phone screenshot. He wants the change built, tested and the
@@ -113,7 +113,7 @@ sharing a dua as a picture, qibla.
 - Tried and measured slower: drawing the sliding tab as one offscreen picture. Do not add it back.
 
 ## Download link and update notice (27 Dec 2026)
-- **Link to share:** https://meazaheer50-boop.github.io/snoring-cat/dua/ (branch `main`, folder `dua/`, published by `pages.yml`). Its button is the fixed link to the APK in release `dua-tracker-latest`.
+- **Link to share:** https://meazaheer50-boop.github.io/dailydua/dua/ (branch `main`, folder `dua/`, published by `pages.yml`). Its button is the fixed link to the APK in release `dua-tracker-latest`.
 - **Telling people about a new version:** `dua-tracker/update.json` holds `release`, `version`, `notes` and `url`. CI publishes it as `latest.json` beside the APK. The app (`platform/Updates.kt`, `ui/UpdateNotice.kt`) reads it on opening and at most every 3 hours; a higher `release` than its own shows a card on Today, a gold dot on Settings and a row under "About the app".
 - **Raise `release` by 1, set `version`, and write short plain `notes` (the first shows on the card) only when people should be told.** Leave the file alone for small pushes, so nobody gets a notice for every build.
 - The version name and `BuildConfig.RELEASE` come from the same file. INTERNET permission is only for this check. Copies older than 1.3 have no check and must be updated by hand once.

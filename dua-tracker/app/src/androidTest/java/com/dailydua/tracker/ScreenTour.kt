@@ -413,7 +413,7 @@ class ScreenTour {
             tab("Today")
             android.util.Log.w("ScreenTour", "Update check answered: ${kotlinx.coroutines.runBlocking { com.dailydua.tracker.platform.Updates.check(inst.targetContext, force = true) }}")
             val next = com.dailydua.tracker.platform.Updates.parse(
-                """{"release":999,"version":"9.9","notes":["Three more surahs to read and listen to.","Small fixes."],"url":"https://github.com/meazaheer50-boop/snoring-cat/releases/download/dua-tracker-latest/DailyDua.apk"}""",
+                """{"release":999,"version":"9.9","notes":["Three more surahs to read and listen to.","Small fixes."],"url":"https://github.com/meazaheer50-boop/dailydua/releases/download/dua-tracker-latest/DailyDua.apk"}""",
             )
             check(next != null && com.dailydua.tracker.platform.Updates.parse("{\"release\":999,\"version\":\"9\",\"notes\":[],\"url\":\"https://example.com/x.apk\"}") == null)
             rule.runOnUiThread { com.dailydua.tracker.platform.Updates.available = next }

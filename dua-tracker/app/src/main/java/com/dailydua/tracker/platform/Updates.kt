@@ -32,7 +32,7 @@ object Updates {
     var checking by mutableStateOf(false)
         private set
 
-    private const val SOURCE = "https://github.com/meazaheer50-boop/snoring-cat/releases/download/dua-tracker-latest/latest.json"
+    private const val SOURCE = "https://github.com/meazaheer50-boop/dailydua/releases/download/dua-tracker-latest/latest.json"
     /** Downloads may only come from Zaheer's own GitHub, whatever the file says. */
     private const val TRUSTED = "https://github.com/meazaheer50-boop/"
     private const val EVERY = 3 * 60 * 60 * 1000L
