@@ -21,6 +21,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.test.swipeUp
@@ -408,7 +409,30 @@ class ScreenTour {
             back()
         }
         step("settings") {
+            // A new version: the notice on Today, what it says, and the row in Settings.
+            tab("Today")
+            android.util.Log.w("ScreenTour", "Update check answered: ${kotlinx.coroutines.runBlocking { com.dailydua.tracker.platform.Updates.check(inst.targetContext, force = true) }}")
+            val next = com.dailydua.tracker.platform.Updates.parse(
+                """{"release":999,"version":"9.9","notes":["Three more surahs to read and listen to.","Small fixes."],"url":"https://github.com/meazaheer50-boop/snoring-cat/releases/download/dua-tracker-latest/DailyDua.apk"}""",
+            )
+            check(next != null && com.dailydua.tracker.platform.Updates.parse("{\"release\":999,\"version\":\"9\",\"notes\":[],\"url\":\"https://example.com/x.apk\"}") == null)
+            rule.runOnUiThread { com.dailydua.tracker.platform.Updates.available = next }
+            rule.waitForIdle()
+            rule.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasTestTag("updateCard"))
+            rule.onAllNodes(hasScrollAction()).onFirst().performTouchInput { swipeDown() }
+            shot("17u_update_notice", 1200)
+            rule.onNodeWithText("Update").performClick()
+            shot("17v_update_dialog")
+            rule.onNodeWithText("Not now").performClick()
+            rule.onNodeWithText("Later").performClick()
+            rule.waitUntil(5000) { rule.onAllNodesWithTag("updateCard").fetchSemanticsNodes().isEmpty() }
             tab("Settings")
+            rule.onNodeWithText("Version 9.9 is ready to download.").performScrollTo()
+            shot("17w_update_settings")
+            rule.runOnUiThread { com.dailydua.tracker.platform.Updates.available = null }
+            rule.waitForIdle()
+            shot("17x_settings_version")
+            rule.onNodeWithText("Appearance").performScrollTo()
             shot("18_settings_light")
             scrollTo("+ Add a custom reminder")
             shot("19_settings_reminders")

@@ -282,6 +282,7 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
                 }
             }
         }
+        if (com.dailydua.tracker.platform.Updates.SUPPORTED) Group("About the app") { Padded { AppVersion() } }
         Text(
             SAVED_NOTE,
             style = DuaType.caption,

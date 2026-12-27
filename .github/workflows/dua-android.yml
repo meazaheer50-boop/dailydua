@@ -65,4 +65,6 @@ jobs:
         run: |
           cp dua-tracker/app/build/outputs/apk/release/app-release.apk DailyDua.apk
           gh release delete dua-tracker-latest --cleanup-tag --yes || true
-          gh release create dua-tracker-latest DailyDua.apk --prerelease --target "${{ github.sha }}" --title "Daily Dua" --notes "Optimised release build for Android featuring the Glassmorphism UI, navigation transitions & animations, and bundled audio recordings for Dua Qunoot and Dua Khatm al-Quran."
+          # Phones read latest.json to learn about a new version. It goes up together with the APK.
+          python3 -m json.tool dua-tracker/update.json latest.json
+          gh release create dua-tracker-latest DailyDua.apk latest.json --prerelease --target "${{ github.sha }}" --title "Daily Dua" --notes "Daily Dua for Android. Download DailyDua.apk and open it to install."

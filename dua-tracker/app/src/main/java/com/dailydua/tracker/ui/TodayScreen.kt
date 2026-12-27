@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import com.dailydua.tracker.data.Dua
 import com.dailydua.tracker.data.SampleDuas
 import com.dailydua.tracker.data.TimeOfDay
+import com.dailydua.tracker.platform.Updates
 import com.dailydua.tracker.ui.theme.DuaType
 import com.dailydua.tracker.ui.theme.Tokens
 
@@ -84,7 +85,12 @@ fun TodayScreen(ui: UiState, onOpen: (Dua) -> Unit, onFavorite: (String) -> Unit
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item(key = "header") {
-            StaggeredEntrance(index = 0) { Header(ui.streak, ui.settings.hijriAdjust) }
+            StaggeredEntrance(index = 0) {
+                Column {
+                    Header(ui.streak, ui.settings.hijriAdjust)
+                    Box(Modifier.padding(top = if (Updates.available != null && Updates.available!!.release > Updates.later) 16.dp else 0.dp)) { UpdateCard() }
+                }
+            }
         }
         item(key = "hero") {
             StaggeredEntrance(index = 1) { Hero(doneCount, daily.size) }

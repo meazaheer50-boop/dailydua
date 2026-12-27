@@ -1,6 +1,7 @@
 package com.dailydua.tracker.ui
 
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -288,6 +289,7 @@ fun DuaApp(vm: DuaViewModel = duaViewModel(), launchDuaId: String? = null, onLau
             }
 
             BackupAccessPrompt()
+            UpdateCheck()
 
             val introSeen by vm.introSeen.collectAsStateWithLifecycle()
             if (!introSeen && !backupNeedsAccess() && (salamDone || !ui.settings.salamIntro)) {
@@ -513,6 +515,11 @@ private fun BottomBar(selected: Int, visible: Boolean, onSelect: (Int) -> Unit) 
                             .graphicsLayer {
                                 scaleX = iconScale
                                 scaleY = iconScale
+                            }
+                            .drawWithContent {
+                                drawContent()
+                                // A gold dot on Settings while a new version waits.
+                                if (i == items.lastIndex && !on && Updates.available != null) drawCircle(c.gold, 4.dp.toPx(), Offset(size.width, 0f))
                             },
                     )
                     AnimatedVisibility(

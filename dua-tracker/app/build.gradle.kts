@@ -4,6 +4,9 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// The version people see, and the notes the app shows when there is a new one.
+val update = groovy.json.JsonSlurper().parse(rootProject.file("update.json")) as Map<*, *>
+
 android {
     namespace = "com.dailydua.tracker"
     compileSdk = 35
@@ -14,7 +17,8 @@ android {
         targetSdk = 35
         // Grows with every CI build so Android always accepts a new build as an update.
         versionCode = 100 + (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0)
-        versionName = "1.2"
+        versionName = update["version"] as String
+        buildConfigField("int", "RELEASE", "${update["release"]}")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -50,7 +54,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
 }
 
 dependencies {
