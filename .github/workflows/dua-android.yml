@@ -64,8 +64,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp dua-tracker/app/build/outputs/apk/release/app-release.apk DailyDua.apk
+          # The same file twice: old links ask for DailyDua.apk, the page gives Tamam.apk.
+          cp DailyDua.apk Tamam.apk
           gh release delete dua-tracker-latest --cleanup-tag --yes || true
           # Phones read latest.json to learn about a new version. It goes up together with the APK.
           # Until "announce" is true it still gives the release before, so nobody gets a notice.
           python3 -c "import json; u=json.load(open('dua-tracker/update.json')); u['release'] -= 0 if u.pop('announce') else 1; json.dump(u, open('latest.json','w'), indent=1); print(u)"
-          gh release create dua-tracker-latest DailyDua.apk latest.json --prerelease --target "${{ github.sha }}" --title "Daily Dua" --notes "Daily Dua for Android. Download DailyDua.apk and open it to install."
+          gh release create dua-tracker-latest DailyDua.apk Tamam.apk latest.json --prerelease --target "${{ github.sha }}" --title "Tamam" --notes "Tamam for Android. Download Tamam.apk and open it to install."

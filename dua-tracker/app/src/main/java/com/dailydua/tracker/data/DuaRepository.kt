@@ -27,6 +27,8 @@ data class Settings(
     /** Asr by the earlier (Shafi'i) shadow instead of the later (Hanafi) one. */
     val earlyAsr: Boolean = false,
     val prayerTimes: Boolean = true,
+    /** The "Daily remembrance" card on Today, with how many duas are done. */
+    val dailyCard: Boolean = true,
     /** Target of the free tasbih counter. */
     val tasbihTarget: Int = 33,
     /** Mushaf page style: clean pages, or lined ones with a frame. */
@@ -50,6 +52,7 @@ class DuaRepository(internal val context: AppContext) {
     private val hijriKey = intPreferencesKey("hijri_adjust_mu") // the old key moved the Saudi calendar, so it starts again from 0
     private val earlyAsrKey = booleanPreferencesKey("early_asr")
     private val prayerTimesKey = booleanPreferencesKey("prayer_times")
+    private val dailyCardKey = booleanPreferencesKey("daily_card")
     private val tasbihKey = intPreferencesKey("tasbih_target")
     private val cleanKey = booleanPreferencesKey("clean_pages")
     private val backgroundKey = stringPreferencesKey("background")
@@ -76,6 +79,7 @@ class DuaRepository(internal val context: AppContext) {
             hijriAdjust = p[hijriKey] ?: 0,
             earlyAsr = p[earlyAsrKey] ?: false,
             prayerTimes = p[prayerTimesKey] ?: true,
+            dailyCard = p[dailyCardKey] ?: true,
             tasbihTarget = p[tasbihKey] ?: 33,
             cleanPages = p[cleanKey] ?: true,
             pagesMode = p[pagesModeKey] ?: false,
@@ -109,6 +113,7 @@ class DuaRepository(internal val context: AppContext) {
     suspend fun setShowTranslation(on: Boolean) { context.store.edit { it[translation] = on } }
     suspend fun setKeepScreenOn(on: Boolean) { context.store.edit { it[keepOn] = on } }
     suspend fun setPrayerTimes(on: Boolean) { context.store.edit { it[prayerTimesKey] = on } }
+    suspend fun setDailyCard(on: Boolean) { context.store.edit { it[dailyCardKey] = on } }
     suspend fun setEarlyAsr(on: Boolean) { context.store.edit { it[earlyAsrKey] = on } }
     suspend fun setHijriAdjust(days: Int) { context.store.edit { it[hijriKey] = days } }
     suspend fun setTasbihTarget(n: Int) { context.store.edit { it[tasbihKey] = n.coerceIn(1, 100_000) } }

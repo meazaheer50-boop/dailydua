@@ -95,7 +95,7 @@ fun TodayScreen(ui: UiState, onOpen: (Dua) -> Unit, onFavorite: (String) -> Unit
         if (ui.settings.prayerTimes) item(key = "prayers") {
             StaggeredEntrance(index = 1) { PrayerCard(ui.settings.earlyAsr) }
         }
-        item(key = "hero") {
+        if (ui.settings.dailyCard) item(key = "hero") {
             StaggeredEntrance(index = 1) { Hero(doneCount, daily.size) }
         }
         item(key = "search") { SearchField(query) { query = it } }

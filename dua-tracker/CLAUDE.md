@@ -1,6 +1,6 @@
 # Daily Dua: context for the next chat
 
-**The app is called Tamam (تمام, "complete") since version 1.6 (27 Dec 2026).** The name under the icon is in Arabic; English sentences say "Tamam". The package `com.dailydua.tracker`, the signing key, `DailyDua.apk`, the download link and the `Documents/DailyDua` backup folder keep their old names on purpose, so people's data and updates carry on. Icon: a gold crescent with the word in it, the two dots of the ta drawn as stars (Zaheer's choice; keep the letters readable as ta, meem, alif, meem). Not renamed yet: the download page, the intro video, the iPhone app and its icon.
+**The app is called Tamam (تمام, "complete") since version 1.6 (27 Dec 2026).** The name under the icon is in Arabic; English sentences say "Tamam". The package `com.dailydua.tracker`, the signing key, `DailyDua.apk`, the download link and the `Documents/DailyDua` backup folder keep their old names on purpose, so people's data and updates carry on. Icon: a gold crescent with the word in it, the two dots of the ta drawn as stars (Zaheer's choice; keep the letters readable as ta, meem, alif, meem). The repository is called `tamam` since the same evening (it was `dailydua`, and `snoring-cat` before that). github.com links redirect, github.io links do not: the page moved to https://meazaheer50-boop.github.io/tamam/dua/. Never create a new repository called `dailydua` or `snoring-cat`: phones with 1.6 or older ask the old address for updates.
 
 Read this before changing anything. Last updated 25 Dec 2026.
 
@@ -116,7 +116,7 @@ sharing a dua as a picture, qibla.
 - Tried and measured slower: drawing the sliding tab as one offscreen picture. Do not add it back.
 
 ## Download link and update notice (27 Dec 2026)
-- **Link to share:** https://meazaheer50-boop.github.io/dailydua/dua/ (branch `main`, folder `dua/`, published by `pages.yml`). Its button is the fixed link to the APK in release `dua-tracker-latest`.
+- **Link to share:** https://meazaheer50-boop.github.io/tamam/dua/ (branch `main`, folder `dua/`, published by `pages.yml`). Its button is the fixed link to the APK in release `dua-tracker-latest`.
 - **Telling people about a new version:** `dua-tracker/update.json` holds `release`, `version`, `notes` and `url`. CI publishes it as `latest.json` beside the APK. The app (`platform/Updates.kt`, `ui/UpdateNotice.kt`) reads it on opening and at most every 3 hours; a higher `release` than its own shows a card on Today, a gold dot on Settings and a row under "About the app".
 - **Raise `release` by 1, set `version`, and write short plain `notes` (the first shows on the card) only when people should be told.** Leave the file alone for small pushes, so nobody gets a notice for every build.
 - The version name and `BuildConfig.RELEASE` come from the same file. INTERNET permission is only for this check. Copies older than 1.3 have no check and must be updated by hand once.

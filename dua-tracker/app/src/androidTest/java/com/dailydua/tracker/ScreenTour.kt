@@ -468,6 +468,17 @@ class ScreenTour {
             tab("Today")
             rule.waitUntil(5000) { rule.onAllNodesWithTag("prayers").fetchSemanticsNodes().isEmpty() }
             shot("20b4_today_without_prayers", 700)
+            // So does the switch for the "Daily remembrance" card, and it is still off after both are gone.
+            tab("Settings")
+            rule.onNodeWithText("Daily remembrance").performScrollTo().performClick()
+            shot("20b5_remembrance_switch", 700)
+            tab("Today")
+            rule.waitUntil(5000) { rule.onAllNodesWithText("duas done", substring = true).fetchSemanticsNodes().isEmpty() }
+            shot("20b6_today_only_duas", 700)
+            tab("Settings")
+            rule.onNodeWithText("Daily remembrance").performScrollTo().performClick()
+            tab("Today")
+            rule.waitUntil(5000) { rule.onAllNodesWithText("duas done", substring = true).fetchSemanticsNodes().isNotEmpty() }
             tab("Settings")
             rule.onNodeWithText("Prayer times").performScrollTo().performClick()
             rule.waitUntil(5000) { rule.onAllNodesWithText("Hanafi").fetchSemanticsNodes().isNotEmpty() }

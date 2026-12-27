@@ -1,10 +1,9 @@
 {
-  "release": 4,
-  "announce": true,
-  "version": "1.6",
+  "release": 5,
+  "announce": false,
+  "version": "1.7",
   "notes": [
-    "The app has a new name and a new icon: Tamam. It means complete.",
-    "It is the same app. Your duas, reminders and settings stay as they are."
+    "You can hide the “Daily remembrance” card in Settings."
   ],
-  "url": "https://github.com/meazaheer50-boop/dailydua/releases/download/dua-tracker-latest/DailyDua.apk"
+  "url": "https://github.com/meazaheer50-boop/tamam/releases/download/dua-tracker-latest/DailyDua.apk"
 }

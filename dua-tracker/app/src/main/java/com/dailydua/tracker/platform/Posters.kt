@@ -28,7 +28,7 @@ object Posters {
     var current by mutableStateOf<Poster?>(null)
 
     /** Only pictures from Zaheer's own page are shown. */
-    private const val HOME = "https://meazaheer50-boop.github.io/dailydua/dua/"
+    private const val HOME = "https://meazaheer50-boop.github.io/tamam/dua/"
     private const val EVERY = 3 * 60 * 60 * 1000L
     private var lastCheck = 0L
 
