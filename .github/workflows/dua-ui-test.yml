@@ -53,6 +53,8 @@ jobs:
           cores: 4
           ram-size: 4096M
           disable-animations: true
+          # Version 37.3 (the newest) dies in the middle of the tour, so the version stays fixed.
+          emulator-build: 12990079
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none
           working-directory: dua-tracker
           script: |
@@ -64,7 +66,7 @@ jobs:
             adb logcat -c || true
             # Written as it happens, so there is a log even when the emulator dies.
             (adb logcat > ../live.txt 2>&1 &)
-            (while sleep 20; do date -u +%T; free -m | sed -n 2p; ps -C qemu-system-x86_64-headless -o rss,pcpu --no-headers; done > ../host.txt 2>&1 &)
+            (while sleep 20; do date -u +%T; free -m | sed -n 2p; ps -C qemu-system-x86_64-headless -o rss,pcpu --no-headers || { echo emulator gone; pkill -f 'am instrument'; }; done > ../host.txt 2>&1 &)
             (sh tools/press_volume.sh > ../press.txt 2>&1 &)
             adb shell am instrument -w -e class com.dailydua.tracker.ScreenTour com.dailydua.tracker.test/androidx.test.runner.AndroidJUnitRunner > ../instrument.txt 2>&1 || true
             mkdir -p ../shots
