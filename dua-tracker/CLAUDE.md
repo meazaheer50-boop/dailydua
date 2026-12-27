@@ -32,7 +32,8 @@ Kotlin 2.0.20, Compose (BOM 2024.09.03), Material 3, media3, DataStore, minSdk 2
 | `data/Mushaf.kt` | Surahs in the Quran tab: page counts for both styles, benefits. |
 | `data/DuaRepository.kt` | DataStore: settings, progress, reminders, last page and last verse, backup JSON. |
 | `platform/AutoBackup.kt` | Local automatic backup and restore. |
-| `data/IslamicDate.kt` | Umm al-Qura date with a day adjustment. |
+| `data/IslamicDate.kt` | Islamic date for Mauritius (see the section on it), with a day adjustment. |
+| `data/PrayerTimes.kt`, `ui/PrayerCard.kt` | Start of each prayer in Mauritius, and the card on Today. |
 | `playback/ZikrCounter.kt` | Shared counts and the screen-off counting service. |
 | `ui/DuaSheet.kt` | Dua sheet and tap counter. Buttons must stay visible for long duas. |
 | `ui/QuranScreen.kt` | Surah cards and the reader (pages and text). |
@@ -77,7 +78,7 @@ Adding a surah: follow `ADDING_SURAHS.md`.
 ## Waiting on Zaheer
 
 1. Audio for more surahs (As-Sajdah was suggested). Al-Fatihah, Al-Falaq, Al-Kafirun and Al-Baqarah 285-286 were added 25 Dec 2026.
-2. A photo of his mosque's timetable, for prayer times (the biggest missing feature) and reminders tied to prayers.
+2. Whether he wants notifications at prayer times (the times themselves are in since 27 Dec 2026).
 3. Whether screen-off counting works on his Huawei.
 
 Ideas offered, not yet chosen: Ramadan section (about 8 Feb 2027), home screen widget,
@@ -118,3 +119,12 @@ sharing a dua as a picture, qibla.
 - **Raise `release` by 1, set `version`, and write short plain `notes` (the first shows on the card) only when people should be told.** Leave the file alone for small pushes, so nobody gets a notice for every build.
 - The version name and `BuildConfig.RELEASE` come from the same file. INTERNET permission is only for this check. Copies older than 1.3 have no check and must be updated by hand once.
 - The iPhone version has an empty `Updates` (it cannot install from a link).
+
+- `announce` in `update.json`: while `false`, CI publishes `latest.json` with the release number one lower, so nobody gets a notice. When Zaheer says to notify everyone, set it to `true` and push. For the next version, raise `release` and set it back to `false` until he says so.
+
+## Prayer times and Islamic date for Mauritius (27 Dec 2026)
+- He wants Mauritius only, start times only, and everything automatic. All worked out on the phone, no internet.
+- Times: sun over Port Louis; sehri ends at 18 degrees minus 2 min; Fajr 10 min after that; Zohr noon + 6; Asr Hanafi (Shafi'i by a switch in Settings); Maghrib sunset + 2; Esha 17 degrees + 2. This gives exactly the start times on jummahmasjid.org for 27 Dec 2026, and sehri/iftar of 29 Nov 2026. Not checked on other days of the year.
+- He asked whether to get the mosque's permission, so their timetable (namaztimes.jummahmasjid.org) was NOT opened in his browser or copied. Do not copy it without their yes.
+- Islamic date: month starts Muharram to Rajab 1448 from the Mauritius Hilaal Committee; later ones to 2037 from Yallop's crescent rule at Port Louis (threshold 0.03 fits all seven). The setting moves it -2..+2 under a new key, `hijri_adjust_mu`.
+- UI test: `wm size` kills the emulator (all versions tried); use `wm density`. The emulator version is pinned.
