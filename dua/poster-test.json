@@ -1,0 +1,7 @@
+{
+ "id": "test",
+ "picture": "poster-test.jpg",
+ "text": "Test poster",
+ "from": "2026-01-01",
+ "until": "2099-12-31"
+}
