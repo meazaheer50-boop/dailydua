@@ -1,6 +1,6 @@
 {
   "release": 2,
-  "announce": false,
+  "announce": true,
   "version": "1.4",
   "notes": [
     "Prayer times for Mauritius, on the Today page.",
