@@ -289,16 +289,16 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
             t < a0 -> {
                 ground("hilal", dim = .18f); val t0 = f(1.68f)
                 val up = ease((t - f(6.95f)) / .8f)
-                val y0 = mix(610f, 168f, up); icon(W / 2, y0, mix(300f, 140f, up), snap(t - t0))
+                val y0 = mix(610f, 168f, up) - 40f * ease((t - a0 + .3f) / .3f); layer(1 - ease((t - a0 + .3f) / .3f)) { icon(W / 2, y0, mix(300f, 140f, up), snap(t - t0))
                 val name = cl((t - f(2.1f)) / .2f)
-                text("Daily Dua", W / 2, y0 + mix(200f, 84f, up) + (1 - out((t - f(2.1f)) / .5f)) * 40, mix(132f, 88f, up), 800, ink, name)
+                text("Daily Dua", W / 2, y0 + mix(200f, 84f, up) + (1 - out((t - f(2.1f)) / .5f)) * 40, mix(132f, 88f, up), 800, ink, name) }
                 pill("Duas", 262f, 1100f, f(3.72f), f(6.95f), 50f); pill("Surahs", 530f, 1100f, f(4.85f), f(6.95f), 50f); pill("Tasbih", 822f, 1100f, f(5.98f), f(6.95f), 50f)
                 val r = out((t - f(6.95f)) / 1.1f)
                 phone(Cam(W / 2, mix(2700f, 1168f, r) + bob, 660f)) { bg("hilal"); stagger("today_d", todayCuts, f(6.95f) + .38f) }
             }
             // 3. Today and one dua
             t < aListen -> {
-                ground("hilal")
+                ground("hilal", dim = .18f)
                 val z = ease((t - aSheet) / .7f) * (1 - ease((t - aListen + .35f) / .35f))
                 phone(Cam(W / 2, mix(1168f, 900f, z) + bob, mix(660f, 900f, z))) {
                     bg("hilal"); val done = f(16.45f)
@@ -306,7 +306,7 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
                     tap(500f, 1490f, aSheet - .08f); tap(736f, 2212f, done)
                     ring(Rect(60f, 1262f, 1020f, 1662f), f(13.45f), f(14.4f)); ring(Rect(78f, 1702f, 1002f, 1846f), f(14.42f), f(15.75f), 28f); ring(Rect(78f, 1850f, 930f, 1986f), f(15.78f), f(16.28f), 28f)
                 }
-                veil(z); head("Your day, ready", 168f, a0 + .1f, aSheet - .1f); head("Read, say, understand", 168f, aSheet + .05f, aListen - .25f, 80f)
+                veil(z); head("Your day, ready", 168f, a0 - .02f, aSheet - .1f); head("Read, say, understand", 168f, aSheet + .05f, aListen - .25f, 80f)
             }
             // 4. Listening
             t < aRead -> {
