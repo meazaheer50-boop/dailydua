@@ -311,6 +311,9 @@ fun DuaApp(vm: DuaViewModel = duaViewModel(), launchDuaId: String? = null, onLau
                 )
             }
 
+            // Waits for the salam and the first-run notice, and never covers a reader.
+            if (introSeen && !readerOpen && sheetDua == null && (salamDone || !ui.settings.salamIntro)) PosterDialog()
+
             reminderFor?.let { d ->
                 ReminderDialog(
                     initial = Reminder(id = nowMillis().toString(), label = d.title, hour = 8, minute = 0, duaId = d.id),

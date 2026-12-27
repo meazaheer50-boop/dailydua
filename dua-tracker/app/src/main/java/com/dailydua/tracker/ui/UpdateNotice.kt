@@ -46,18 +46,24 @@ fun UpdateCheck() {
     val context = appContext()
     val life by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
     val open = life.isAtLeast(Lifecycle.State.RESUMED)
-    LaunchedEffect(open) { if (open) Updates.check(context) }
+    LaunchedEffect(open) {
+        if (open) {
+            Updates.check(context)
+            com.dailydua.tracker.platform.Posters.check(context)
+        }
+    }
 }
 
-/** The notice at the top of Today. "Later" hides it until the version after this one. */
+/** The notice at the top of Today. "Later" hides it until the version after this one.
+ * Settings shows it at the top [always], without "Later". */
 @Composable
-fun UpdateCard() {
+fun UpdateCard(always: Boolean = false) {
     val info = Updates.available
     val context = appContext()
     val c = Tokens.colors
     var asking by remember { mutableStateOf(false) }
     AnimatedVisibility(
-        visible = info != null && info.release > Updates.later,
+        visible = info != null && (always || info.release > Updates.later),
         enter = fadeIn(tween(260)) + expandVertically(tween(260)),
         exit = fadeOut(tween(160)) + shrinkVertically(tween(220)),
     ) {
@@ -78,7 +84,7 @@ fun UpdateCard() {
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Pill("Update", filled = true) { asking = true }
-                Pill("Later", filled = false) { Updates.notNow(context) }
+                if (!always) Pill("Later", filled = false) { Updates.notNow(context) }
             }
         }
     }

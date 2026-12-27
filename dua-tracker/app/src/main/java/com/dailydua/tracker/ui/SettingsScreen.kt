@@ -98,6 +98,8 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
             Column {
                 Text("Make it yours", style = DuaType.caption, color = c.inkMuted)
                 Text("Settings", style = DuaType.displayMd, color = c.ink)
+                if (com.dailydua.tracker.platform.Updates.available != null) Spacer(Modifier.height(16.dp))
+                UpdateCard(always = true)
             }
         }
 

@@ -429,11 +429,25 @@ class ScreenTour {
             rule.onNodeWithText("Later").performClick()
             rule.waitUntil(5000) { rule.onAllNodesWithTag("updateCard").fetchSemanticsNodes().isEmpty() }
             tab("Settings")
+            rule.onNodeWithTag("updateCard").performScrollTo()
+            shot("17w0_settings_top_notice")
             rule.onNodeWithText("Version 9.9 is ready to download.").performScrollTo()
             shot("17w_update_settings")
             rule.runOnUiThread { com.dailydua.tracker.platform.Updates.available = null }
             rule.waitForIdle()
             shot("17x_settings_version")
+            // A poster fetched from the download page, as people would get one. Closed once, it stays away.
+            val posters = com.dailydua.tracker.platform.Posters
+            repeat(2) { n ->
+                kotlinx.coroutines.runBlocking { posters.check(inst.targetContext, "poster-test.json", force = true) }
+                if (n == 0) {
+                    rule.waitUntil(20_000) { rule.onAllNodesWithTag("poster").fetchSemanticsNodes().isNotEmpty() }
+                    shot("17y_poster", 1200)
+                    rule.onNodeWithText("Close").performClick()
+                    rule.waitForIdle()
+                }
+                check(posters.current == null) { "The poster came back" }
+            }
             rule.onNodeWithText("Appearance").performScrollTo()
             shot("18_settings_light")
             scrollTo("+ Add a custom reminder")
