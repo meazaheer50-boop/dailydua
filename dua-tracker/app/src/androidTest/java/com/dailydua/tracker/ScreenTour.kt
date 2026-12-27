@@ -447,6 +447,16 @@ class ScreenTour {
             rule.onNodeWithText("Shafi\u2019i").performScrollTo().performClick()
             shot("20b2_asr_setting", 700)
             rule.onNodeWithText("Hanafi").performScrollTo().performClick()
+            // The switch takes the prayer times off Today and brings them back.
+            rule.onNodeWithText("Prayer times").performScrollTo().performClick()
+            rule.waitUntil(5000) { rule.onAllNodesWithText("Hanafi").fetchSemanticsNodes().isEmpty() }
+            shot("20b3_prayers_off", 700)
+            tab("Today")
+            rule.waitUntil(5000) { rule.onAllNodesWithTag("prayers").fetchSemanticsNodes().isEmpty() }
+            shot("20b4_today_without_prayers", 700)
+            tab("Settings")
+            rule.onNodeWithText("Prayer times").performScrollTo().performClick()
+            rule.waitUntil(5000) { rule.onAllNodesWithText("Hanafi").fetchSemanticsNodes().isNotEmpty() }
             // Moving the Islamic date in Settings shows on Today.
             scrollTo("Islamic date")
             rule.onNodeWithText("\u22121").performScrollTo().performClick()

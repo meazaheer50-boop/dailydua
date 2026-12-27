@@ -213,21 +213,28 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
                     SwitchRow("Keep screen on while reading", "Stops the screen from locking in the readers", settings.keepScreenOn, vm::setKeepScreenOn)
                     SwitchRow("Salam greeting at start", "Writes \u201cAs-salamu alaykum\u201d in Arabic when the app opens", settings.salamIntro, vm::setSalamIntro)
                     HorizontalDivider(color = c.hairline)
-                    Padded {
-                        Text("Start of Asr", style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
-                        Text(
-                            "Scholars differ. Hanafi is later, and the Jummah Mosque uses it. Shafi\u2019i is earlier.",
-                            style = DuaType.caption,
-                            color = c.inkMuted,
-                        )
-                        Spacer(Modifier.height(10.dp))
-                        Segmented(listOf("Hanafi", "Shafi\u2019i"), if (settings.earlyAsr) 1 else 0) { vm.setEarlyAsr(it == 1) }
-                        Spacer(Modifier.height(10.dp))
-                        Text(
-                            "Prayer times are worked out for Port Louis and the coast. On high ground such as Curepipe, Maghrib can be a few minutes later. If your mosque gives another time, follow your mosque.",
-                            style = DuaType.caption,
-                            color = c.inkMuted,
-                        )
+                    SwitchRow("Prayer times", "Shows when each prayer starts, on the Today page", settings.prayerTimes, vm::setPrayerTimes)
+                    AnimatedVisibility(
+                        visible = settings.prayerTimes,
+                        enter = fadeIn(tween(240)) + expandVertically(tween(240)),
+                        exit = fadeOut(tween(180)) + shrinkVertically(tween(180)),
+                    ) {
+                        Padded {
+                            Text("Start of Asr", style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
+                            Text(
+                                "Scholars differ. Hanafi is later, and the Jummah Mosque uses it. Shafi\u2019i is earlier.",
+                                style = DuaType.caption,
+                                color = c.inkMuted,
+                            )
+                            Spacer(Modifier.height(10.dp))
+                            Segmented(listOf("Hanafi", "Shafi\u2019i"), if (settings.earlyAsr) 1 else 0) { vm.setEarlyAsr(it == 1) }
+                            Spacer(Modifier.height(10.dp))
+                            Text(
+                                "Prayer times are worked out for Port Louis and the coast. On high ground such as Curepipe, Maghrib can be a few minutes later. If your mosque gives another time, follow your mosque.",
+                                style = DuaType.caption,
+                                color = c.inkMuted,
+                            )
+                        }
                     }
                     HorizontalDivider(color = c.hairline)
                     Padded {
