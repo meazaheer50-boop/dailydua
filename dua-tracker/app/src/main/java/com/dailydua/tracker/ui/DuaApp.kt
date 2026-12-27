@@ -1,6 +1,7 @@
 package com.dailydua.tracker.ui
 
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -288,13 +289,14 @@ fun DuaApp(vm: DuaViewModel = duaViewModel(), launchDuaId: String? = null, onLau
             }
 
             BackupAccessPrompt()
+            UpdateCheck()
 
             val introSeen by vm.introSeen.collectAsStateWithLifecycle()
             if (!introSeen && !backupNeedsAccess() && (salamDone || !ui.settings.salamIntro)) {
                 androidx.compose.material3.AlertDialog(
                     onDismissRequest = {},
                     containerColor = Tokens.colors.surface200,
-                    title = { Text("Welcome to Daily Dua", style = DuaType.title, color = Tokens.colors.ink) },
+                    title = { Text("Welcome to Tamam", style = DuaType.title, color = Tokens.colors.ink) },
                     text = {
                         Text(
                             "Not all 114 surahs are in the app yet. For now you can read and listen to Al-Mulk, Al-Waqi\u2019ah, Al-Kahf, Ya-Sin, Ar-Rahman, Al-Fatihah, the last two verses of Al-Baqarah, Ad-Dhuha, Al-Kafirun, Al-Ikhlas, Al-Falaq and An-Nas, along with the daily duas and the 99 Names. More surahs will be added in future updates.",
@@ -308,6 +310,9 @@ fun DuaApp(vm: DuaViewModel = duaViewModel(), launchDuaId: String? = null, onLau
                     },
                 )
             }
+
+            // Waits for the salam and the first-run notice, and never covers a reader.
+            if (introSeen && !readerOpen && sheetDua == null && (salamDone || !ui.settings.salamIntro)) PosterDialog()
 
             reminderFor?.let { d ->
                 ReminderDialog(
@@ -513,6 +518,11 @@ private fun BottomBar(selected: Int, visible: Boolean, onSelect: (Int) -> Unit) 
                             .graphicsLayer {
                                 scaleX = iconScale
                                 scaleY = iconScale
+                            }
+                            .drawWithContent {
+                                drawContent()
+                                // A gold dot on Settings while a new version waits.
+                                if (i == items.lastIndex && !on && Updates.available != null) drawCircle(c.gold, 4.dp.toPx(), Offset(size.width, 0f))
                             },
                     )
                     AnimatedVisibility(

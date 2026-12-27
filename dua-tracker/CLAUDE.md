@@ -1,11 +1,13 @@
 # Daily Dua: context for the next chat
 
+**The app is called Tamam (تمام, "complete") since version 1.6 (27 Dec 2026).** The name under the icon is in Arabic; English sentences say "Tamam". The package `com.dailydua.tracker`, the signing key, `DailyDua.apk`, the download link and the `Documents/DailyDua` backup folder keep their old names on purpose, so people's data and updates carry on. Icon: a gold crescent with the word in it, the two dots of the ta drawn as stars (Zaheer's choice; keep the letters readable as ta, meem, alif, meem). The repository is called `tamam` since the same evening (it was `dailydua`, and `snoring-cat` before that). github.com links redirect, github.io links do not: the page moved to https://meazaheer50-boop.github.io/tamam/dua/. Never create a new repository called `dailydua` or `snoring-cat`: phones with 1.6 or older ask the old address for updates.
+
 Read this before changing anything. Last updated 25 Dec 2026.
 
 ## The project
 
 Zaheer's Android app of duas, adhkar and selected surahs. He shares the APK with friends.
-Repo `meazaheer50-boop/snoring-cat`, branch **`dua-tracker`**, folder `dua-tracker/`, package `com.dailydua.tracker`.
+Repo `meazaheer50-boop/dailydua` (called `snoring-cat` until 27 Dec 2026; a session attached under the old name keeps using it; never create a new repo called snoring-cat, or the redirect that version 1.3 may rely on stops), branch **`dua-tracker`**, folder `dua-tracker/`, package `com.dailydua.tracker`.
 Kotlin 2.0.20, Compose (BOM 2024.09.03), Material 3, media3, DataStore, minSdk 26, targetSdk 35.
 
 **How he works:** short messages, often with a phone screenshot. He wants the change built, tested and the
@@ -32,7 +34,8 @@ Kotlin 2.0.20, Compose (BOM 2024.09.03), Material 3, media3, DataStore, minSdk 2
 | `data/Mushaf.kt` | Surahs in the Quran tab: page counts for both styles, benefits. |
 | `data/DuaRepository.kt` | DataStore: settings, progress, reminders, last page and last verse, backup JSON. |
 | `platform/AutoBackup.kt` | Local automatic backup and restore. |
-| `data/IslamicDate.kt` | Umm al-Qura date with a day adjustment. |
+| `data/IslamicDate.kt` | Islamic date for Mauritius (see the section on it), with a day adjustment. |
+| `data/PrayerTimes.kt`, `ui/PrayerCard.kt` | Start of each prayer in Mauritius, and the card on Today. |
 | `playback/ZikrCounter.kt` | Shared counts and the screen-off counting service. |
 | `ui/DuaSheet.kt` | Dua sheet and tap counter. Buttons must stay visible for long duas. |
 | `ui/QuranScreen.kt` | Surah cards and the reader (pages and text). |
@@ -77,7 +80,7 @@ Adding a surah: follow `ADDING_SURAHS.md`.
 ## Waiting on Zaheer
 
 1. Audio for more surahs (As-Sajdah was suggested). Al-Fatihah, Al-Falaq, Al-Kafirun and Al-Baqarah 285-286 were added 25 Dec 2026.
-2. A photo of his mosque's timetable, for prayer times (the biggest missing feature) and reminders tied to prayers.
+2. Whether he wants notifications at prayer times (the times themselves are in since 27 Dec 2026).
 3. Whether screen-off counting works on his Huawei.
 
 Ideas offered, not yet chosen: Ramadan section (about 8 Feb 2027), home screen widget,
@@ -111,3 +114,26 @@ sharing a dua as a picture, qibla.
 - He noticed that navigation had become less smooth. The background is now kept as a finished picture (offscreen layer), stands still while screens change or a reader covers it (`GlassBackground(hold)`), and moves at half rate on 90/120 Hz. A glass surface has one animation, not five. Settings previews are drawn once, after the page has slid in.
 - `dua-perf.yml` measures tab switching against an older commit; run it before and after anything that touches the glass or the background.
 - Tried and measured slower: drawing the sliding tab as one offscreen picture. Do not add it back.
+
+## Download link and update notice (27 Dec 2026)
+- **Link to share:** https://meazaheer50-boop.github.io/tamam/dua/ (branch `main`, folder `dua/`, published by `pages.yml`). Its button is the fixed link to the APK in release `dua-tracker-latest`.
+- **Telling people about a new version:** `dua-tracker/update.json` holds `release`, `version`, `notes` and `url`. CI publishes it as `latest.json` beside the APK. The app (`platform/Updates.kt`, `ui/UpdateNotice.kt`) reads it on opening and at most every 3 hours; a higher `release` than its own shows a card on Today, a gold dot on Settings and a row under "About the app".
+- **Raise `release` by 1, set `version`, and write short plain `notes` (the first shows on the card) only when people should be told.** Leave the file alone for small pushes, so nobody gets a notice for every build.
+- The version name and `BuildConfig.RELEASE` come from the same file. INTERNET permission is only for this check. Copies older than 1.3 have no check and must be updated by hand once.
+- The iPhone version has an empty `Updates` (it cannot install from a link).
+
+- `announce` in `update.json`: while `false`, CI publishes `latest.json` with the release number one lower, so nobody gets a notice. When Zaheer says to notify everyone, set it to `true` and push. For the next version, raise `release` and set it back to `false` until he says so.
+
+## Prayer times and Islamic date for Mauritius (27 Dec 2026)
+- He wants Mauritius only, start times only, and everything automatic. All worked out on the phone, no internet.
+- Times: sun over Port Louis; sehri ends at 18 degrees minus 2 min; Fajr 10 min after that; Zohr noon + 6; Asr Hanafi (Shafi'i by a switch in Settings); Maghrib sunset + 2; Esha 17 degrees + 2. This gives exactly the start times on jummahmasjid.org for 27 Dec 2026, and sehri/iftar of 29 Nov 2026. Not checked on other days of the year.
+- He asked whether to get the mosque's permission, so their timetable (namaztimes.jummahmasjid.org) was NOT opened in his browser or copied. Do not copy it without their yes.
+- Islamic date: month starts Muharram to Rajab 1448 from the Mauritius Hilaal Committee; later ones to 2037 from Yallop's crescent rule at Port Louis (threshold 0.03 fits all seven). The setting moves it -2..+2 under a new key, `hijri_adjust_mu`.
+- UI test: `wm size` kills the emulator (all versions tried); use `wm density`. The emulator version is pinned.
+
+## Posters, notices, hiding prayer times (27 Dec 2026, version 1.5)
+- Zaheer expects the update notice whenever a version brings something new: test with `announce: false`, then set it to `true`. Small fixes: leave `update.json` alone.
+- The update card also sits at the top of Settings (there without "Later").
+- "Prayer times" switch in Settings hides the card on Today and the Asr choice.
+- **Poster without a new app:** on branch `main`, put a picture (jpg/png/webp, under 4 MB, portrait such as 1080x1350) in `dua/` and fill `dua/poster.json`: a new `id`, `picture` (file name only), `text` (what it says, for screen readers), `from` and `until` (yyyy-mm-dd, Mauritius). Push to `main`; Pages publishes in about a minute. Phones with 1.5 or newer show it once, when the app opens. Empty `id` means no poster. Show Zaheer the picture and get his yes before publishing, because it reaches everyone. `poster-test.json` is only for the UI test; keep it.
+- Islamic date table ends 31 Dec 2036; after that it falls back to the Saudi calendar. Prayer times have no end.

@@ -21,6 +21,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.test.swipeUp
@@ -123,6 +124,7 @@ class ScreenTour {
         rule.waitForIdle()
         step("today") {
             shot("01_today_light", 1500)
+            rule.onNodeWithTag("prayers").assertExists()
             scrollTo("Dua al-Qunoot")
             shot("02_today_recitations")
             scrollTo("Janazah prayer guide")
@@ -176,7 +178,8 @@ class ScreenTour {
         }
         step("long_dua_sheet") {
             // A long dua with large text on a short screen: Close must stay on screen.
-            shell("wm size 1080x1920")
+            // Bigger dots, not fewer: changing the size itself kills the emulator.
+            shell("wm density 525")
             Thread.sleep(2500)
             scrollTo("Ayat al-Kursi")
             rule.onAllNodesWithText("Ayat al-Kursi").onFirst().performClick()
@@ -203,7 +206,7 @@ class ScreenTour {
             rule.onNodeWithText("Close").performClick()
             rule.waitForIdle()
             check(rule.onAllNodesWithText("Close").fetchSemanticsNodes().isEmpty()) { "Close did not close the sheet" }
-            shell("wm size reset")
+            shell("wm density reset")
             Thread.sleep(2500)
             scrollTo("The three Quls")
             rule.onAllNodesWithText("The three Quls").onFirst().performClick()
@@ -408,7 +411,44 @@ class ScreenTour {
             back()
         }
         step("settings") {
+            // A new version: the notice on Today, what it says, and the row in Settings.
+            tab("Today")
+            android.util.Log.w("ScreenTour", "Update check answered: ${kotlinx.coroutines.runBlocking { com.dailydua.tracker.platform.Updates.check(inst.targetContext, force = true) }}")
+            val next = com.dailydua.tracker.platform.Updates.parse(
+                """{"release":999,"version":"9.9","notes":["Three more surahs to read and listen to.","Small fixes."],"url":"https://github.com/meazaheer50-boop/dailydua/releases/download/dua-tracker-latest/DailyDua.apk"}""",
+            )
+            check(next != null && com.dailydua.tracker.platform.Updates.parse("{\"release\":999,\"version\":\"9\",\"notes\":[],\"url\":\"https://example.com/x.apk\"}") == null)
+            rule.runOnUiThread { com.dailydua.tracker.platform.Updates.available = next }
+            rule.waitForIdle()
+            rule.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasTestTag("updateCard"))
+            rule.onAllNodes(hasScrollAction()).onFirst().performTouchInput { swipeDown() }
+            shot("17u_update_notice", 1200)
+            rule.onNodeWithText("Update").performClick()
+            shot("17v_update_dialog")
+            rule.onNodeWithText("Not now").performClick()
+            rule.onNodeWithText("Later").performClick()
+            rule.waitUntil(5000) { rule.onAllNodesWithTag("updateCard").fetchSemanticsNodes().isEmpty() }
             tab("Settings")
+            rule.onNodeWithTag("updateCard").performScrollTo()
+            shot("17w0_settings_top_notice")
+            rule.onNodeWithText("Version 9.9 is ready to download.").performScrollTo()
+            shot("17w_update_settings")
+            rule.runOnUiThread { com.dailydua.tracker.platform.Updates.available = null }
+            rule.waitForIdle()
+            shot("17x_settings_version")
+            // A poster fetched from the download page, as people would get one. Closed once, it stays away.
+            val posters = com.dailydua.tracker.platform.Posters
+            repeat(2) { n ->
+                kotlinx.coroutines.runBlocking { posters.check(inst.targetContext, "poster-test.json", force = true) }
+                if (n == 0) {
+                    rule.waitUntil(20_000) { rule.onAllNodesWithTag("poster").fetchSemanticsNodes().isNotEmpty() }
+                    shot("17y_poster", 1200)
+                    rule.onNodeWithText("Close").performClick()
+                    rule.waitForIdle()
+                }
+                check(posters.current == null) { "The poster came back" }
+            }
+            rule.onNodeWithText("Appearance").performScrollTo()
             shot("18_settings_light")
             scrollTo("+ Add a custom reminder")
             shot("19_settings_reminders")
@@ -418,6 +458,30 @@ class ScreenTour {
             shot("20b_reminder_dropdown", 1000)
             back()
             rule.onNodeWithText("Cancel").performClick()
+            rule.onNodeWithText("Shafi\u2019i").performScrollTo().performClick()
+            shot("20b2_asr_setting", 700)
+            rule.onNodeWithText("Hanafi").performScrollTo().performClick()
+            // The switch takes the prayer times off Today and brings them back.
+            rule.onNodeWithText("Prayer times").performScrollTo().performClick()
+            rule.waitUntil(5000) { rule.onAllNodesWithText("Hanafi").fetchSemanticsNodes().isEmpty() }
+            shot("20b3_prayers_off", 700)
+            tab("Today")
+            rule.waitUntil(5000) { rule.onAllNodesWithTag("prayers").fetchSemanticsNodes().isEmpty() }
+            shot("20b4_today_without_prayers", 700)
+            // So does the switch for the "Daily remembrance" card, and it is still off after both are gone.
+            tab("Settings")
+            rule.onNodeWithText("Daily remembrance").performScrollTo().performClick()
+            shot("20b5_remembrance_switch", 700)
+            tab("Today")
+            rule.waitUntil(5000) { rule.onAllNodesWithText("duas done", substring = true).fetchSemanticsNodes().isEmpty() }
+            shot("20b6_today_only_duas", 700)
+            tab("Settings")
+            rule.onNodeWithText("Daily remembrance").performScrollTo().performClick()
+            tab("Today")
+            rule.waitUntil(5000) { rule.onAllNodesWithText("duas done", substring = true).fetchSemanticsNodes().isNotEmpty() }
+            tab("Settings")
+            rule.onNodeWithText("Prayer times").performScrollTo().performClick()
+            rule.waitUntil(5000) { rule.onAllNodesWithText("Hanafi").fetchSemanticsNodes().isNotEmpty() }
             // Moving the Islamic date in Settings shows on Today.
             scrollTo("Islamic date")
             rule.onNodeWithText("\u22121").performScrollTo().performClick()
@@ -433,7 +497,23 @@ class ScreenTour {
                 check(day.toString() == real.toString() && com.dailydua.tracker.data.Day.parse(real.toString()) == day) { "Wrong date: $day, $real" }
                 check(day.short() == real.format(java.time.format.DateTimeFormatter.ofPattern("EEE d MMM", java.util.Locale.ENGLISH))) { "Wrong date: ${day.short()}" }
             }
-            check(com.dailydua.tracker.data.IslamicDate.text(com.dailydua.tracker.data.Day.of(2026, 6, 16), 0) == "1 Muharram 1448")
+            check(com.dailydua.tracker.data.IslamicDate.text(com.dailydua.tracker.data.Day.of(2026, 6, 17), 0) == "1 Muharram 1448")
+            // The month starts given by the Mauritius Hilaal Committee, and one worked out.
+            for ((d, want) in listOf(
+                Triple(2026, 7, 16) to "1 Safar 1448", Triple(2026, 9, 13) to "1 Rabi\u2019 al-Thani 1448", Triple(2026, 11, 11) to "1 Jumada al-Akhirah 1448",
+                Triple(2026, 12, 11) to "1 Rajab 1448", Triple(2026, 12, 27) to "17 Rajab 1448", Triple(2027, 2, 9) to "1 Ramadan 1448",
+            )) com.dailydua.tracker.data.IslamicDate.text(com.dailydua.tracker.data.Day.of(d.first, d.second, d.third), 0).let { check(it == want) { "$it, not $want" } }
+            // Start times against the Jummah Mosque's website: all of 27 Dec 2026, sehri and iftar of 29 Nov.
+            val pt = com.dailydua.tracker.data.PrayerTimes
+            fun hm(h: Int, m: Int) = h * 60 + m
+            pt.of(com.dailydua.tracker.data.Day.of(2026, 12, 27)).let {
+                check(it == com.dailydua.tracker.data.PrayerDay(hm(4, 4), hm(4, 14), hm(5, 30), hm(12, 17), hm(16, 50), hm(18, 54), hm(20, 13))) { "Prayer times: $it" }
+            }
+            pt.of(com.dailydua.tracker.data.Day.of(2026, 11, 29)).let { check(it.sehriEnds == hm(3, 56) && it.maghrib == hm(18, 38)) { "Prayer times: $it" } }
+            for (n in 0L..4000L) pt.of(com.dailydua.tracker.data.Day(20800 + n)).let { p ->
+                val t = listOf(p.sehriEnds, p.fajr, p.sunrise, p.zohr, p.asr, p.maghrib, p.esha)
+                check(t == t.sorted() && p.fajr in 240..345 && p.maghrib in 1055..1145) { "Day $n: $p" }
+            }
             tab("Settings")
             rule.onNodeWithText("0").performScrollTo().performClick()
         }
@@ -500,6 +580,18 @@ class ScreenTour {
             rule.waitUntil(8000) { com.dailydua.tracker.playback.PlayerHub.state.value.isPlaying }
             back()
             shot("28_player_again")
+        }
+        step("name_and_icon") {
+            // The icon and name as Android draws them on the home screen.
+            val pm = inst.targetContext.packageManager
+            val info = inst.targetContext.applicationInfo
+            check(pm.getApplicationLabel(info).toString() == "\u062a\u0645\u0627\u0645") { "The app is called " + pm.getApplicationLabel(info) }
+            val bmp = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888)
+            pm.getApplicationIcon(info).apply { setBounds(0, 0, 512, 512); draw(android.graphics.Canvas(bmp)) }
+            val dir = File(inst.targetContext.getExternalFilesDir(null), "shots").apply { mkdirs() }
+            val f = File(dir, "29_app_icon.png")
+            FileOutputStream(f).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            shell("cp ${f.absolutePath} /data/local/tmp/shots/29_app_icon.png")
         }
     }
 }

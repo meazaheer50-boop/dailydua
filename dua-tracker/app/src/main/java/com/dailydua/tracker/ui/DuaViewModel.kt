@@ -87,6 +87,9 @@ class DuaViewModel(app: AppContext) : ViewModel() {
     fun setShowTransliteration(on: Boolean) = viewModelScope.launch { repo.setShowTransliteration(on) }
     fun setShowTranslation(on: Boolean) = viewModelScope.launch { repo.setShowTranslation(on) }
     fun setKeepScreenOn(on: Boolean) = viewModelScope.launch { repo.setKeepScreenOn(on) }
+    fun setPrayerTimes(on: Boolean) = viewModelScope.launch { repo.setPrayerTimes(on) }
+    fun setDailyCard(on: Boolean) = viewModelScope.launch { repo.setDailyCard(on) }
+    fun setEarlyAsr(on: Boolean) = viewModelScope.launch { repo.setEarlyAsr(on) }
     fun setHijriAdjust(days: Int) = viewModelScope.launch { repo.setHijriAdjust(days) }
     fun setTasbihTarget(n: Int) = viewModelScope.launch { repo.setTasbihTarget(n) }
     fun setSalamIntro(on: Boolean) = viewModelScope.launch { repo.setSalamIntro(on) }

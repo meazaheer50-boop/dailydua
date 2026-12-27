@@ -65,6 +65,19 @@ class FilmShots {
     private fun back() { device.pressBack(); rule.waitForIdle(); Thread.sleep(700) }
     private fun size(h: Int?) { shell(if (h == null) "wm size reset" else "wm size 1080x$h"); Thread.sleep(3000); demo("-e command clock -e hhmm 0941"); rule.waitForIdle(); Thread.sleep(600) }
 
+    /** The Today page with the prayer times, on Sat 26 Dec 2026 at 9:41 in Mauritius (the workflow sets the clock). */
+    @Test
+    fun prayers() {
+        shell("settings put global sysui_demo_allowed 1"); demo("-e command enter"); demo("-e command clock -e hhmm 0941")
+        demo("-e command notifications -e visible false"); demo("-e command battery -e level 100 -e plugged false"); demo("-e command network -e wifi show -e level 4 -e mobile hide")
+        rule.waitUntil(15000) { rule.onAllNodesWithText("Got it").fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText("Got it").performClick(); rule.waitForIdle()
+        set { setTheme(ThemeMode.DARK) }
+        shot("today_p", 1500)
+        set { setPrayerTimes(false) }
+        shot("today_np", 1500)
+    }
+
     @Test
     fun film() {
         shell("settings put global sysui_demo_allowed 1"); demo("-e command enter"); demo("-e command clock -e hhmm 0941")

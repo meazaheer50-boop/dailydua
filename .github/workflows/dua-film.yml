@@ -63,7 +63,8 @@ jobs:
             adb shell cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural || true
             adb shell cmd location set-location-enabled false || true
             sleep 4
-            adb shell am instrument -w -e class com.dailydua.tracker.FilmShots com.dailydua.tracker.test/androidx.test.runner.AndroidJUnitRunner > ../instrument.txt 2>&1 || true
+            adb shell settings put global auto_time 0; adb shell settings put global auto_time_zone 0; adb shell cmd alarm set-timezone Indian/Mauritius; adb shell date -u 122605412026.00; adb shell date
+            adb shell am instrument -w -e class com.dailydua.tracker.FilmShots#prayers com.dailydua.tracker.test/androidx.test.runner.AndroidJUnitRunner > ../instrument.txt 2>&1 || true
             mkdir -p ../film
             adb pull /data/local/tmp/film ../film/ || true
             adb logcat -d "*:W" > ../logcat.txt || true
