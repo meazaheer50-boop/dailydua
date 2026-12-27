@@ -178,7 +178,8 @@ class ScreenTour {
         }
         step("long_dua_sheet") {
             // A long dua with large text on a short screen: Close must stay on screen.
-            shell("wm size 1080x1920")
+            // Bigger dots, not fewer: changing the size itself kills the emulator.
+            shell("wm density 525")
             Thread.sleep(2500)
             scrollTo("Ayat al-Kursi")
             rule.onAllNodesWithText("Ayat al-Kursi").onFirst().performClick()
@@ -205,7 +206,7 @@ class ScreenTour {
             rule.onNodeWithText("Close").performClick()
             rule.waitForIdle()
             check(rule.onAllNodesWithText("Close").fetchSemanticsNodes().isEmpty()) { "Close did not close the sheet" }
-            shell("wm size reset")
+            shell("wm density reset")
             Thread.sleep(2500)
             scrollTo("The three Quls")
             rule.onAllNodesWithText("The three Quls").onFirst().performClick()
