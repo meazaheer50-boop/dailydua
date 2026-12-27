@@ -128,3 +128,10 @@ sharing a dua as a picture, qibla.
 - He asked whether to get the mosque's permission, so their timetable (namaztimes.jummahmasjid.org) was NOT opened in his browser or copied. Do not copy it without their yes.
 - Islamic date: month starts Muharram to Rajab 1448 from the Mauritius Hilaal Committee; later ones to 2037 from Yallop's crescent rule at Port Louis (threshold 0.03 fits all seven). The setting moves it -2..+2 under a new key, `hijri_adjust_mu`.
 - UI test: `wm size` kills the emulator (all versions tried); use `wm density`. The emulator version is pinned.
+
+## Posters, notices, hiding prayer times (27 Dec 2026, version 1.5)
+- Zaheer expects the update notice whenever a version brings something new: test with `announce: false`, then set it to `true`. Small fixes: leave `update.json` alone.
+- The update card also sits at the top of Settings (there without "Later").
+- "Prayer times" switch in Settings hides the card on Today and the Asr choice.
+- **Poster without a new app:** on branch `main`, put a picture (jpg/png/webp, under 4 MB, portrait such as 1080x1350) in `dua/` and fill `dua/poster.json`: a new `id`, `picture` (file name only), `text` (what it says, for screen readers), `from` and `until` (yyyy-mm-dd, Mauritius). Push to `main`; Pages publishes in about a minute. Phones with 1.5 or newer show it once, when the app opens. Empty `id` means no poster. Show Zaheer the picture and get his yes before publishing, because it reaches everyone. `poster-test.json` is only for the UI test; keep it.
+- Islamic date table ends 31 Dec 2036; after that it falls back to the Saudi calendar. Prayer times have no end.

@@ -1,6 +1,6 @@
 {
   "release": 3,
-  "announce": false,
+  "announce": true,
   "version": "1.5",
   "notes": [
     "You can hide the prayer times in Settings.",
