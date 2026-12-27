@@ -1,10 +1,10 @@
 {
-  "release": 3,
-  "announce": true,
-  "version": "1.5",
+  "release": 4,
+  "announce": false,
+  "version": "1.6",
   "notes": [
-    "You can hide the prayer times in Settings.",
-    "Greetings and news can now show up in the app."
+    "The app has a new name and a new icon: Tamam. It means complete.",
+    "It is the same app. Your duas, reminders and settings stay as they are."
   ],
   "url": "https://github.com/meazaheer50-boop/dailydua/releases/download/dua-tracker-latest/DailyDua.apk"
 }

@@ -40,7 +40,7 @@ fun BackupAccessPrompt() {
             title = { Text("Bring your setup back", style = DuaType.title, color = Tokens.colors.ink) },
             text = {
                 Text(
-                    "Daily Dua keeps a backup of your reminders, favourites and settings on this phone. To read it, allow Daily Dua to access files, then come back. This is asked once.",
+                    "Tamam keeps a backup of your reminders, favourites and settings on this phone. To read it, allow Tamam to access files, then come back. This is asked once.",
                     style = DuaType.body, color = Tokens.colors.inkMuted,
                 )
             },
@@ -91,7 +91,7 @@ fun RestoreBackup() {
             val ok = AutoBackup.restoreFrom(uri)
             android.widget.Toast.makeText(
                 restoreContext,
-                if (ok) "Your setup is back" else "That file is not a Daily Dua backup",
+                if (ok) "Your setup is back" else "That file is not a Tamam backup",
                 android.widget.Toast.LENGTH_SHORT,
             ).show()
         }
