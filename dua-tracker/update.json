@@ -1,6 +1,6 @@
 {
   "release": 4,
-  "announce": false,
+  "announce": true,
   "version": "1.6",
   "notes": [
     "The app has a new name and a new icon: Tamam. It means complete.",
