@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daily Dua for Android</title>
+<meta name="description" content="Daily duas, surahs to read and listen to, and a tasbih counter. Free, with no ads.">
+<meta name="theme-color" content="#06231c">
+<meta property="og:title" content="Daily Dua for Android">
+<meta property="og:description" content="Daily duas, surahs to read and listen to, and a tasbih counter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meazaheer50-boop.github.io/snoring-cat/dua/">
+<meta property="og:image" content="https://meazaheer50-boop.github.io/snoring-cat/dua/share.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:J;src:url(j500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:J;src:url(j800.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--deep:#06231c;--ink:#f4fbf8;--soft:#b4cfc5;--mint:#4fe3be;--gold:#f7c654;--line:#ffffff2b}
+*{box-sizing:border-box;margin:0}
+body{font:500 17px/1.6 J,system-ui,sans-serif;color:var(--ink);background:var(--deep);min-height:100vh}
+main{max-width:1040px;margin:auto;padding:max(28px,env(safe-area-inset-top)) 22px 56px;display:grid;gap:44px}
+h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.6rem,11vw,4.4rem)}
+h2{font-size:1.5rem;margin-bottom:18px}
+.name{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.name img{width:76px;height:76px}
+.lead{font-size:1.12rem;color:var(--soft);max-width:34ch;margin-bottom:26px}
+.get{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 34px;border-radius:30px;background:var(--mint);color:#04221a;font-weight:800;font-size:1.12rem;text-decoration:none;transition:transform .15s}
+.get:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:30px}
+.small{color:var(--soft);font-size:.94rem;margin-top:14px;max-width:44ch}
+/* The arch from the app's icon frames the phone. */
+.arch{position:relative;overflow:hidden;border-radius:999px 999px 28px 28px;border:2px solid var(--gold);background:linear-gradient(#14967c,#053b30);padding:74px 0 0;height:min(118vw,540px);max-width:400px;width:100%;margin:auto}
+.arch img{display:block;width:66%;height:auto;margin:auto;border-radius:26px;border:5px solid #0a100e}
+ol{padding:0;list-style:none;counter-reset:s;display:grid;gap:18px}
+li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+li:before{content:counter(s);width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);font-weight:800;display:grid;place-items:center}
+li b{font-weight:800;display:block;line-height:1.3;padding-top:7px}
+li span{color:var(--soft)}
+.more{border-top:1px solid var(--line);padding-top:32px;display:grid;gap:28px}
+.more p{color:var(--soft);max-width:60ch}
+#ios{display:none;border:1px solid var(--gold);border-radius:18px;padding:14px 18px;margin-bottom:22px;max-width:44ch}
+.ios #ios{display:block}
+@media(min-width:820px){main{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px;padding-top:56px}.more{grid-column:1/-1;grid-template-columns:1.1fr .9fr;gap:56px}}
+</style>
+</head>
+<body>
+<main>
+<section>
+<div class="name"><img src="icon.svg" alt="" width="76" height="76"></div>
+<h1>Daily Dua</h1>
+<p class="lead" style="margin-top:14px">Daily duas, surahs to read and listen to, and a tasbih counter. Free, with no ads.</p>
+<p id="ios">This download is for Android phones. It will not open on an iPhone.</p>
+<a class="get" href="https://github.com/meazaheer50-boop/snoring-cat/releases/download/dua-tracker-latest/DailyDua.apk">Download for Android</a>
+<p class="small">About 70 MB, so Wi-Fi is best. Works on Android 8 or newer.</p>
+</section>
+<div class="arch"><img src="today.webp" width="540" height="956" alt="The Today page of the app, with the day's duas and a crescent behind them"></div>
+<div class="more">
+<section>
+<h2>How to install</h2>
+<ol>
+<li><div><b>Tap Download for Android</b><span>If your phone asks whether to keep the file, keep it.</span></div></li>
+<li><div><b>Open DailyDua.apk</b><span>It is in your notifications, or in the Downloads folder.</span></div></li>
+<li><div><b>Allow it, then tap Install</b><span>Your phone may ask to allow apps from your browser, because this one does not come from an app store.</span></div></li>
+</ol>
+</section>
+<section>
+<h2>Already have it?</h2>
+<p>Install the new version over the old one. Don’t uninstall first. Your reminders, favourites and settings stay.</p>
+<p style="margin-top:14px">From version 1.3 the app tells you when there is a new version.</p>
+</section>
+</div>
+</main>
+<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.documentElement.classList.add("ios")</script>
+</body>
+</html>
