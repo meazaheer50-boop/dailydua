@@ -107,15 +107,15 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
         StaggeredEntrance(index = 1) {
             Column {
                 // The names of the languages stay in their own language, so anyone can find theirs.
-            Group(t("Language", "Langue")) {
-                Padded {
-                    Segmented(
-                        listOf(t("Phone", "Téléphone"), "English", "Français"),
-                        listOf("", "en", "fr").indexOf(settings.language).coerceAtLeast(0),
-                    ) { vm.setLanguage(listOf("", "en", "fr")[it]) }
+                Group(t("Language", "Langue")) {
+                    Padded {
+                        Segmented(
+                            listOf(t("Phone", "Téléphone"), "English", "Français"),
+                            listOf("", "en", "fr").indexOf(settings.language).coerceAtLeast(0),
+                        ) { vm.setLanguage(listOf("", "en", "fr")[it]) }
+                    }
                 }
-            }
-            Group(t("Appearance", "Apparence")) {
+                Group(t("Appearance", "Apparence")) {
                     Padded {
                         Text(t("Background", "Arrière-plan"), style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
                         Spacer(Modifier.height(12.dp))

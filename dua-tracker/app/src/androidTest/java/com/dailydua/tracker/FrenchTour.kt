@@ -10,7 +10,6 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -62,8 +61,10 @@ class FrenchTour {
         val surahs = Mushaf.all
         rule.waitUntil(20_000) { runCatching { rule.onNodeWithContentDescription("Settings").assertExists() }.isSuccess }
         Thread.sleep(5000) // the opening salam
-        tab("Settings")
-        rule.onAllNodesWithText("Français").onFirst().performScrollTo().performClick()
+        try {
+            rule.waitUntil(15_000) { tab("Settings"); rule.onAllNodesWithText("Français").fetchSemanticsNodes().isNotEmpty() }
+        } catch (e: Throwable) { shot("ERR_french"); throw e }
+        rule.onAllNodesWithText("Français").onFirst().performClick()
         rule.waitUntil(8000) { Lang.french && rule.onAllNodesWithText("Réglages").fetchSemanticsNodes().isNotEmpty() }
         try {
             // Every dua is there in French, in the same order, with the same Arabic and sound.

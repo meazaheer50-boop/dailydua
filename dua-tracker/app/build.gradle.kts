@@ -19,10 +19,10 @@ android {
         versionCode = 100 + (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0)
         versionName = update["version"] as String
         buildConfigField("int", "RELEASE", "${update["release"]}")
-        // gradle -PtestApp="Tamām FR" makes a separate app beside the real one, for trying things out.
+        // gradle -PtestApp=FR makes a separate app beside the real one, for trying things out.
         (findProperty("testApp") as String?)?.let { name ->
             applicationIdSuffix = ".test"
-            manifestPlaceholders["label"] = name
+            manifestPlaceholders["label"] = "Tam\u0101m $name"
             buildConfigField("int", "RELEASE", "9999")
         } ?: run { manifestPlaceholders["label"] = "@string/app_name" }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
