@@ -137,3 +137,8 @@ sharing a dua as a picture, qibla.
 - "Prayer times" switch in Settings hides the card on Today and the Asr choice.
 - **Poster without a new app:** on branch `main`, put a picture (jpg/png/webp, under 4 MB, portrait such as 1080x1350) in `dua/` and fill `dua/poster.json`: a new `id`, `picture` (file name only), `text` (what it says, for screen readers), `from` and `until` (yyyy-mm-dd, Mauritius). Push to `main`; Pages publishes in about a minute. Phones with 1.5 or newer show it once, when the app opens. Empty `id` means no poster. Show Zaheer the picture and get his yes before publishing, because it reaches everyone. `poster-test.json` is only for the UI test; keep it.
 - Islamic date table ends 31 Dec 2036; after that it falls back to the Saudi calendar. Prayer times have no end.
+
+## Posters he sends himself (28 Dec 2026)
+- Two GitHub issue forms on branch `main` (`.github/ISSUE_TEMPLATE/`): "Send a poster to the app" and "Change the dates, or remove the poster". Address: https://github.com/meazaheer50-boop/tamam/issues/new/choose. `poster.yml` runs `.github/poster/poster.py`, which updates `dua/poster.json`, shrinks the photo, publishes the page and answers in the issue. Only the owner's issues count; everyone else's are ignored.
+- Forms instead of a page with a saved key, for safety: a key that can write to this repository could change the signed app.
+- Posters reach only version 1.7 or newer (older ones look at the old page address). Each phone shows a poster once.
