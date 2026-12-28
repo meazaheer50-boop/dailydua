@@ -142,3 +142,9 @@ sharing a dua as a picture, qibla.
 - His own page: https://meazaheer50-boop.github.io/tamam/poster/ (branch `main`, `poster/index.html`). It shows what is in the app, sends a photo with dates, changes dates, removes. Needs a fine-grained GitHub key of his, limited to this repository with Issues: Read and write, kept in his browser. That key cannot touch code or releases; never widen it (contents access could change the app).
 - How it works: the page opens an issue, puts the photo in the comments as base64 pieces, then renames the issue to "[Poster] ...". `poster.yml` (owner's messages only) runs `.github/poster/poster.py`, updates `dua/poster.json`, starts `pages.yml`, answers in the issue and deletes the pieces. Two issue forms do the same by hand: /issues/new/choose.
 - Posters reach only version 1.7 or newer. Each phone shows a poster once. He removed all posters on 28 Dec; ask before sending one, and check first whether he has sent one himself.
+
+## French version (researched 28 Dec 2026, not started)
+- He has nobody to check translations, so French meanings must come from trusted published sources, copied exactly, never translated by us.
+- Quran (32 duas and all surahs): Hamidullah, `quran_fr.json` in npm `quran-json` (from Tanzil). Check Tanzil's and QuranEnc.com's terms first.
+- Hadith duas: 1) HadeethEnc.com API (`language=fr`, no key; terms: text unchanged, credit HadeethEnc.com, no bad ads, app use allowed). `french/search.py` found French for about 32 of 61; check each match by eye, it only compares words. 2) "Les Invocations quotidiennes et la Roqya légiférée" (d1.islamhouse.com/data/fr/ih_books/single/fr-doaa-walrruqyt-alshareia.pdf). 3) "La citadelle du musulman", chapters 1-22 on IslamHouse (b.islamhouse.com/fr/audios/169380; translated by Terghînî and Leenen, revised by Ismael Mahmûd Al-Lakhamî).
+- Do not copy: Al-Jeraissy's Anthologie (all rights reserved), hisnulmuslim.com (Tawhid's book).
