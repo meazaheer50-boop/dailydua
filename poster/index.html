@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Tamām posters</title>
+<meta name="theme-color" content="#06231c">
+<link rel="icon" href="../dua/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="app.webmanifest">
+<style>
+@font-face{font-family:J;src:url(../dua/j500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:J;src:url(../dua/j800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:J;src:url(../dua/j500a.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+100-101}
+@font-face{font-family:J;src:url(../dua/j800a.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+100-101}
+:root{--deep:#06231c;--panel:#0c3128;--field:#092a22;--ink:#f4fbf8;--soft:#b4cfc5;--mint:#4fe3be;--gold:#f7c654;--red:#ffb4a5;--line:#ffffff2b;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font:500 17px/1.55 J,system-ui,sans-serif;color:var(--ink);background:var(--deep);min-height:100vh}
+main{max-width:980px;margin:auto;padding:max(24px,env(safe-area-inset-top)) 20px 64px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+header img{width:48px;height:48px}
+h1,h2,b,strong{font-weight:800}
+h1{font-size:1.7rem;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:1.3rem;letter-spacing:-.015em;line-height:1.2}
+.soft{color:var(--soft)}
+.now{background:var(--panel);border-radius:24px;padding:18px;display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center;margin-bottom:40px}
+.now.none{grid-template-columns:1fr}
+.now img{width:84px;max-height:130px;object-fit:cover;border-radius:12px;display:block}
+.now .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.make{display:grid;gap:32px}
+.phone{width:min(74vw,270px);aspect-ratio:9/19;margin:auto;border-radius:38px;border:7px solid #02120e;outline:1px solid var(--line);background:linear-gradient(#0a5f4e,#063a2f 55%,#04251e);position:relative;overflow:hidden;display:block;padding:0;color:inherit;font:inherit;cursor:pointer}
+.phone .veil{position:absolute;inset:0;background:#000000a6;display:grid;place-content:center;justify-items:center;gap:12px;padding:22px 14px}
+.phone img{max-width:100%;max-height:410px;border-radius:16px;display:block}
+.phone .close{background:var(--mint);color:#04221a;font-weight:800;font-size:.86rem;border-radius:20px;padding:7px 24px}
+.phone .add{border:2px dashed var(--gold);border-radius:18px;width:190px;height:270px;display:grid;place-content:center;gap:4px;padding:16px;font-size:.92rem;line-height:1.4;color:var(--soft)}
+.phone .add b{color:var(--gold);font-size:1.08rem}
+.under{text-align:center;margin-top:14px;font-size:.94rem;color:var(--soft)}
+label,.lab{display:block;font-weight:800;margin-bottom:6px}
+.hint{color:var(--soft);font-size:.92rem;margin-top:6px}
+input[type=text],input[type=password],input[type=date]{width:100%;min-height:54px;border-radius:16px;border:1px solid #ffffff59;background:var(--field);color:var(--ink);font:inherit;padding:0 16px;-webkit-appearance:none;appearance:none}
+.fields{display:grid;gap:24px;align-content:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>*{min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button.b,a.b{font:800 1rem/1.2 J,system-ui,sans-serif;min-height:48px;padding:0 20px;border-radius:24px;border:1px solid #ffffff59;background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.b.go{background:var(--mint);border-color:var(--mint);color:#04221a;min-height:60px;border-radius:30px;font-size:1.1rem;width:100%}
+.b.red{color:var(--red);border-color:var(--red)}
+.b:active{transform:scale(.97)}
+.b[disabled]{opacity:.45;cursor:default;transform:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.say{border-radius:18px;padding:16px 18px;background:var(--panel);border:1px solid var(--line)}
+.say.bad{border-color:var(--red)}
+.say.good{border-color:var(--mint)}
+.bar{height:8px;border-radius:4px;background:#ffffff26;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);transition:transform .4s}
+ol{padding:0;list-style:none;counter-reset:s;display:grid;gap:18px;margin:22px 0 28px}
+li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:14px}
+li:before{content:counter(s);width:36px;height:36px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);font-weight:800;display:grid;place-items:center}
+li>div{padding-top:4px}
+#lock{max-width:560px}
+#lock .b.go{margin-top:18px}
+#lock .say{margin-top:18px}
+dialog{border:0;border-radius:28px;background:var(--panel);color:var(--ink);padding:26px;width:min(92vw,420px);margin:auto}
+dialog::backdrop{background:#000b}
+dialog p{margin:10px 0 20px;color:var(--soft)}
+dialog .two{margin-bottom:20px;grid-template-columns:1fr}
+dialog .rowb{display:grid;gap:10px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--soft);font-size:.94rem;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+@media(min-width:800px){.make{grid-template-columns:320px 1fr;gap:56px}.now .acts{grid-column:auto}.now{grid-template-columns:84px 1fr auto}.now.none{grid-template-columns:1fr}}
+@media(max-width:359px){.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><img src="../dua/icon.svg" alt="" width="48" height="48"><h1>Tamām posters</h1></header>
+
+<section id="lock" hidden>
+<h2>Connect this phone, one time only</h2>
+<p class="soft" style="margin-top:8px">This needs a key from your GitHub account, so nobody else can send posters. The key can only write messages. It cannot change the app.</p>
+<ol>
+<li><div><b>Open GitHub.</b> <span class="soft">Most of the page is already filled in.</span><br><a class="b" style="margin-top:12px" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=Tamam+posters&amp;description=Send+posters+from+the+Tamam+poster+page&amp;target_name=meazaheer50-boop&amp;expires_in=365&amp;issues=write">Open GitHub</a></div></li>
+<li><div><b>Under “Repository access”,</b> choose “Only select repositories”, then pick <b>tamam</b> and nothing else.</div></li>
+<li><div><b>Under “Permissions”,</b> check that it says Issues: Read and write. Add nothing more.</div></li>
+<li><div><b>Tap “Generate token”,</b> copy it, and paste it here.</div></li>
+</ol>
+<label for="key">Your key</label>
+<input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_...">
+<p class="hint">It stays in this browser. Never send it to anyone, and don’t paste it in a chat.</p>
+<button class="b go" id="connect">Connect</button>
+<div class="say bad" id="lockbad" role="alert" hidden></div>
+</section>
+
+<div id="app" hidden>
+<section class="now none" id="now" aria-live="polite"><p class="soft">Looking at what is in the app...</p></section>
+<h2 style="margin-bottom:22px">New poster</h2>
+<section class="make">
+<div>
+<input type="file" id="file" accept="image/*" hidden>
+<button class="phone" id="phone" type="button" aria-label="Choose a photo">
+<span class="veil"><span class="add" id="add"><b>Choose a photo</b>Tall ones look best</span><img id="pic" alt="" hidden><span class="close" aria-hidden="true">Close</span></span>
+</button>
+<p class="under" id="under">This is how it looks in the app.</p>
+</div>
+<div class="fields">
+<div><label for="text">What the poster says</label><input type="text" id="text" maxlength="200" placeholder="Ramadan Mubarak from all of us">
+<p class="hint">For people whose phone reads the screen aloud. It does not show on the poster.</p></div>
+<div><div class="two"><div><label for="from">First day</label><input type="date" id="from"></div><div><label for="until">Last day</label><input type="date" id="until"></div></div>
+<div class="chips" id="chips"><button class="b" type="button" data-d="1">1 day</button><button class="b" type="button" data-d="3">3 days</button><button class="b" type="button" data-d="7">1 week</button><button class="b" type="button" data-d="30">30 days</button></div></div>
+<div class="say" id="say" role="status" hidden></div>
+<button class="b go" id="send">Send to the app</button>
+<p class="hint" style="margin:0">Everyone with version 1.7 or newer sees it once. The photo is public on GitHub.</p>
+</div>
+</section>
+<footer><span>Connected to your GitHub</span><button class="b" id="out">Disconnect</button></footer>
+</div>
+</main>
+
+<dialog id="ask"><h2 id="askh"></h2><p id="askp"></p>
+<div class="two" id="askd" hidden><div><label for="cfrom">First day</label><input type="date" id="cfrom"></div><div><label for="cuntil">Last day</label><input type="date" id="cuntil"></div></div>
+<div class="rowb"><button class="b go" id="yes"></button><button class="b" id="no">Cancel</button></div></dialog>
+
+<script>
+"use strict";
+const OWNER="meazaheer50-boop",API="https://api.github.com/repos/"+OWNER+"/tamam",STORE="tamam-poster-key",PIECE=60000;
+const $=id=>document.getElementById(id),wait=ms=>new Promise(r=>setTimeout(r,ms));
+let key="",photo=null,busy=false,shown=null;
+try{key=localStorage.getItem(STORE)||""}catch(e){}
+
+/* Days are Mauritius days, like in the app. */
+const today=()=>new Date(Date.now()+4*36e5).toISOString().slice(0,10);
+const plus=(d,n)=>{const t=new Date(d+"T00:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+const nice=d=>new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+
+async function gh(path,method="GET",body){
+  let r;
+  try{r=await fetch(path.startsWith("http")?path:API+path,{method,cache:"no-store",headers:{Authorization:"Bearer "+key,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},body:body&&JSON.stringify(body)})}
+  catch(e){throw new Error("No internet. Check your connection and try again.")}
+  if(r.status===401)throw new Error("Your key does not work any more. Tap Disconnect, then make a new one.");
+  if(r.status===403||r.status===404)throw new Error("Your key is not allowed to do this. It needs the tamam repository, with Issues: Read and write.");
+  if(!r.ok)throw new Error("GitHub said no ("+r.status+"). Try again in a few minutes.");
+  return r.status===204?null:r.json();
+}
+
+function view(){$("lock").hidden=!!key;$("app").hidden=!key;if(key)look()}
+
+async function live(){const r=await fetch("../dua/poster.json?"+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;return r.json()}
+async function look(){
+  const box=$("now");
+  let p;try{p=await live()}catch(e){box.className="now none";box.innerHTML="<p class=soft>I can’t see what is in the app right now. Check your internet and open this page again.</p>";return}
+  shown=p;box.textContent="";
+  const over=p.id&&p.until<today();
+  box.className="now"+(p.id?"":" none");
+  const d=document.createElement("div"),h=document.createElement("h2"),s=document.createElement("p");s.className="soft";
+  if(!p.id){h.textContent="No poster in the app";s.textContent="Make one below."}
+  else{
+    const i=document.createElement("img");i.src="../dua/"+encodeURIComponent(p.picture);i.alt=p.text;box.append(i);
+    h.textContent=over?"This poster is over":p.from>today()?"Waiting for its first day":"In the app now";
+    s.textContent=nice(p.from)+(p.from===p.until?"":" to "+nice(p.until));
+  }
+  d.append(h,s);box.append(d);
+  if(p.id){
+    const a=document.createElement("div");a.className="acts";
+    const c=document.createElement("button");c.className="b";c.textContent="Change dates";c.onclick=change;
+    const x=document.createElement("button");x.className="b red";x.textContent="Remove";x.onclick=remove;
+    a.append(c,x);box.append(a);
+  }
+}
+
+function say(text,kind,part){
+  const s=$("say");s.hidden=false;s.className="say"+(kind?" "+kind:"");s.textContent=text;
+  if(part!=null){const b=document.createElement("div");b.className="bar";const i=document.createElement("i");i.style.transform="scaleX("+part+")";b.append(i);s.append(b)}
+  s.scrollIntoView({block:"nearest"});
+}
+function lock(on){busy=on;for(const b of document.querySelectorAll("#app button"))b.disabled=on}
+
+function ask(title,text,yes,dates){
+  $("askh").textContent=title;$("askp").textContent=text;$("yes").textContent=yes;$("askd").hidden=!dates;
+  if(dates){$("cfrom").value=dates[0];$("cuntil").value=dates[1]}
+  const d=$("ask");d.showModal();
+  return new Promise(done=>{const end=v=>{d.close();done(v)};$("yes").onclick=()=>end(true);$("no").onclick=()=>end(false);d.oncancel=()=>done(false)});
+}
+const wrong=(a,b)=>!a||!b?"Choose the first day and the last day.":b<a?"The last day is before the first day.":b<today()?"The last day is already over.":"";
+
+/* The photo, never bigger than the app needs. Saved fresh, so the place it was taken is not in it. */
+async function shrink(file){
+  let im;try{im=await createImageBitmap(file,{imageOrientation:"from-image"})}catch(e){throw new Error("This photo can’t be opened here. Try a JPG, a PNG or a screenshot of it.")}
+  const k=Math.min(1,1080/im.width,1920/im.height),c=document.createElement("canvas");
+  c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality="high";x.drawImage(im,0,0,c.width,c.height);
+  let blob;for(const q of [.9,.84,.76,.66,.55]){blob=await new Promise(r=>c.toBlob(r,"image/jpeg",q));if(blob.size<420000)break}
+  if(!blob)throw new Error("This photo can’t be opened here. Try another one.");
+  return blob;
+}
+const base64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(blob)});
+
+/* GitHub does the work after the message arrives. Its answer comes back as a comment. */
+async function answer(n){
+  for(let i=0;i<60;i++){
+    await wait(5000);say("GitHub is putting it online. This takes a minute or two. Keep this page open.","",.55+.3*Math.min(1,i/16));
+    let c;try{c=await gh("/issues/"+n+"/comments?per_page=100")}catch(e){continue}
+    const a=c.filter(m=>m.user&&m.user.login==="github-actions[bot]").pop();
+    if(a)return a.body;
+  }
+  throw new Error("GitHub is slow today. It may still go through. Look at the top of this page again in a few minutes.");
+}
+async function finish(n,same){
+  const a=await answer(n);
+  if(/^(Nothing changed|Something went wrong)/.test(a))throw new Error(a);
+  for(let i=0;i<30;i++){say("Almost there. Waiting for the page to update.","",.88+.1*Math.min(1,i/15));try{if(same(await live()))break}catch(e){}await wait(5000)}
+  await look();say(a,"good");
+}
+async function work(job){lock(true);try{await job()}catch(e){say(e.message||"Something went wrong. Try again.","bad")}finally{lock(false)}}
+const field=(n,v)=>"### "+n+"\n\n"+v+"\n\n";
+
+async function send(){
+  const text=$("text").value.replace(/\s+/g," ").trim(),a=$("from").value,b=$("until").value;
+  const w=!photo?"Choose a photo first.":!text?"Write what the poster says.":wrong(a,b);
+  if(w)return say(w,"bad");
+  if(!await ask("Send this to everyone?","Everyone with the app sees it once, from "+nice(a)+" to "+nice(b)+"."+(shown&&shown.id&&shown.until>=today()?" It replaces the poster that is there now.":""),"Send it"))return;
+  work(async()=>{
+    say("Sending your photo.","",.05);
+    const data=await base64(photo),n=Math.ceil(data.length/PIECE);
+    const issue=await gh("/issues","POST",{title:"[Photo] Sending",body:field("Photo","In the comments: "+n)+field("What the poster says",text)+field("First day",a)+field("Last day",b)});
+    for(let i=0;i<n;i++){await gh("/issues/"+issue.number+"/comments","POST",{body:"tamam-photo "+(i+1)+"/"+n+"\n"+data.slice(i*PIECE,(i+1)*PIECE)});say("Sending your photo.","",.05+.45*(i+1)/n);await wait(1000)}
+    await gh("/issues/"+issue.number,"PATCH",{title:"[Poster] "+text.slice(0,60)});
+    await finish(issue.number,p=>p.id==="p"+issue.number);
+    photo=null;$("pic").hidden=true;$("add").hidden=false;$("text").value="";
+  });
+}
+async function change(){
+  if(!await ask("Change the dates","People who already closed it don’t see it again.","Save dates",[shown.from,shown.until]))return;
+  const a=$("cfrom").value,b=$("cuntil").value,w=wrong(a,b);if(w)return say(w,"bad");
+  work(async()=>{say("Sending the new dates.","",.3);
+    const i=await gh("/issues","POST",{title:"[Poster] Change",body:field("What do you want to do?","Change the dates")+field("First day",a)+field("Last day",b)});
+    await finish(i.number,p=>p.from===a&&p.until===b)});
+}
+async function remove(){
+  if(!await ask("Remove this poster?","Nobody new will see it.","Remove it"))return;
+  work(async()=>{say("Removing it.","",.3);
+    const i=await gh("/issues","POST",{title:"[Poster] Change",body:field("What do you want to do?","Remove the poster")});
+    await finish(i.number,p=>!p.id)});
+}
+
+$("phone").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{photo=await shrink(f)}catch(x){return say(x.message,"bad")}
+  URL.revokeObjectURL($("pic").src);$("pic").src=URL.createObjectURL(photo);$("pic").hidden=false;$("add").hidden=true;$("say").hidden=true;
+  $("phone").setAttribute("aria-label","Choose another photo");$("under").textContent="This is how it looks in the app. Tap it to change the photo.";
+};
+$("chips").onclick=e=>{const n=+e.target.dataset.d;if(!n)return;if(!$("from").value||$("from").value<today())$("from").value=today();$("until").value=plus($("from").value,n-1)};
+$("send").onclick=()=>{if(!busy)send()};
+$("connect").onclick=async()=>{
+  const bad=t=>{$("lockbad").hidden=false;$("lockbad").textContent=t},k=$("key").value.trim();$("lockbad").hidden=true;
+  if(!/^github_pat_\w+$/.test(k))return bad("This does not look right. The key starts with github_pat_");
+  key=k;$("connect").disabled=true;
+  try{const u=await gh("https://api.github.com/user");if(u.login!==OWNER)throw new Error("This key is from another GitHub account.");await gh("/issues?per_page=1");
+    try{localStorage.setItem(STORE,k)}catch(e){}$("key").value="";view()}
+  catch(e){key="";bad(/any more/.test(e.message)?"GitHub does not know this key. Copy it again, all of it.":e.message)}
+  $("connect").disabled=false;
+};
+$("out").onclick=async()=>{if(!await ask("Disconnect this phone?","You will need the key again to send posters from here.","Disconnect"))return;key="";try{localStorage.removeItem(STORE)}catch(e){}$("say").hidden=true;view()};
+addEventListener("beforeunload",e=>{if(busy)e.preventDefault()});
+$("from").value=today();$("until").value=plus(today(),6);
+view();
+</script>
+</body>
+</html>

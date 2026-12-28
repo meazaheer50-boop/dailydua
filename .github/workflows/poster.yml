@@ -1,6 +1,7 @@
 name: Poster
 
-# The two forms under Issues > New issue. Only the owner of this repository can use them.
+# Messages from the poster page (/tamam/poster/) and the two forms under Issues > New issue.
+# Only the owner of this repository can use them.
 on:
   issues:
     types: [opened, edited]
@@ -49,3 +50,9 @@ jobs:
           [ -f "$MESSAGE" ] || echo "Something went wrong and nothing changed. Tell Claude." > "$MESSAGE"
           gh issue comment "$NUMBER" --body-file "$MESSAGE"
           if [ "${{ steps.poster.outputs.ok }}" = yes ]; then gh issue close "$NUMBER"; fi
+      - name: Clear the photo pieces
+        if: always() && github.event_name == 'issues'
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments?per_page=100" --jq ".[] | select(.user.login == \"$GITHUB_REPOSITORY_OWNER\" and (.body | startswith(\"tamam-photo \"))) | .id" | while read -r id; do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/comments/$id"
+          done

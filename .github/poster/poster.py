@@ -1,5 +1,6 @@
-"""Reads one of the two poster forms (BODY) and updates dua/poster.json. What happened goes to MESSAGE for the reply."""
-import datetime as dt, io, json, os, re, sys, urllib.request
+"""Reads a poster message (BODY), from the poster page or from one of the two forms, and updates dua/poster.json.
+What happened goes to MESSAGE for the reply."""
+import base64, datetime as dt, io, json, os, re, subprocess, urllib.request
 from pathlib import Path
 
 DUA = Path("dua")
@@ -75,20 +76,42 @@ def fetch(url):
     return data
 
 
+def owners_comments(number):
+    """The page sends the photo in pieces, as comments. Only the owner's own ones count."""
+    repo, owner = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_REPOSITORY_OWNER"]
+    out = subprocess.run(["gh", "api", "--paginate", "--slurp", f"repos/{repo}/issues/{number}/comments?per_page=100"], check=True, capture_output=True, text=True).stdout
+    return [c["body"] for page in json.loads(out) for c in page if c["user"]["login"] == owner]
+
+
+def join(bodies, count):
+    pieces = {}
+    for b in bodies:
+        if m := re.fullmatch(r"tamam-photo (\d+)/(\d+)\s+([A-Za-z0-9+/=]+)\s*", b):
+            if int(m[2]) == count:
+                pieces[int(m[1])] = m[3]
+    if sorted(pieces) != list(range(1, count + 1)):
+        raise Problem("Part of the photo did not arrive. Send it again.")
+    try:
+        return base64.b64decode("".join(pieces[i] for i in range(1, count + 1)), validate=True)
+    except ValueError:
+        raise Problem("The photo did not arrive well. Send it again.")
+
+
 def nice(iso):
     d = dt.date.fromisoformat(iso)
     return f"{d.day} {MONTHS[d.month - 1].capitalize()} {d.year}"
 
 
-def run(body, number, get=fetch):
+def run(body, number, get=fetch, comments=owners_comments):
     f, file = fields(body), DUA / "poster.json"
     now = json.loads(file.read_text())
     if "Photo" in f:
         a, b = span(day(f["First day"], "first day"), day(f["Last day"], "last day"))
         link = PHOTO.search(f["Photo"])
-        if not link:
+        inside = re.fullmatch(r"In the comments: (\d{1,2})", f["Photo"])
+        if not link and not inside:
             raise Problem("There is no photo in the form. Add it, wait until \u201cUploading\u201d is gone, then submit.")
-        data, size = shrink(get(link[0]))
+        data, size = shrink(join(comments(number), int(inside[1])) if inside else get(link[0]))
         name = f"poster-{number}.jpg"
         for old in DUA.glob("poster-*.jpg"):
             if re.fullmatch(r"poster-\d+\.jpg", old.name):

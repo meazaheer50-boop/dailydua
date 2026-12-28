@@ -28,6 +28,7 @@ jobs:
           mkdir -p _site
           cp index.html manifest.webmanifest icon.svg _site/
           cp -r dua _site/dua
+          cp -r poster _site/poster
 
       - uses: actions/configure-pages@v5
 
