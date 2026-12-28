@@ -126,7 +126,7 @@ sharing a dua as a picture, qibla.
 
 ## Prayer times and Islamic date for Mauritius (27 Dec 2026)
 - He wants Mauritius only, start times only, and everything automatic. All worked out on the phone, no internet.
-- Times: sun over Port Louis; sehri ends at 18 degrees minus 2 min; Fajr 10 min after that; Zohr noon + 6; Asr Hanafi (Shafi'i by a switch in Settings); Maghrib sunset + 2; Esha 17 degrees + 2. This gives exactly the start times on jummahmasjid.org for 27 Dec 2026, and sehri/iftar of 29 Nov 2026. Not checked on other days of the year.
+- Times: sun over Port Louis; sehri ends at 18 degrees minus 2 min; Fajr 10 min after that; Zohr noon + 6; Asr Shafi'i by default since 1.9, his wish (Hanafi, which the mosque uses, by a switch in Settings); Maghrib sunset + 2; Esha 17 degrees + 2. This gives exactly the start times on jummahmasjid.org for 27 Dec 2026, and sehri/iftar of 29 Nov 2026. Not checked on other days of the year.
 - He asked whether to get the mosque's permission, so their timetable (namaztimes.jummahmasjid.org) was NOT opened in his browser or copied. Do not copy it without their yes.
 - Islamic date: month starts Muharram to Rajab 1448 from the Mauritius Hilaal Committee; later ones to 2037 from Yallop's crescent rule at Port Louis (threshold 0.03 fits all seven). The setting moves it -2..+2 under a new key, `hijri_adjust_mu`.
 - UI test: `wm size` kills the emulator (all versions tried); use `wm density`. The emulator version is pinned.

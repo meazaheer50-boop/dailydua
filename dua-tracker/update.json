@@ -1,9 +1,9 @@
 {
-  "release": 6,
-  "announce": true,
-  "version": "1.8",
+  "release": 7,
+  "announce": false,
+  "version": "1.9",
   "notes": [
-    "The name under the icon is now Tamām."
+    "Asr now starts at the Shafi’i time. You can choose Hanafi in Settings."
   ],
   "url": "https://github.com/meazaheer50-boop/tamam/releases/download/dua-tracker-latest/DailyDua.apk"
 }

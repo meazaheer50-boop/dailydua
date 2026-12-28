@@ -226,12 +226,12 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
                         Padded {
                             Text("Start of Asr", style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
                             Text(
-                                "Scholars differ. Hanafi is later, and the Jummah Mosque uses it. Shafi\u2019i is earlier.",
+                                "Scholars differ. Shafi\u2019i is earlier. Hanafi is later, and the Jummah Mosque uses it.",
                                 style = DuaType.caption,
                                 color = c.inkMuted,
                             )
                             Spacer(Modifier.height(10.dp))
-                            Segmented(listOf("Hanafi", "Shafi\u2019i"), if (settings.earlyAsr) 1 else 0) { vm.setEarlyAsr(it == 1) }
+                            Segmented(listOf("Shafi\u2019i", "Hanafi"), if (settings.earlyAsr) 0 else 1) { vm.setEarlyAsr(it == 0) }
                             Spacer(Modifier.height(10.dp))
                             Text(
                                 "Prayer times are worked out for Port Louis and the coast. On high ground such as Curepipe, Maghrib can be a few minutes later. If your mosque gives another time, follow your mosque.",

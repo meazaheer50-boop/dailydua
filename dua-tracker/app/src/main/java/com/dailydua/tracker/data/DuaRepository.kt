@@ -24,8 +24,8 @@ data class Settings(
     val salamIntro: Boolean = true,
     /** Days added to the calculated Islamic date, to match the local moon sighting. */
     val hijriAdjust: Int = 0,
-    /** Asr by the earlier (Shafi'i) shadow instead of the later (Hanafi) one. */
-    val earlyAsr: Boolean = false,
+    /** Asr by the earlier (Shafi'i) shadow, unless the later (Hanafi) one was chosen. */
+    val earlyAsr: Boolean = true,
     val prayerTimes: Boolean = true,
     /** The "Daily remembrance" card on Today, with how many duas are done. */
     val dailyCard: Boolean = true,
@@ -77,7 +77,7 @@ class DuaRepository(internal val context: AppContext) {
             keepScreenOn = p[keepOn] ?: true,
             salamIntro = p[salamKey] ?: true,
             hijriAdjust = p[hijriKey] ?: 0,
-            earlyAsr = p[earlyAsrKey] ?: false,
+            earlyAsr = p[earlyAsrKey] ?: true,
             prayerTimes = p[prayerTimesKey] ?: true,
             dailyCard = p[dailyCardKey] ?: true,
             tasbihTarget = p[tasbihKey] ?: 33,

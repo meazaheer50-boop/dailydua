@@ -458,9 +458,13 @@ class ScreenTour {
             shot("20b_reminder_dropdown", 1000)
             back()
             rule.onNodeWithText("Cancel").performClick()
-            rule.onNodeWithText("Shafi\u2019i").performScrollTo().performClick()
+            // Shafi'i is chosen until the user picks Hanafi.
+            check(com.dailydua.tracker.data.Settings().earlyAsr) { "Asr should start at the Shafi'i time" }
+            rule.onNodeWithText("Hanafi").performScrollTo()
             shot("20b2_asr_setting", 700)
-            rule.onNodeWithText("Hanafi").performScrollTo().performClick()
+            rule.onNodeWithText("Hanafi").performClick()
+            shot("20b2_asr_hanafi", 700)
+            rule.onNodeWithText("Shafi\u2019i").performScrollTo().performClick()
             // The switch takes the prayer times off Today and brings them back.
             rule.onNodeWithText("Prayer times").performScrollTo().performClick()
             rule.waitUntil(5000) { rule.onAllNodesWithText("Hanafi").fetchSemanticsNodes().isEmpty() }
@@ -509,6 +513,7 @@ class ScreenTour {
             pt.of(com.dailydua.tracker.data.Day.of(2026, 12, 27)).let {
                 check(it == com.dailydua.tracker.data.PrayerDay(hm(4, 4), hm(4, 14), hm(5, 30), hm(12, 17), hm(16, 50), hm(18, 54), hm(20, 13))) { "Prayer times: $it" }
             }
+            pt.of(com.dailydua.tracker.data.Day.of(2026, 12, 27), earlyAsr = true).asr.let { check(it in hm(15, 30)..hm(15, 50)) { "Shafi'i Asr: $it" } }
             pt.of(com.dailydua.tracker.data.Day.of(2026, 11, 29)).let { check(it.sehriEnds == hm(3, 56) && it.maghrib == hm(18, 38)) { "Prayer times: $it" } }
             for (n in 0L..4000L) pt.of(com.dailydua.tracker.data.Day(20800 + n)).let { p ->
                 val t = listOf(p.sehriEnds, p.fajr, p.sunrise, p.zohr, p.asr, p.maghrib, p.esha)
