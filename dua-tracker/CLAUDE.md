@@ -139,6 +139,6 @@ sharing a dua as a picture, qibla.
 - Islamic date table ends 31 Dec 2036; after that it falls back to the Saudi calendar. Prayer times have no end.
 
 ## Posters he sends himself (28 Dec 2026)
-- Two GitHub issue forms on branch `main` (`.github/ISSUE_TEMPLATE/`): "Send a poster to the app" and "Change the dates, or remove the poster". Address: https://github.com/meazaheer50-boop/tamam/issues/new/choose. `poster.yml` runs `.github/poster/poster.py`, which updates `dua/poster.json`, shrinks the photo, publishes the page and answers in the issue. Only the owner's issues count; everyone else's are ignored.
-- Forms instead of a page with a saved key, for safety: a key that can write to this repository could change the signed app.
-- Posters reach only version 1.7 or newer (older ones look at the old page address). Each phone shows a poster once.
+- His own page: https://meazaheer50-boop.github.io/tamam/poster/ (branch `main`, `poster/index.html`). It shows what is in the app, sends a photo with dates, changes dates, removes. Needs a fine-grained GitHub key of his, limited to this repository with Issues: Read and write, kept in his browser. That key cannot touch code or releases; never widen it (contents access could change the app).
+- How it works: the page opens an issue, puts the photo in the comments as base64 pieces, then renames the issue to "[Poster] ...". `poster.yml` (owner's messages only) runs `.github/poster/poster.py`, updates `dua/poster.json`, starts `pages.yml`, answers in the issue and deletes the pieces. Two issue forms do the same by hand: /issues/new/choose.
+- Posters reach only version 1.7 or newer. Each phone shows a poster once. He removed all posters on 28 Dec; ask before sending one, and check first whether he has sent one himself.
