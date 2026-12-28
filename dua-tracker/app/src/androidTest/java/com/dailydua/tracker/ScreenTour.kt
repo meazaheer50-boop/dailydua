@@ -585,7 +585,7 @@ class ScreenTour {
             // The icon and name as Android draws them on the home screen.
             val pm = inst.targetContext.packageManager
             val info = inst.targetContext.applicationInfo
-            check(pm.getApplicationLabel(info).toString() == "\u062a\u0645\u0627\u0645") { "The app is called " + pm.getApplicationLabel(info) }
+            check(pm.getApplicationLabel(info).toString() == "Tam\u0101m") { "The app is called " + pm.getApplicationLabel(info) }
             val bmp = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888)
             pm.getApplicationIcon(info).apply { setBounds(0, 0, 512, 512); draw(android.graphics.Canvas(bmp)) }
             val dir = File(inst.targetContext.getExternalFilesDir(null), "shots").apply { mkdirs() }

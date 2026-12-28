@@ -1,9 +1,9 @@
 {
-  "release": 5,
-  "announce": true,
-  "version": "1.7",
+  "release": 6,
+  "announce": false,
+  "version": "1.8",
   "notes": [
-    "You can hide the “Daily remembrance” card in Settings."
+    "The name under the icon is now Tamām."
   ],
   "url": "https://github.com/meazaheer50-boop/tamam/releases/download/dua-tracker-latest/DailyDua.apk"
 }
