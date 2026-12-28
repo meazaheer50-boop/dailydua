@@ -1,6 +1,6 @@
 {
   "release": 9,
-  "announce": false,
+  "announce": true,
   "version": "2.1",
   "notes": [
     "Every dua now has its meaning in French."
