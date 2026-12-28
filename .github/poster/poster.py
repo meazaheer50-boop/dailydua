@@ -13,9 +13,14 @@ class Problem(Exception):
     pass
 
 
+def clean(body):
+    """Without the footer that some tools add under a message."""
+    return re.split(r"\n\s*\n---\s*\n", body.replace("\r", ""))[0]
+
+
 def fields(body):
     out = {}
-    for part in re.split(r"^### ", body.replace("\r", ""), flags=re.M)[1:]:
+    for part in re.split(r"^### ", clean(body), flags=re.M)[1:]:
         name, _, value = part.partition("\n")
         value = value.strip()
         out[name.strip()] = "" if value == "_No response_" else value
@@ -86,7 +91,7 @@ def owners_comments(number):
 def join(bodies, count):
     pieces = {}
     for b in bodies:
-        if m := re.fullmatch(r"tamam-photo (\d+)/(\d+)\s+([A-Za-z0-9+/=]+)\s*", b):
+        if m := re.fullmatch(r"tamam-photo (\d+)/(\d+)\s+([A-Za-z0-9+/=]+)\s*", clean(b)):
             if int(m[2]) == count:
                 pieces[int(m[1])] = m[3]
     if sorted(pieces) != list(range(1, count + 1)):
