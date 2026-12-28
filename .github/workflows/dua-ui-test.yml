@@ -3,7 +3,7 @@ name: Dua Tracker UI test
 on:
   workflow_dispatch:
   push:
-    branches: [dua-tracker, dua-french]
+    branches: [dua-tracker]
     paths:
       - 'dua-tracker/**'
       - '.github/workflows/dua-ui-test.yml'

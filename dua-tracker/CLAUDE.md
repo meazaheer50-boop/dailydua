@@ -143,17 +143,16 @@ sharing a dua as a picture, qibla.
 - How it works: the page opens an issue, puts the photo in the comments as base64 pieces, then renames the issue to "[Poster] ...". `poster.yml` (owner's messages only) runs `.github/poster/poster.py`, updates `dua/poster.json`, starts `pages.yml`, answers in the issue and deletes the pieces. Two issue forms do the same by hand: /issues/new/choose.
 - Posters reach only version 1.7 or newer. Each phone shows a poster once. He removed all posters on 28 Dec; ask before sending one, and check first whether he has sent one himself.
 
-## French version (researched 28 Dec 2026, not started)
+## French version (live since 2.0, 28 Dec 2026)
 - He has nobody to check translations, so French meanings must come from trusted published sources, copied exactly, never translated by us.
 - Quran (32 duas and all surahs): Hamidullah, `quran_fr.json` in npm `quran-json` (from Tanzil). Check Tanzil's and QuranEnc.com's terms first.
 - Hadith duas: 1) HadeethEnc.com API (`language=fr`, no key; terms: text unchanged, credit HadeethEnc.com, no bad ads, app use allowed). `french/search.py` found French for about 32 of 61; check each match by eye, it only compares words. 2) "Les Invocations quotidiennes et la Roqya légiférée" (d1.islamhouse.com/data/fr/ih_books/single/fr-doaa-walrruqyt-alshareia.pdf). 3) "La citadelle du musulman", chapters 1-22 on IslamHouse (b.islamhouse.com/fr/audios/169380; translated by Terghînî and Leenen, revised by Ismael Mahmûd Al-Lakhamî).
 - Do not copy: Al-Jeraissy's Anthologie (all rights reserved), hisnulmuslim.com (Tawhid's book).
 
-### Built on branch `dua-french` (28 Dec 2026), not merged, nobody has it
+### How it is built
 - `data/Lang.kt`: `t("English", "Français")` everywhere on screen; `Lang.french` follows the phone unless "en"/"fr" is chosen in Settings (key `language`). `SampleDuas.all` and `Mushaf.all` give the French ones by themselves. Any new text needs both languages.
 - `data/FrenchData.kt` is made by `french/build.py` from `french/duas.py`, `khatm.txt`, `qunoot.txt`; it stops being right if a published text differs from its source by one letter (it lists problems). Sources live outside the repository.
 - Khatm and Qunoot: our own French, he said to translate them directly; the note in the app says no scholar has read it. One Khatm line about "usurping Jews" is left without French on purpose; he was told.
 - 10 duas have no published French yet and say so in the app.
 - Test app beside the real one: `gradle :app:assembleRelease -PtestApp=FR` (id `.test`, own backup file, no update notices). `FrenchTour` walks through in French after `ScreenTour`.
 - `update.json` may have `notes_fr`.
-- To release: merge into `dua-tracker`, remove `dua-french` from the UI test's branches.

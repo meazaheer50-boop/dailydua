@@ -1,9 +1,14 @@
 {
-  "release": 7,
-  "announce": false,
-  "version": "1.9",
+  "release": 8,
+  "announce": true,
+  "version": "2.0",
   "notes": [
+    "The app is now in French too. Choose it in Settings, under Language.",
     "Asr now starts at the Shafi’i time. You can choose Hanafi in Settings."
+  ],
+  "notes_fr": [
+    "L’application est maintenant aussi en français. Choisis la langue dans Réglages.",
+    "Asr commence maintenant à l’heure chaféite. Tu peux choisir Hanafite dans Réglages."
   ],
   "url": "https://github.com/meazaheer50-boop/tamam/releases/download/dua-tracker-latest/DailyDua.apk"
 }
