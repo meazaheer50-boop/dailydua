@@ -16,7 +16,7 @@ import kotlin.math.*
 
 const val W = 1080f; const val H = 1920f; const val DEN = 2.625f
 /** Time added in the opening (none now), and for the prayer times scene. */
-const val NEWL = 0f; const val PRAY = 4.6f
+const val NEWL = 0f; const val PRAY = 0f
 const val DUR = 69.2f + NEWL + .5f + PRAY
 /** Voice time to film time: the pauses added between sections. Must match cut.py. */
 fun f(v: Float) = v + when { v < 1.55f -> 0.6f; v < 3.3f -> 1.5f; v < 16.5f -> 1.5f + NEWL; v < 32.5f -> 1.5f + NEWL + PRAY; v < 41.65f -> 1.75f + NEWL + PRAY; v < 43.7f -> 3.25f + NEWL + PRAY; v < 58.4f -> 3.55f + NEWL + PRAY; else -> 4.15f + NEWL + PRAY }
@@ -236,8 +236,8 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
         val pos = s0 + (start - s0) * go - Offset(0f, dist * flick((t - at) / d)); val pr = 1 - .12f * ease((t - at + .1f) / .1f)
         drawCircle(Color.Black.copy(alpha = .28f * a), 58f * pr, pos + Offset(0f, 10f)); drawCircle(Color.White.copy(alpha = .84f * a), 52f * pr, pos); drawCircle(Color(0xFF0A6B57).copy(alpha = .5f * a), 52f * pr, pos, style = Stroke(5f))
     }
-    val todayCuts = listOf(126f, 400f, 890f, 1065f, 1245f, 1336f, 1577f, 1814f, 2050f, 2131f); val setCuts = listOf(126f, 418f, 1620f, 2131f)
-    val card = Rect(42f, 1356f, 1038f, 1561f)
+    val todayCuts = listOf(126f, 430f, 930f, 1402f, 1577f, 1757f, 1848f, 2089f, 2131f); val setCuts = listOf(126f, 418f, 1620f, 2131f)
+    val card = Rect(42f, 1868f, 1038f, 2073f)
     /** The highlight in the tab bar slides from Today to Settings, stretching like a drop. */
     fun tabBar(at: Float) {
         val k = (t - at) / .42f; val l = Rect(0f, 2131f, 540f, 2400f); val r = Rect(540f, 2131f, 1080f, 2400f); val all = Rect(0f, 2131f, 1080f, 2400f)
@@ -298,10 +298,10 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
                 val up = ease((t - f(6.95f)) / .8f)
                 val y0 = mix(610f, 168f, up) - 40f * ease((t - a0 + .3f) / .3f); layer(1 - ease((t - a0 + .3f) / .3f)) { icon(W / 2, y0, mix(300f, 140f, up), snap(t - t0))
                 val name = cl((t - f(2.1f)) / .2f)
-                text("Tamam", W / 2, y0 + mix(200f, 84f, up) + (1 - out((t - f(2.1f)) / .5f)) * 40, mix(132f, 88f, up), 800, ink, name) }
+                text("Tam\u0101m", W / 2, y0 + mix(200f, 84f, up) + (1 - out((t - f(2.1f)) / .5f)) * 40, mix(132f, 88f, up), 800, ink, name) }
                 pill("Duas", 262f, 1100f, f(3.72f), f(6.95f), 50f); pill("Surahs", 530f, 1100f, f(4.85f), f(6.95f), 50f); pill("Tasbih", 822f, 1100f, f(5.98f), f(6.95f), 50f)
                 val r = out((t - f(6.95f)) / 1.1f)
-                phone(Cam(W / 2, mix(2700f, 1168f, r) + bob, 660f)) { bg("hilal"); stagger("today_d", todayCuts, f(6.95f) + .38f) }
+                phone(Cam(W / 2, mix(2700f, 1168f, r) + bob, 660f)) { bg("hilal"); stagger("today_p", todayCuts, f(6.95f) + .38f) }
             }
             // 3. Today and one dua
             t < aPray -> {
@@ -309,8 +309,8 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
                 val z = ease((t - aSheet) / .7f) * (1 - ease((t - aPray + .35f) / .35f))
                 phone(Cam(W / 2, mix(1168f, 900f, z) + bob, mix(660f, 900f, z))) {
                     bg("hilal"); val done = f(16.45f)
-                    if (t < aSheet + .47f) sheet("sheet_waking", { scr("today_d", 1f, Press(card, 63f, aSheet - .08f, .035f)) }, 815f, aSheet) else scr("sheet_waking", 1f, Press(Rect(443f, 2142f, 1030f, 2283f), 70f, done, .05f))
-                    tap(500f, 1490f, aSheet - .08f); tap(736f, 2212f, done)
+                    if (t < aSheet + .47f) sheet("sheet_waking_p", { scr("today_p", 1f, Press(card, 63f, aSheet - .08f, .035f)) }, 815f, aSheet) else scr("sheet_waking_p", 1f, Press(Rect(443f, 2142f, 1030f, 2283f), 70f, done, .05f))
+                    tap(500f, 2002f, aSheet - .08f); tap(736f, 2212f, done)
                     ring(Rect(60f, 1262f, 1020f, 1662f), f(13.45f), f(14.4f)); ring(Rect(78f, 1702f, 1002f, 1846f), f(14.42f), f(15.75f), 28f); ring(Rect(78f, 1850f, 930f, 1986f), f(15.78f), f(16.28f), 28f)
                 }
                 veil(z); head("Your day, ready", 168f, a0 - .02f, aSheet - .1f); head("Read, say, understand", 168f, aSheet + .05f, aPray - .25f, 80f)
@@ -410,7 +410,7 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
                     bg(de, st)
                     val tb = aSet + .42f; val go = (t - tb) / .3f; val at = ds.map { it.first }; val row = Rect(88f, 885f, 992f, 1300f); val sw = listOf(696f, 226f, 226f)
                     if (t < tb + 1.35f && t < cs[0].first) {
-                        if (go < .5f) { val a = 1 - cl(go * 2.5f); clipRect(0f, 0f, 1080f, 2131f) { translate(-34f * cl(go), 0f) { ui("today_d", a) } } }
+                        if (go < .5f) { val a = 1 - cl(go * 2.5f); clipRect(0f, 0f, 1080f, 2131f) { translate(-34f * cl(go), 0f) { ui("today_p", a) } } }
                         if (go > .08f) clipRect(0f, 0f, 1080f, 2131f) { translate(67f * (1 - out(go - .08f)), 0f) { stagger("settings_d", setCuts, tb + .05f, false) } }
                         tabBar(tb)
                     } else {
@@ -449,7 +449,7 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
                 val seq = listOf("sakura", "madinah", "lanterns", "moon"); val d = (aLight - aFull) / seq.size; val i = ((t - aFull) / d).toInt().coerceIn(0, 3); val id = seq[i]
                 ground(id, dim = .16f); head(backgroundDesigns.first { it.first == id }.second, 168f, aFull + i * d, aFull + (i + 1) * d - .02f, 96f)
                 val rise = (1 - out((t - aFull + .05f) / .6f)) * 1700
-                phone(Cam(W / 2, 1168f + bob + rise, 660f * (if (i == 0) 1f else 1 + .05f * (1 - out((t - aFull - i * d) / .4f))))) { bg(id); ui("today_done3") }
+                phone(Cam(W / 2, 1168f + bob + rise, 660f * (if (i == 0) 1f else 1 + .05f * (1 - out((t - aFull - i * d) / .4f))))) { bg(id); ui("today_done3_p") }
             }
             // 10-12. Settings: one screen that scrolls from Theme to Reminders to Reading
             t < aRem1 -> {
@@ -520,16 +520,16 @@ class Film(private val s: DrawScope, private val t: Float, private val tm: TextM
                 fun one(n: String, at: Float, cx: Float, cy: Float, w: Float, rot: Float, d: String) { val k = out((t - at) / .7f); if (t > at) phone(Cam(cx, cy + (1 - k) * 1500 + o + sin(t * 1.1f + cx) * 7, w), rot = rot * k) { bg(d)
                     when (n) {
                         "favs" -> scr(n, 1f, Press(Rect(85f, 443f, 199f, 557f), 57f, at + .75f, .28f), Press(Rect(85f, 680f, 199f, 794f), 57f, at + .92f, .28f))
-                        "today_done3" -> { val q = ease((t - at - .55f) / .8f); val bar = Rect(98f, 694f, 984f, 730f); val num = Rect(94f, 556f, 470f, 656f); val hs = arrayOf(Path().apply { addRect(bar) }, Path().apply { addRect(num) })
-                            if (q >= 1f) ui(n) else { hole(*hs) { ui(n) }; part("today_d", bar); clipRect(98f, 690f, 98f + 532f * q, 734f) { part(n, bar) }; val m = if (q < .34f) "today_d" else if (q < .8f) "today_done1" else n; part(m, num) } }
+                        "today_done3_p" -> { val q = ease((t - at - .55f) / .8f); val bar = Rect(98f, 1206f, 984f, 1242f); val num = Rect(94f, 1068f, 470f, 1168f); val hs = arrayOf(Path().apply { addRect(bar) }, Path().apply { addRect(num) })
+                            if (q >= 1f) ui(n) else { hole(*hs) { ui(n) }; part("today_p", bar); clipRect(98f, 1202f, 98f + 532f * q, 1246f) { part(n, bar) }; val m = if (q < .34f) "today_p" else if (q < .8f) "today_done1_p" else n; part(m, num) } }
                         else -> ui(n)
                     } } }
-                one("favs", f(53.95f), 270f, 1120f, 470f, -7f, "sakura"); one("rem_saved", f(54.85f), 810f, 1120f, 470f, 7f, "minarets"); one("today_done3", f(56.0f), 540f, 1230f, 560f, 0f, "kaaba")
+                one("favs", f(53.95f), 270f, 1120f, 470f, -7f, "sakura"); one("rem_saved", f(54.85f), 810f, 1120f, 470f, 7f, "minarets"); one("today_done3_p", f(56.0f), 540f, 1230f, 560f, 0f, "kaaba")
             }
             // 14. The end
             else -> {
                 ground("quds", dim = .10f); val g = cl((t - aEnd) / .3f); drawRect(deep.copy(alpha = .25f * g))
-                icon(W / 2, 520f, 290f, snap(t - aEnd - .12f)); text("Tamam", W / 2, 715f + (1 - out((t - f(58.7f)) / .5f)) * 40, 140f, 800, ink, cl((t - f(58.7f)) / .2f))
+                icon(W / 2, 520f, 290f, snap(t - aEnd - .12f)); text("Tam\u0101m", W / 2, 715f + (1 - out((t - f(58.7f)) / .5f)) * 40, 140f, 800, ink, cl((t - f(58.7f)) / .2f))
                 sub("A little remembrance, for a complete day", 918f, f(58.56f) + 1.24f, 99f, 46f, ink)
             }
         }
