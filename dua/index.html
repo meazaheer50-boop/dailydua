@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tamam for Android</title>
+<title>Tamām for Android</title>
 <meta name="description" content="Daily duas, surahs to read and listen to, prayer times for Mauritius and a tasbih counter. Free, with no ads.">
 <meta name="theme-color" content="#06231c">
-<meta property="og:title" content="Tamam for Android">
+<meta property="og:title" content="Tamām for Android">
 <meta property="og:description" content="Daily duas, surahs to read and listen to, prayer times for Mauritius and a tasbih counter.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://meazaheer50-boop.github.io/tamam/dua/">
-<meta property="og:image" content="https://meazaheer50-boop.github.io/tamam/dua/share.jpg?2">
+<meta property="og:image" content="https://meazaheer50-boop.github.io/tamam/dua/share.jpg?3">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:J;src:url(j500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:J;src:url(j800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:J;src:url(j500a.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+100-101}
+@font-face{font-family:J;src:url(j800a.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+100-101}
 :root{--deep:#06231c;--ink:#f4fbf8;--soft:#b4cfc5;--mint:#4fe3be;--gold:#f7c654;--line:#ffffff2b}
 *{box-sizing:border-box;margin:0}
 body{font:500 17px/1.6 J,system-ui,sans-serif;color:var(--ink);background:var(--deep);min-height:100vh}
@@ -29,8 +31,7 @@ h2{font-size:1.5rem;margin-bottom:18px}
 .get:active{transform:scale(.97)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:30px}
 .small{color:var(--soft);font-size:.94rem;margin-top:14px;max-width:44ch}
-.arch{position:relative;overflow:hidden;border-radius:36px;background:linear-gradient(#0f8a74,#03302a);padding:44px 0 0;height:min(118vw,540px);max-width:400px;width:100%;margin:auto}
-.arch img{display:block;width:66%;height:auto;margin:auto;border-radius:26px;border:5px solid #0a100e}
+.film{display:block;width:100%;max-width:360px;height:auto;margin:auto;border-radius:28px;background:#03302a}
 ol{padding:0;list-style:none;counter-reset:s;display:grid;gap:18px}
 li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
 li:before{content:counter(s);width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);font-weight:800;display:grid;place-items:center}
@@ -47,13 +48,13 @@ li span{color:var(--soft)}
 <main>
 <section>
 <div class="name"><img src="icon.svg" alt="" width="76" height="76"></div>
-<h1>Tamam</h1>
+<h1>Tamām</h1>
 <p class="lead" style="margin-top:14px">Daily duas, surahs to read and listen to, prayer times for Mauritius and a tasbih counter. Free, with no ads.</p>
 <p id="ios">This download is for Android phones. It will not open on an iPhone.</p>
 <a class="get" href="https://github.com/meazaheer50-boop/tamam/releases/download/dua-tracker-latest/Tamam.apk">Download for Android</a>
 <p class="small">About 70 MB, so Wi-Fi is best. Works on Android 8 or newer.</p>
 </section>
-<div class="arch"><img src="today.webp" width="540" height="956" alt="The Today page of the app, with the prayer times and the day's duas"></div>
+<video class="film" controls playsinline preload="none" poster="tamam.jpg" width="720" height="1280" aria-label="Video: what is in the Tamām app, 1 minute 10, with a voice"><source src="tamam.mp4" type="video/mp4"></video>
 <div class="more">
 <section>
 <h2>How to install</h2>
@@ -65,7 +66,7 @@ li span{color:var(--soft)}
 </section>
 <section>
 <h2>Already have it?</h2>
-<p>Tamam is the new name of Daily Dua. It is the same app. Install the new version over the old one. Don’t uninstall first. Your reminders, favourites and settings stay.</p>
+<p>Tamām is the new name of Daily Dua. It is the same app. Install the new version over the old one. Don’t uninstall first. Your reminders, favourites and settings stay.</p>
 <p style="margin-top:14px">From version 1.3 the app tells you when there is a new version.</p>
 </section>
 </div>
