@@ -1,6 +1,6 @@
 {
   "release": 6,
-  "announce": false,
+  "announce": true,
   "version": "1.8",
   "notes": [
     "The name under the icon is now Tamām."
