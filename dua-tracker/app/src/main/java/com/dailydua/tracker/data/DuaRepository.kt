@@ -37,6 +37,8 @@ data class Settings(
     val pagesMode: Boolean = false,
     val background: String = "emerald",
     val design: String = "dunes",
+    /** "en", "fr", or empty for the phone's language. */
+    val language: String = "",
 )
 
 class DuaRepository(internal val context: AppContext) {
@@ -57,6 +59,7 @@ class DuaRepository(internal val context: AppContext) {
     private val cleanKey = booleanPreferencesKey("clean_pages")
     private val backgroundKey = stringPreferencesKey("background")
     private val designKey = stringPreferencesKey("background_design")
+    private val languageKey = stringPreferencesKey("language")
     private val startedKey = booleanPreferencesKey("backup_started")
     private val introKey = booleanPreferencesKey("intro_seen")
     private val toneKey = intPreferencesKey("reading_tone3")
@@ -85,7 +88,8 @@ class DuaRepository(internal val context: AppContext) {
             pagesMode = p[pagesModeKey] ?: false,
             background = p[backgroundKey] ?: "emerald",
             design = p[designKey] ?: "dunes",
-        )
+            language = p[languageKey] ?: "",
+        ).also { Lang.use(it.language) }
     }
 
     val favorites: Flow<Set<String>> = context.store.data.map { it[favoritesKey] ?: emptySet() }
@@ -121,6 +125,7 @@ class DuaRepository(internal val context: AppContext) {
     suspend fun setPagesMode(on: Boolean) { context.store.edit { it[pagesModeKey] = on } }
     suspend fun setCleanPages(on: Boolean) { context.store.edit { it[cleanKey] = on } }
     suspend fun setBackground(id: String) { context.store.edit { it[backgroundKey] = id } }
+    suspend fun setLanguage(choice: String) { context.store.edit { it[languageKey] = choice } }
     suspend fun setDesign(id: String) { context.store.edit { it[designKey] = id } }
 
     suspend fun toggleDone(date: Day, duaId: String) {

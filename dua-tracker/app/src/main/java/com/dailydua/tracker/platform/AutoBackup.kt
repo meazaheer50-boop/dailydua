@@ -37,7 +37,9 @@ import java.io.File
 object AutoBackup {
     private const val TAG = "AutoBackup"
     private const val NAME = "daily-dua-backup.json"
-    private const val FOLDER = "Documents/DailyDua/"
+    /** A test build next to the real app keeps its own file, so it never touches the real backup. */
+    private val DIR = if (com.dailydua.tracker.BuildConfig.APPLICATION_ID == "com.dailydua.tracker") "DailyDua" else "DailyDuaTest"
+    private val FOLDER = "Documents/$DIR/"
     private const val PREFS = "backup_target"
 
     /**
@@ -52,7 +54,7 @@ object AutoBackup {
         private set
 
     private val backupFile: File
-        get() = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "DailyDua/$NAME")
+        get() = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "$DIR/$NAME")
 
     /** With all-files access the app reads and writes the backup as an ordinary file, so it survives reinstalls. */
     fun hasFileAccess(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && Environment.isExternalStorageManager()

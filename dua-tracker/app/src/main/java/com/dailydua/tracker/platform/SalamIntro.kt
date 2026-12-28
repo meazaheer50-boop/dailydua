@@ -1,5 +1,6 @@
 package com.dailydua.tracker.platform
 
+import com.dailydua.tracker.data.t
 import android.graphics.Paint
 import android.graphics.PathMeasure
 import android.graphics.RectF
@@ -153,7 +154,7 @@ fun SalamIntro(show: Boolean, onDone: () -> Unit) {
             }
         }
         Text(
-            "Peace be upon you",
+            t("Peace be upon you", "Que la paix soit sur vous"),
             style = DuaType.caption.copy(fontSize = 15.sp, letterSpacing = 0.4.sp, textAlign = TextAlign.Center),
             color = c.inkMuted,
             modifier = Modifier

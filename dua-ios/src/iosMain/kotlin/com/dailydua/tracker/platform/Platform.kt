@@ -28,6 +28,8 @@ import platform.Foundation.NSCalendarUnitDay
 import platform.Foundation.NSCalendarUnitMonth
 import platform.Foundation.NSCalendarUnitYear
 import platform.Foundation.NSData
+import platform.Foundation.NSLocale
+import platform.Foundation.preferredLanguages
 import platform.Foundation.NSDate
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSTimeZone
@@ -178,3 +180,6 @@ fun SystemBarsHidden(hidden: Boolean) = DisposableEffect(hidden) {
     StatusBar.setHidden(hidden)
     onDispose { StatusBar.setHidden(false) }
 }
+
+/** The phone's language, such as "fr". */
+fun phoneLanguage(): String = (NSLocale.preferredLanguages.firstOrNull() as? String)?.substringBefore('-') ?: "en"

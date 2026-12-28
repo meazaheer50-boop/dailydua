@@ -1,5 +1,6 @@
 package com.dailydua.tracker.ui
 
+import com.dailydua.tracker.data.t
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -62,9 +63,9 @@ fun PrayerCard(earlyAsr: Boolean) {
             .padding(horizontal = 12.dp, vertical = 16.dp),
     ) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp)) {
-            Text("Prayer times in Mauritius, now ${PrayerTimes.clock(minute)}", style = DuaType.caption, color = c.inkMuted)
-            Text("$name at ${PrayerTimes.clock(at)}", style = DuaType.title, color = c.ink)
-            Text(if (next < 0) "Tomorrow, in ${span(left)}" else "In ${span(left)}", style = DuaType.caption.copy(fontWeight = FontWeight.SemiBold), color = c.brand)
+            Text(t("Prayer times in Mauritius, now ${PrayerTimes.clock(minute)}", "Heures de prière à Maurice, il est ${PrayerTimes.clock(minute)}"), style = DuaType.caption, color = c.inkMuted)
+            Text(t("$name at ${PrayerTimes.clock(at)}", "$name à ${PrayerTimes.clock(at)}"), style = DuaType.title, color = c.ink)
+            Text(if (next < 0) t("Tomorrow, in ${span(left)}", "Demain, dans ${span(left)}") else t("In ${span(left)}", "Dans ${span(left)}"), style = DuaType.caption.copy(fontWeight = FontWeight.SemiBold), color = c.brand)
         }
         Spacer(Modifier.height(12.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -81,13 +82,13 @@ fun PrayerCard(earlyAsr: Boolean) {
                     val clock = PrayerTimes.clock(time).split(' ')
                     Text(label, style = DuaType.caption.copy(fontSize = 12.sp), color = if (on) c.onBrand else c.inkMuted, maxLines = 1, softWrap = false)
                     Text(clock[0], style = DuaType.body.copy(fontWeight = FontWeight.Bold), color = if (on) c.onBrand else c.ink, maxLines = 1, softWrap = false)
-                    Text(clock[1], style = DuaType.caption.copy(fontSize = 11.sp), color = if (on) c.onBrand else c.inkMuted, maxLines = 1)
+                    if (clock.size > 1) Text(clock[1], style = DuaType.caption.copy(fontSize = 11.sp), color = if (on) c.onBrand else c.inkMuted, maxLines = 1)
                 }
             }
         }
         Spacer(Modifier.height(10.dp))
         Text(
-            "Sehri ends ${PrayerTimes.clock(shown.sehriEnds)}. Sunrise ${PrayerTimes.clock(shown.sunrise)}.",
+            t("Sehri ends ${PrayerTimes.clock(shown.sehriEnds)}. Sunrise ${PrayerTimes.clock(shown.sunrise)}.", "Fin du sehri ${PrayerTimes.clock(shown.sehriEnds)}. Lever du soleil ${PrayerTimes.clock(shown.sunrise)}."),
             style = DuaType.caption, color = c.inkMuted, textAlign = TextAlign.Start,
             modifier = Modifier.padding(horizontal = 6.dp),
         )

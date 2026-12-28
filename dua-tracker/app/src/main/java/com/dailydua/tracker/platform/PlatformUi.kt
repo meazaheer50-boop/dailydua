@@ -1,5 +1,6 @@
 package com.dailydua.tracker.platform
 
+import com.dailydua.tracker.data.t
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -21,8 +22,8 @@ import kotlinx.coroutines.launch
 
 /* The few pieces of screen that only make sense on Android. The iPhone app has its own version of this file. */
 
-const val COUNTER_HINT = "Tap the circle or press volume down. Works with the screen off too."
-const val SAVED_NOTE = "Your reminders, favourites, playlist and settings are saved automatically and come back if you reinstall the app."
+val COUNTER_HINT get() = t("Tap the circle or press volume down. Works with the screen off too.", "Touche le cercle ou appuie sur volume bas. Marche aussi écran éteint.")
+val SAVED_NOTE get() = t("Your reminders, favourites, playlist and settings are saved automatically and come back if you reinstall the app.", "Tes rappels, favoris, liste et réglages sont enregistrés automatiquement et reviennent si tu réinstalles l’application.")
 
 /** Sheets stop above the navigation buttons. */
 const val SHEET_TO_EDGE = false
@@ -37,21 +38,21 @@ fun BackupAccessPrompt() {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = {},
             containerColor = Tokens.colors.surface200,
-            title = { Text("Bring your setup back", style = DuaType.title, color = Tokens.colors.ink) },
+            title = { Text(t("Bring your setup back", "Retrouver tes réglages"), style = DuaType.title, color = Tokens.colors.ink) },
             text = {
                 Text(
-                    "Tam\u0101m keeps a backup of your reminders, favourites and settings on this phone. To read it, allow Tam\u0101m to access files, then come back. This is asked once.",
+                    t("Tam\u0101m keeps a backup of your reminders, favourites and settings on this phone. To read it, allow Tam\u0101m to access files, then come back. This is asked once.", "Tam\u0101m garde sur ce téléphone une copie de tes rappels, favoris et réglages. Pour la lire, autorise Tam\u0101m à accéder aux fichiers, puis reviens. C’est demandé une seule fois."),
                     style = DuaType.body, color = Tokens.colors.inkMuted,
                 )
             },
             confirmButton = {
                 androidx.compose.material3.TextButton(onClick = {
                     runCatching { accessContext.startActivity(AutoBackup.accessIntent()) }
-                }) { Text("Allow", color = Tokens.colors.brand) }
+                }) { Text(t("Allow", "Autoriser"), color = Tokens.colors.brand) }
             },
             dismissButton = {
                 androidx.compose.material3.TextButton(onClick = { AutoBackup.declineAccess() }) {
-                    Text("Not now", color = Tokens.colors.inkMuted)
+                    Text(t("Not now", "Pas maintenant"), color = Tokens.colors.inkMuted)
                 }
             },
         )
@@ -64,7 +65,7 @@ fun ExactAlarmHint() {
     val c = Tokens.colors
     if (!ReminderScheduler.canScheduleExact(context)) {
         Text(
-            "Tap here to allow exact alarms, so reminders arrive on the minute.",
+            t("Tap here to allow exact alarms, so reminders arrive on the minute.", "Touche ici pour autoriser les alarmes exactes, afin que les rappels arrivent à la minute."),
             style = DuaType.caption.copy(fontWeight = FontWeight.SemiBold),
             color = c.brand,
             modifier = Modifier
@@ -91,13 +92,13 @@ fun RestoreBackup() {
             val ok = AutoBackup.restoreFrom(uri)
             android.widget.Toast.makeText(
                 restoreContext,
-                if (ok) "Your setup is back" else "That file is not a Tam\u0101m backup",
+                if (ok) t("Your setup is back", "Tes réglages sont revenus") else t("That file is not a Tam\u0101m backup", "Ce fichier n’est pas une sauvegarde Tam\u0101m"),
                 android.widget.Toast.LENGTH_SHORT,
             ).show()
         }
     }
     Pill(
-        text = "Restore from a backup file",
+        text = t("Restore from a backup file", "Restaurer depuis une sauvegarde"),
         filled = false,
         modifier = Modifier.padding(top = 12.dp),
     ) { restorePicker.launch(AutoBackup.pickerIntent()) }

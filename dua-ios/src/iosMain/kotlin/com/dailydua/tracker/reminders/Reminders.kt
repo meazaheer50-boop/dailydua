@@ -1,5 +1,6 @@
 package com.dailydua.tracker.reminders
 
+import com.dailydua.tracker.data.t
 import com.dailydua.tracker.data.Reminder
 import com.dailydua.tracker.data.SampleDuas
 import com.dailydua.tracker.platform.AppContext
@@ -34,9 +35,9 @@ object ReminderScheduler {
         if (!r.enabled || r.days and 127 == 0) return
         Notifications.ask() // iOS shows the question only the first time
         val content = UNMutableNotificationContent().apply {
-            setTitle(r.label.ifBlank { "Time for your dua" })
+            setTitle(r.label.ifBlank { t("Time for your dua", "C’est l’heure de ton invocation") })
             val dua = SampleDuas.all.firstOrNull { it.id == r.duaId }?.title
-            setBody(dua?.let { "Tap to open: $it" } ?: "Tap to open your duas")
+            setBody(dua?.let { t("Tap to open: $it", "Touche pour ouvrir : $it") } ?: t("Tap to open your duas", "Touche pour ouvrir tes invocations"))
             setSound(UNNotificationSound.defaultSound)
             r.duaId?.let { setUserInfo(mapOf<Any?, Any?>(DUA to it)) }
         }

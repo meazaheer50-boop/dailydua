@@ -1,5 +1,6 @@
 package com.dailydua.tracker.ui
 
+import com.dailydua.tracker.data.t
 import androidx.compose.foundation.Canvas
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -151,10 +152,10 @@ fun DuaReaderScreen(
                     Modifier
                         .size(42.dp)
                         .glassSurface(shape = CircleShape, variant = GlassVariant.FROST)
-                        .bounceClick(pressedScale = 0.92f, role = Role.Button, onClickLabel = "Back", onClick = onClose),
+                        .bounceClick(pressedScale = 0.92f, role = Role.Button, onClickLabel = t("Back", "Retour"), onClick = onClose),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = c.ink)
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = t("Back", "Retour"), tint = c.ink)
                 }
                 Column(
                     Modifier
@@ -162,7 +163,7 @@ fun DuaReaderScreen(
                         .padding(horizontal = 12.dp),
                 ) {
                     Text(dua.title, style = DuaType.title, color = c.ink)
-                    Text(if (dua.audioAsset == null) "${dua.lines.size} steps" else "${dua.lines.size} lines \u00b7 tap one to play", style = DuaType.caption, color = c.inkMuted, maxLines = 1)
+                    Text(if (dua.audioAsset == null) t("${dua.lines.size} steps", "${dua.lines.size} étapes") else t("${dua.lines.size} lines \u00b7 tap one to play", "${dua.lines.size} lignes \u00b7 touche pour écouter"), style = DuaType.caption, color = c.inkMuted, maxLines = 1)
                 }
                 Row(
                     Modifier
@@ -195,7 +196,7 @@ fun DuaReaderScreen(
                         }
                     }
                     AnimatedContent(
-                        targetState = if (done) "Done" else "Mark done",
+                        targetState = if (done) t("Done", "Fait") else t("Mark done", "Marquer fait"),
                         transitionSpec = {
                             (slideInVertically { it / 2 } + fadeIn(tween(200)))
                                 .togetherWith(slideOutVertically { -it / 2 } + fadeOut(tween(150)))
@@ -249,7 +250,7 @@ fun DuaReaderScreen(
                             color = c.goldInk,
                         )
                         if (dua.audioAsset != null && !available) {
-                            Text("Audio is not included in this build.", style = DuaType.caption, color = c.inkMuted)
+                            Text(t("Audio is not included in this build.", "L’audio n’est pas inclus dans cette version."), style = DuaType.caption, color = c.inkMuted)
                         }
                         dua.source?.let { Text(it, style = DuaType.caption, color = c.inkMuted) }
                     }
@@ -324,7 +325,7 @@ fun DuaReaderScreen(
                                 ) {
                                     RecitingEqualizer(playing = playing)
                                     Text(
-                                        "RECITING",
+                                        t("RECITING", "EN COURS"),
                                         style = DuaType.label,
                                         color = c.brand,
                                     )
@@ -484,7 +485,7 @@ private fun PlayButton(playing: Boolean, onClick: () -> Unit) {
                 .bounceClick(
                     pressedScale = 0.90f,
                     role = Role.Button,
-                    onClickLabel = if (playing) "Pause" else "Play",
+                    onClickLabel = if (playing) "Pause" else t("Play", "Lire"),
                     onClick = onClick,
                 ),
             contentAlignment = Alignment.Center,

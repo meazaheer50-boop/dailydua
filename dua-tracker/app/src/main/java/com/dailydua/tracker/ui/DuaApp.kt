@@ -1,5 +1,6 @@
 package com.dailydua.tracker.ui
 
+import com.dailydua.tracker.data.t
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
@@ -296,16 +297,16 @@ fun DuaApp(vm: DuaViewModel = duaViewModel(), launchDuaId: String? = null, onLau
                 androidx.compose.material3.AlertDialog(
                     onDismissRequest = {},
                     containerColor = Tokens.colors.surface200,
-                    title = { Text("Welcome to Tam\u0101m", style = DuaType.title, color = Tokens.colors.ink) },
+                    title = { Text(t("Welcome to Tam\u0101m", "Bienvenue dans Tam\u0101m"), style = DuaType.title, color = Tokens.colors.ink) },
                     text = {
                         Text(
-                            "Not all 114 surahs are in the app yet. For now you can read and listen to Al-Mulk, Al-Waqi\u2019ah, Al-Kahf, Ya-Sin, Ar-Rahman, Al-Fatihah, the last two verses of Al-Baqarah, Ad-Dhuha, Al-Kafirun, Al-Ikhlas, Al-Falaq and An-Nas, along with the daily duas and the 99 Names. More surahs will be added in future updates.",
+                            t("Not all 114 surahs are in the app yet. For now you can read and listen to Al-Mulk, Al-Waqi\u2019ah, Al-Kahf, Ya-Sin, Ar-Rahman, Al-Fatihah, the last two verses of Al-Baqarah, Ad-Dhuha, Al-Kafirun, Al-Ikhlas, Al-Falaq and An-Nas, along with the daily duas and the 99 Names. More surahs will be added in future updates.", "Les 114 sourates ne sont pas encore toutes dans l’application. Pour l’instant, tu peux lire et écouter Al-Mulk, Al-Waqi\u2019ah, Al-Kahf, Ya-Sin, Ar-Rahman, Al-Fatihah, les deux derniers versets d’Al-Baqarah, Ad-Dhuha, Al-Kafirun, Al-Ikhlas, Al-Falaq et An-Nas, avec les invocations du quotidien et les 99 Noms. D’autres sourates seront ajoutées dans les prochaines mises à jour."),
                             style = DuaType.body, color = Tokens.colors.inkMuted,
                         )
                     },
                     confirmButton = {
                         androidx.compose.material3.TextButton(onClick = { vm.dismissIntro() }) {
-                            Text("Got it", color = Tokens.colors.brand)
+                            Text(t("Got it", "Compris"), color = Tokens.colors.brand)
                         }
                     },
                 )
@@ -322,7 +323,7 @@ fun DuaApp(vm: DuaViewModel = duaViewModel(), launchDuaId: String? = null, onLau
                         askNotifications()
                         vm.saveReminder(it)
                         reminderFor = null
-                        showMessage(appContext, "Reminder set for ${it.timeText()}")
+                        showMessage(appContext, t("Reminder set for ${it.timeText()}", "Rappel réglé à ${it.timeText()}"))
                     },
                     onDelete = { reminderFor = null },
                     onDismiss = { reminderFor = null },
@@ -355,11 +356,11 @@ private data class TabItem(val label: String, val icon: ImageVector)
 private fun BottomBar(selected: Int, visible: Boolean, onSelect: (Int) -> Unit) {
     val c = Tokens.colors
     val items = listOf(
-        TabItem("Today", Icons.Rounded.Home),
-        TabItem("Quran", AppIcons.Book),
-        TabItem("Favourites", Icons.Rounded.Favorite),
-        TabItem("Playlist", AppIcons.Queue),
-        TabItem("Settings", Icons.Rounded.Settings),
+        TabItem(t("Today", "Aujourd’hui"), Icons.Rounded.Home),
+        TabItem(t("Quran", "Coran"), AppIcons.Book),
+        TabItem(t("Favourites", "Favoris"), Icons.Rounded.Favorite),
+        TabItem(t("Playlist", "Liste"), AppIcons.Queue),
+        TabItem(t("Settings", "Réglages"), Icons.Rounded.Settings),
     )
     val barOffsetY by animateFloatAsState(
         targetValue = if (visible) 0f else 140f,

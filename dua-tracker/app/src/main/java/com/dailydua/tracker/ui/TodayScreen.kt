@@ -1,5 +1,6 @@
 package com.dailydua.tracker.ui
 
+import com.dailydua.tracker.data.t
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.runtime.setValue
@@ -106,14 +107,14 @@ fun TodayScreen(ui: UiState, onOpen: (Dua) -> Unit, onFavorite: (String) -> Unit
             if (results.isEmpty()) {
                 item(key = "no-results") {
                     Text(
-                        "No dua matches \u201c$q\u201d. Try a word from its title or meaning, like \u201cfood\u201d or \u201cforgive\u201d.",
+                        t("No dua matches \u201c$q\u201d. Try a word from its title or meaning, like \u201cfood\u201d or \u201cforgive\u201d.", "Aucune invocation pour « $q ». Essaie un mot du titre ou du sens, comme « manger » ou « pardon »."),
                         style = DuaType.body,
                         color = Tokens.colors.inkMuted,
                         modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
                     )
                 }
             } else {
-                daySection("Results", results, ui, open, onFavorite)
+                daySection(t("Results", "Résultats"), results, ui, open, onFavorite)
             }
         } else {
             if (topic == null || topic == DAY) daySection(DAY, daily, ui, open, onFavorite)
@@ -122,7 +123,7 @@ fun TodayScreen(ui: UiState, onOpen: (Dua) -> Unit, onFavorite: (String) -> Unit
     }
 }
 
-private const val DAY = "Through the day"
+private val DAY get() = t("Through the day", "Au fil du jour")
 
 /** One tap shows a single topic, so nobody has to scroll through the whole library. */
 @Composable
@@ -134,7 +135,7 @@ private fun TopicChips(topics: List<String>, selected: String?, onSelect: (Strin
             .testTag("topics"),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Pill("All", filled = selected == null) { onSelect(null) }
+        Pill(t("All", "Tout"), filled = selected == null) { onSelect(null) }
         topics.forEach { t -> Pill(t, filled = selected == t) { onSelect(if (selected == t) null else t) } }
     }
 }
@@ -187,7 +188,7 @@ private fun Header(streak: Int, hijriAdjust: Int) {
     ) {
         Column {
             Text("Assalamu alaikum", style = DuaType.caption.onPicture(), color = c.inkMuted)
-            Text("Today", style = DuaType.displayMd, color = c.ink)
+            Text(t("Today", "Aujourd’hui"), style = DuaType.displayMd, color = c.ink)
             Text(
                 if (islamic.isEmpty()) date else "$islamic\n$date",
                 style = DuaType.caption.onPicture(),
@@ -215,7 +216,7 @@ private fun Header(streak: Int, hijriAdjust: Int) {
             )
             Spacer(Modifier.width(8.dp))
             AnimatedContent(
-                targetState = if (streak > 0) "$streak day streak" else "Start your streak",
+                targetState = if (streak > 0) t("$streak day streak", "Série de $streak jours") else t("Start your streak", "Commence ta série"),
                 transitionSpec = {
                     (slideInVertically { it / 2 } + fadeIn(tween(240)))
                         .togetherWith(slideOutVertically { -it / 2 } + fadeOut(tween(180)))
@@ -246,9 +247,9 @@ private fun Hero(done: Int, total: Int) {
     )
     val pct = if (total == 0) 0 else (done * 100) / total
     val message = when {
-        done == total -> "All done for today. Well done."
-        done > 0 -> "Good progress. Take your time."
-        else -> "A calm start. Tap a dua to read it."
+        done == total -> t("All done for today. Well done.", "Tout est fait pour aujourd’hui. Bravo.")
+        done > 0 -> t("Good progress. Take your time.", "Ça avance bien. Prends ton temps.")
+        else -> t("A calm start. Tap a dua to read it.", "Un début tranquille. Touche une invocation pour la lire.")
     }
     Column(
         Modifier
@@ -268,7 +269,7 @@ private fun Hero(done: Int, total: Int) {
         ) {
             Column {
                 Text(
-                    "Daily remembrance",
+                    t("Daily remembrance", "Rappel quotidien"),
                     style = DuaType.label,
                     color = Color.White.copy(alpha = 0.76f),
                 )
@@ -287,7 +288,7 @@ private fun Hero(done: Int, total: Int) {
                         Text("$count", style = DuaType.displayLg, color = Color.White)
                     }
                     Text(
-                        " of $total duas done",
+                        t(" of $total duas done", " sur $total invocations faites"),
                         style = DuaType.body,
                         color = Color.White.copy(alpha = 0.88f),
                         modifier = Modifier.padding(bottom = 6.dp),
@@ -390,19 +391,19 @@ private fun SearchField(query: String, onChange: (String) -> Unit) {
                 )
                 Spacer(Modifier.width(10.dp))
                 Box(Modifier.weight(1f)) {
-                    if (query.isEmpty()) Text("Search duas and adhkar", style = DuaType.body, color = c.inkMuted)
+                    if (query.isEmpty()) Text(t("Search duas and adhkar", "Chercher une invocation"), style = DuaType.body, color = c.inkMuted)
                     inner()
                 }
                 if (query.isNotEmpty()) {
                     Box(
                         Modifier
                             .size(36.dp)
-                            .bounceClick(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = "Clear search") { onChange(""); focus.clearFocus() },
+                            .bounceClick(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = t("Clear search", "Effacer la recherche")) { onChange(""); focus.clearFocus() },
                         contentAlignment = Alignment.Center,
                     ) {
                         androidx.compose.material3.Icon(
                             androidx.compose.material.icons.Icons.Rounded.Close,
-                            contentDescription = "Clear search",
+                            contentDescription = t("Clear search", "Effacer la recherche"),
                             tint = c.inkMuted,
                             modifier = Modifier.size(18.dp),
                         )

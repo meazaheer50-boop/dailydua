@@ -30,9 +30,11 @@ data class Dua(
     val repeat: Int = 1,
 )
 
-/** Sample content only. Review and replace with verified duas before release. */
 object SampleDuas {
-    val all = listOf(
+    val all: List<Dua> get() = if (Lang.french) french else english
+    private val french by lazy { english.map { it.inFrench() } }
+
+    private val english = listOf(
         Dua(
             id = "waking", title = "Upon waking up", tag = "Alhamdu lillahil-ladhi ahyana", time = TimeOfDay.MORNING,
             arabic = "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
