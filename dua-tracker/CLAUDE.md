@@ -153,6 +153,7 @@ sharing a dua as a picture, qibla.
 - `data/Lang.kt`: `t("English", "Français")` everywhere on screen; `Lang.french` follows the phone unless "en"/"fr" is chosen in Settings (key `language`). `SampleDuas.all` and `Mushaf.all` give the French ones by themselves. Any new text needs both languages.
 - `data/FrenchData.kt` is made by `french/build.py` from `french/duas.py`, `khatm.txt`, `qunoot.txt`; it stops being right if a published text differs from its source by one letter (it lists problems). Sources live outside the repository.
 - Khatm and Qunoot: our own French, he said to translate them directly; the note in the app says no scholar has read it. One Khatm line about "usurping Jews" is left without French on purpose; he was told.
-- 10 duas have no published French yet and say so in the app.
+- Every dua has a published French text since 2.1; the last 10 came from IslamWeb.net, two IslamHouse books and Al-Albani's Sahîh al-Adhkâr. The two Janazah duas for a child still have none.
+- The open hadith-api collection (fawazahmed0) has French too, but its translator is unknown: only for comparing.
 - Test app beside the real one: `gradle :app:assembleRelease -PtestApp=FR` (id `.test`, own backup file, no update notices). `FrenchTour` walks through in French after `ScreenTour`.
 - `update.json` may have `notes_fr`.

@@ -329,7 +329,7 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
         )
         RestoreBackup()
         Text(
-            t("Quran text from Tanzil.net (Uthmani). English translation: Saheeh International. The other duas were typed by hand and the recited duas were written down by ear, so check any wording you rely on against a trusted source.", "Texte du Coran : Tanzil.net (Uthmani). Français : Muhammad Hamidullah. Les invocations en français viennent de HadeethEnc.com, des Jardins des vertueux (Rachid Maach) et de livres d’IslamHouse, comme indiqué sous chacune. Le Qounout et l’invocation du Khatm sont notre traduction. Vérifie auprès d’une source sûre toute formule sur laquelle tu t’appuies."),
+            t("Quran text from Tanzil.net (Uthmani). English translation: Saheeh International. The other duas were typed by hand and the recited duas were written down by ear, so check any wording you rely on against a trusted source.", "Texte du Coran : Tanzil.net (Uthmani). Français : Muhammad Hamidullah. Les invocations en français viennent de HadeethEnc.com, des Jardins des vertueux (Rachid Maach), d’IslamWeb.net et de livres d’IslamHouse, comme indiqué sous chacune. Le Qounout et l’invocation du Khatm sont notre traduction. Vérifie auprès d’une source sûre toute formule sur laquelle tu t’appuies."),
             style = DuaType.caption,
             color = c.inkMuted,
             modifier = Modifier.padding(top = 24.dp, start = 4.dp),

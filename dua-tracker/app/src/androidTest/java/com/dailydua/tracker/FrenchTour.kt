@@ -68,12 +68,11 @@ class FrenchTour {
         rule.waitUntil(8000) { Lang.french && rule.onAllNodesWithText("Réglages").fetchSemanticsNodes().isNotEmpty() }
         try {
             // Every dua is there in French, in the same order, with the same Arabic and sound.
-            val none = setOf("rizq-halal", "ease-hardship", "protect-children", "newlyweds", "house-enter", "rain", "too-much-rain", "thunder", "break-fast", "toilet-leave")
             check(SampleDuas.all.size == english.size && Mushaf.all.map { it.id } == surahs.map { it.id })
             SampleDuas.all.zip(english).forEach { (f, e) ->
                 check(f.id == e.id && f.arabic == e.arabic && f.audioAsset == e.audioAsset && f.repeat == e.repeat) { f.id }
                 check(f.lines.map { it.arabic to it.startMs } == e.lines.map { it.arabic to it.startMs }) { "Lines of ${f.id}" }
-                check(f.title.isNotBlank() && (f.lines.isNotEmpty() || f.translation.isBlank() == (f.id in none))) { "French of ${f.id}" }
+                check(f.title.isNotBlank() && (f.lines.isNotEmpty() || f.translation.isNotBlank())) { "French of ${f.id}" }
                 check(f.lines.count { it.translation.isBlank() } <= if (f.id == "khatm") 1 else 0) { "Lines without French in ${f.id}" }
             }
             check(PrayerTimes.clock(15 * 60 + 33) == "15:33")
@@ -84,7 +83,7 @@ class FrenchTour {
             scrollTo("Au réveil"); rule.onNodeWithText("Au réveil").performClick(); shot("fr_dua"); back()
             scrollTo("Dou’a à la fin du Coran"); shot("fr_today2")
             rule.onNodeWithText("Dou’a à la fin du Coran").performClick(); shot("fr_khatm"); back()
-            scrollTo("À la rupture du jeûne"); rule.onNodeWithText("À la rupture du jeûne").performClick(); shot("fr_no_french_yet"); back()
+            scrollTo("À la rupture du jeûne"); rule.onNodeWithText("À la rupture du jeûne").performClick(); shot("fr_break_fast"); back()
             tab("Coran"); shot("fr_quran")
             tab("Favoris"); shot("fr_favourites")
             tab("Liste"); shot("fr_playlist")

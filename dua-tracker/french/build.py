@@ -6,8 +6,10 @@ SRC = sys.argv[1]; DATA = '../app/src/main/java/com/dailydua/tracker/data/'
 letters = lambda s: re.sub(r'[^a-zà-ÿœḥṭẓḍ]', '', s.lower())
 hits = json.load(open(SRC+'/hits.json'))
 corpus = {'H': letters(' '.join(x['fr'] for c in hits.values() for x in c if x['fr'])), 'I': letters(open(SRC+'/book.txt').read()),
-          'J': letters(open(SRC+'/jardins1.txt').read()), 'C': letters(open(SRC+'/citadelle.txt').read())}
-NAME = {'H': 'HadeethEnc.com', 'I': 'Les Invocations quotidiennes, IslamHouse', 'J': 'Les jardins des vertueux, Rachid Maach', 'C': 'La citadelle du musulman, IslamHouse', 'Q': 'Muhammad Hamidullah'}
+          'J': letters(open(SRC+'/jardins1.txt').read()), 'C': letters(open(SRC+'/citadelle.txt').read()),
+          'A': letters(open(SRC+'/atfal.txt').read()), 'S': letters(open(SRC+'/sunan.txt').read()), 'W': letters(open(SRC+'/islamweb.txt').read()), 'D': letters(open(SRC+'/albani.txt').read())}
+NAME = {'H': 'HadeethEnc.com', 'I': 'Les Invocations quotidiennes, IslamHouse', 'J': 'Les jardins des vertueux, Rachid Maach', 'C': 'La citadelle du musulman, IslamHouse', 'Q': 'Muhammad Hamidullah',
+        'A': 'Ce que les enfants musulmans ne doivent pas ignorer, IslamHouse', 'S': '1000 sunnas dans la journée et la nuit, IslamHouse', 'W': 'IslamWeb.net', 'D': 'Sahîh al-Adhkâr d’Al-Albani, Dar Al Athar'}
 quran = {c['id']: {v['id']: v['translation'].strip() for v in c['verses']} for c in json.load(open(SRC+'/quran_fr.json'))}
 def verses(ref):
     out = []
@@ -84,4 +86,4 @@ for i, l in lines.items(): o.append(f'    private fun {re.sub("[^a-z0-9]", "", i
 o += ['}\n', 'internal class FrSurah(val name: String, val meaning: String, val whenToRead: String, val benefits: List<String>, val note: String)']
 open(DATA+'FrenchData.kt', 'w').write('\n'.join(o) + '\n')
 none = [i for i, v in T.D.items() if v[2] is None]
-print('problems:', len(bad)); [print('  ', b) for b in bad]; print('no French yet:', len(none), none); print({k: sum(v[2] == k for v in T.D.values()) for k in 'HIJCQ'})
+print('problems:', len(bad)); [print('  ', b) for b in bad]; print('no French yet:', len(none), none); print({k: sum(v[2] == k for v in T.D.values()) for k in 'HIJCASWDQ'})
