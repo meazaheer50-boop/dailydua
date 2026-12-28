@@ -70,7 +70,7 @@ fun FavoritesScreen(ui: UiState, onOpen: (Dua) -> Unit, onFavorite: (String) -> 
                         Text(t("Favourites", "Favoris"), style = DuaType.displayMd, color = c.ink)
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            if (favs.isEmpty()) t("Nothing here yet.", "Rien ici pour l’instant.") else t("${favs.size} saved · tap the heart to remove one.", "${favs.size} enregistrés · touche le cœur pour en retirer un."),
+                            if (favs.isEmpty()) t("Nothing here yet.", "Rien ici pour l’instant.") else t("${favs.size} saved · tap the heart to remove one.", "${favs.size} ${if (favs.size == 1) "enregistré" else "enregistrés"} · touche le cœur pour en retirer un."),
                             style = DuaType.caption,
                             color = c.inkMuted,
                         )

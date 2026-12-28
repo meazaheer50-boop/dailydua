@@ -163,7 +163,7 @@ fun DuaReaderScreen(
                         .padding(horizontal = 12.dp),
                 ) {
                     Text(dua.title, style = DuaType.title, color = c.ink)
-                    Text(if (dua.audioAsset == null) t("${dua.lines.size} steps", "${dua.lines.size} étapes") else t("${dua.lines.size} lines \u00b7 tap one to play", "${dua.lines.size} lignes \u00b7 touche une ligne pour l’écouter"), style = DuaType.caption, color = c.inkMuted, maxLines = 1)
+                    Text(if (dua.audioAsset == null) t("${dua.lines.size} steps", "${dua.lines.size} étapes") else t("${dua.lines.size} lines \u00b7 tap one to play", "${dua.lines.size} lignes \u00b7 touche pour écouter"), style = DuaType.caption, color = c.inkMuted, maxLines = 1)
                 }
                 Row(
                     Modifier
