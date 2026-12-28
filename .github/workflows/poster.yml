@@ -1,0 +1,51 @@
+name: Poster
+
+# The two forms under Issues > New issue. Only the owner of this repository can use them.
+on:
+  issues:
+    types: [opened, edited]
+  workflow_dispatch: # a trial run: it changes nothing
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: poster
+
+jobs:
+  poster:
+    if: github.event_name == 'workflow_dispatch' || github.event.issue.user.login == github.repository_owner && github.event.sender.login == github.repository_owner && startsWith(github.event.issue.title, '[Poster]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMBER: ${{ github.event.issue.number }}
+      MESSAGE: ${{ github.workspace }}/../message.txt
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: pip install --quiet pillow
+      - id: poster
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          if [ -z "$NUMBER" ]; then echo "Trial run"; python3 -c "import sys; sys.path.insert(0, '.github/poster'); import poster; print(poster.TODAY)"; echo "ok=yes" >> "$GITHUB_OUTPUT"; else python3 .github/poster/poster.py; fi
+      - name: Put it online
+        if: steps.poster.outputs.ok == 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A dua
+          git diff --cached --quiet || git commit -m "Poster from form #$NUMBER"
+          git pull --rebase origin main && git push origin HEAD:main
+          # A push from here does not start the page's own workflow, so start it.
+          gh workflow run pages.yml --ref main
+      - name: Answer
+        if: always() && github.event_name == 'issues'
+        run: |
+          [ -f "$MESSAGE" ] || echo "Something went wrong and nothing changed. Tell Claude." > "$MESSAGE"
+          gh issue comment "$NUMBER" --body-file "$MESSAGE"
+          if [ "${{ steps.poster.outputs.ok }}" = yes ]; then gh issue close "$NUMBER"; fi

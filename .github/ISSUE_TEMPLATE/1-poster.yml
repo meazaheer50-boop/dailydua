@@ -1,0 +1,35 @@
+name: Send a poster to the app
+description: Everyone with the app sees it once, with a Close button.
+title: "[Poster] New"
+body:
+  - type: textarea
+    id: photo
+    attributes:
+      label: Photo
+      description: "Tap inside the box, then the picture button (or Paste, drop, or click to add files). Wait until the text Uploading is gone. Tall photos look best."
+    validations:
+      required: true
+  - type: input
+    id: text
+    attributes:
+      label: What the poster says
+      description: "For people whose phone reads the screen aloud. It does not show on the poster."
+      placeholder: "Ramadan Mubarak from all of us"
+    validations:
+      required: true
+  - type: input
+    id: from
+    attributes:
+      label: First day
+      description: "Day/month/year, or: today"
+      value: "today"
+    validations:
+      required: true
+  - type: input
+    id: until
+    attributes:
+      label: Last day
+      description: "Day/month/year. After this day nobody new sees it."
+      placeholder: "31/12/2026"
+    validations:
+      required: true

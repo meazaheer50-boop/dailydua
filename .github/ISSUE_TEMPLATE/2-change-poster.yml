@@ -1,0 +1,23 @@
+name: Change the dates, or remove the poster
+description: For the poster that is in the app now.
+title: "[Poster] Change"
+body:
+  - type: dropdown
+    id: what
+    attributes:
+      label: What do you want to do?
+      options:
+        - Change the dates
+        - Remove the poster
+    validations:
+      required: true
+  - type: input
+    id: from
+    attributes:
+      label: First day
+      description: "Day/month/year, or: today. Leave it empty to keep the day it has."
+  - type: input
+    id: until
+    attributes:
+      label: Last day
+      description: "Day/month/year. Leave it empty to keep the day it has."
