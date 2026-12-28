@@ -1,13 +1,14 @@
 package com.dailydua.tracker.platform
 
+import com.dailydua.tracker.data.t
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import com.dailydua.tracker.playback.ZikrCounter
 
-const val COUNTER_HINT = "Tap the circle for each one. The screen stays on while you count."
+val COUNTER_HINT get() = t("Tap the circle for each one. The screen stays on while you count.", "Touche le cercle à chaque fois. L’écran reste allumé pendant que tu comptes.")
 
 // iPhone backups include the app's saved settings, so there is no backup file to manage.
-const val SAVED_NOTE = "Your reminders, favourites, playlist and settings are saved on this phone. If you use iCloud Backup, they are part of it."
+val SAVED_NOTE get() = t("Your reminders, favourites, playlist and settings are saved on this phone. If you use iCloud Backup, they are part of it.", "Tes rappels, favoris, liste et réglages sont enregistrés sur ce téléphone. Si tu utilises la sauvegarde iCloud, ils en font partie.")
 
 /** Sheets reach the bottom edge, behind the home bar, as iPhone sheets do. */
 const val SHEET_TO_EDGE = true

@@ -77,5 +77,5 @@ object PrayerTimes {
         return Day(minutes.floorDiv(1440L)) to minutes.mod(1440L).toInt()
     }
 
-    fun clock(m: Int): String = "${if (m / 60 % 12 == 0) 12 else m / 60 % 12}:${two(m % 60)} ${if (m < 720) "AM" else "PM"}"
+    fun clock(m: Int): String = if (Lang.french) "${two(m / 60 % 24)}:${two(m % 60)}" else "${if (m / 60 % 12 == 0) 12 else m / 60 % 12}:${two(m % 60)} ${if (m < 720) "AM" else "PM"}"
 }

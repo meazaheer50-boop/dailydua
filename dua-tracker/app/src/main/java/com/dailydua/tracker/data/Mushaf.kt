@@ -32,7 +32,10 @@ data class MushafSurah(
 }
 
 object Mushaf {
-    val all = listOf(
+    val all: List<MushafSurah> get() = if (Lang.french) french else english
+    private val french by lazy { english.map { it.inFrench() } }
+
+    private val english = listOf(
         MushafSurah("mulk", "سُورَةُ المُلْك", "Surah Al-Mulk", "The Sovereignty", 67, 30, 4, 3, "mulk", juz = 29,
             whenToRead = "Before sleeping",
             benefits = listOf(

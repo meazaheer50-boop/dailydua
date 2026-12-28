@@ -1,5 +1,6 @@
 package com.dailydua.tracker.ui
 
+import com.dailydua.tracker.data.t
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
 
@@ -16,6 +17,9 @@ data class BackgroundStyle(
     val accentDark: Color? = null,
     val accentLight: Color? = null,
 ) {
+    /** The name in French or English. */
+    val shown get() = t(label, when (id) { "emerald" -> "Émeraude"; "ocean" -> "Océan"; "dusk" -> "Couchant"; "twilight" -> "Crépuscule"; "plain" -> "Uni"; else -> label })
+
     companion object {
         val all = listOf(
             BackgroundStyle("emerald", "Emerald", Color(0xFF10B981), Color(0xFFF59E0B), Color(0xFF14B8A6), null, null),
@@ -32,28 +36,28 @@ data class BackgroundStyle(
 val LocalBackgroundStyle = compositionLocalOf { BackgroundStyle.all.first() }
 
 /** Motion designs for the backdrop, independent of its colours. */
-val backgroundDesigns = listOf(
-    "dunes" to "Dunes",
-    "layl" to "Night sky",
-    "hira" to "Mountain",
-    "moon" to "Moonlight",
-    "hilal" to "Crescent",
-    "hilal0" to "Classic crescent",
-    "kaaba" to "Kaaba",
-    "madinah" to "Madinah",
-    "quds" to "Al-Quds",
-    "minarets" to "Minarets",
-    "mushaf" to "Mushaf",
-    "mihrab" to "Mihrab",
-    "girih" to "Tilework",
-    "lanterns" to "Lanterns",
-    "tasbih" to "Tasbih",
-    "kiswah" to "Kiswah",
-    "huruf" to "Letters",
-    "sakura" to "Sakura",
-    "palms" to "Palms",
-    "rain" to "Rain",
-    "plain" to "Plain",
+val backgroundDesigns get() = listOf(
+    "dunes" to t("Dunes", "Dunes"),
+    "layl" to t("Night sky", "Ciel de nuit"),
+    "hira" to t("Mountain", "Montagne"),
+    "moon" to t("Moonlight", "Clair de lune"),
+    "hilal" to t("Crescent", "Croissant"),
+    "hilal0" to t("Classic crescent", "Croissant classique"),
+    "kaaba" to t("Kaaba", "Kaaba"),
+    "madinah" to t("Madinah", "Médine"),
+    "quds" to t("Al-Quds", "Al-Qods"),
+    "minarets" to t("Minarets", "Minarets"),
+    "mushaf" to t("Mushaf", "Mushaf"),
+    "mihrab" to t("Mihrab", "Mihrab"),
+    "girih" to t("Tilework", "Zellige"),
+    "lanterns" to t("Lanterns", "Lanternes"),
+    "tasbih" to t("Tasbih", "Tasbih"),
+    "kiswah" to t("Kiswah", "Kiswah"),
+    "huruf" to t("Letters", "Lettres"),
+    "sakura" to t("Sakura", "Sakura"),
+    "palms" to t("Palms", "Palmiers"),
+    "rain" to t("Rain", "Pluie"),
+    "plain" to t("Plain", "Uni"),
 )
 
 val LocalBackgroundDesign = compositionLocalOf { "dunes" }

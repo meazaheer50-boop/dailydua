@@ -25,14 +25,17 @@ data class Day(val epoch: Long) {
         return "${y.toString().padStart(4, '0')}-${two(m)}-${two(d)}"
     }
 
-    /** Short English form such as "Sat 26 Dec". */
+    /** Short form such as "Sat 26 Dec" or "Sam 26 déc". */
     fun short(): String {
         val (_, m, d) = parts()
-        return "${WEEK[(epoch + 3).mod(7L).toInt()]} $d ${MONTHS[m - 1]}"
+        return "${week[(epoch + 3).mod(7L).toInt()]} $d ${(if (Lang.french) MOIS else MONTHS)[m - 1]}"
     }
 
     companion object {
         private val WEEK = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+        private val SEMAINE = listOf("Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim")
+        val week get() = if (Lang.french) SEMAINE else WEEK
+        private val MOIS = listOf("janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc.")
         private val MONTHS = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
         fun today() = Day(todayEpochDay())

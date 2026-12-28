@@ -3,7 +3,7 @@ name: Dua Tracker UI test
 on:
   workflow_dispatch:
   push:
-    branches: [dua-tracker]
+    branches: [dua-tracker, dua-french]
     paths:
       - 'dua-tracker/**'
       - '.github/workflows/dua-ui-test.yml'
@@ -68,7 +68,7 @@ jobs:
             (adb logcat > ../live.txt 2>&1 &)
             (while sleep 20; do date -u +%T; free -m | sed -n 2p; ps -C qemu-system-x86_64-headless -o rss,pcpu --no-headers || { echo emulator gone; pkill -f 'am instrument'; }; done > ../host.txt 2>&1 &)
             (sh tools/press_volume.sh > ../press.txt 2>&1 &)
-            adb shell am instrument -w -e class com.dailydua.tracker.ScreenTour com.dailydua.tracker.test/androidx.test.runner.AndroidJUnitRunner > ../instrument.txt 2>&1 || true
+            adb shell am instrument -w -e class com.dailydua.tracker.ScreenTour,com.dailydua.tracker.FrenchTour com.dailydua.tracker.test/androidx.test.runner.AndroidJUnitRunner > ../instrument.txt 2>&1 || true
             mkdir -p ../shots
             adb pull /data/local/tmp/shots ../shots/ || true
             adb logcat -d "*:W" > ../logcat.txt || true

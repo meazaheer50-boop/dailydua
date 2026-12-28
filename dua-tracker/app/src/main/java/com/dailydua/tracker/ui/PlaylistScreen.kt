@@ -1,5 +1,6 @@
 package com.dailydua.tracker.ui
 
+import com.dailydua.tracker.data.t
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -84,7 +85,7 @@ fun PlaylistScreen(ui: UiState, vm: DuaViewModel, onOpen: (Dua) -> Unit) {
     val context = appContext()
     val ps by rememberPlayer()
     val ask = LocalAskNotifications.current
-    val audioDuas = remember { SampleDuas.all.filter { PlayerHub.hasAudio(context, it) } }
+    val audioDuas = remember(com.dailydua.tracker.data.Lang.french) { SampleDuas.all.filter { PlayerHub.hasAudio(context, it) } }
     val byId = audioDuas.associateBy { it.id }
     val queue = ui.playlist.mapNotNull { byId[it] }
     val available = audioDuas.filter { d -> queue.none { it.id == d.id } }
@@ -103,11 +104,11 @@ fun PlaylistScreen(ui: UiState, vm: DuaViewModel, onOpen: (Dua) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item {
-            Text("Listen", style = DuaType.caption, color = c.inkMuted)
-            Text("Playlist", style = DuaType.displayMd, color = c.ink)
+            Text(t("Listen", "Écouter"), style = DuaType.caption, color = c.inkMuted)
+            Text(t("Playlist", "Liste de lecture"), style = DuaType.displayMd, color = c.ink)
             Spacer(Modifier.size(4.dp))
             Text(
-                "Add recordings, press play and they play one after the other. Audio keeps going with the screen off.",
+                t("Add recordings, press play and they play one after the other. Audio keeps going with the screen off.", "Ajoute des enregistrements et lance la lecture : ils passent l’un après l’autre. Le son continue écran éteint."),
                 style = DuaType.caption,
                 color = c.inkMuted,
             )
@@ -115,7 +116,7 @@ fun PlaylistScreen(ui: UiState, vm: DuaViewModel, onOpen: (Dua) -> Unit) {
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 PillButton(
-                    if (queue.isEmpty()) "Add recordings below" else "Play all (${queue.size})",
+                    if (queue.isEmpty()) t("Add recordings below", "Ajoute des enregistrements ci-dessous") else t("Play all (${queue.size})", "Tout lire (${queue.size})"),
                     filled = queue.isNotEmpty(),
                     onClick = { if (queue.isNotEmpty()) { ask(); PlayerHub.playQueue(queue) } },
                     modifier = Modifier.weight(1f),
@@ -123,9 +124,9 @@ fun PlaylistScreen(ui: UiState, vm: DuaViewModel, onOpen: (Dua) -> Unit) {
                 RepeatButton(alwaysLabel = true)
             }
         }
-        item { SectionLabel("Your playlist", Modifier.padding(top = 8.dp), badge = "${queue.size}") }
+        item { SectionLabel(t("Your playlist", "Ta liste"), Modifier.padding(top = 8.dp), badge = "${queue.size}") }
         if (queue.isEmpty()) {
-            item { Text("Nothing here yet. Add recordings from the list below.", style = DuaType.body, color = c.inkMuted) }
+            item { Text(t("Nothing here yet. Add recordings from the list below.", "Rien ici pour l’instant. Ajoute des enregistrements de la liste ci-dessous."), style = DuaType.body, color = c.inkMuted) }
         }
         itemsIndexed(queue, key = { _, d -> "q-${d.id}" }) { i, d ->
             val now = ps.mediaId == d.id && ps.isPlaying
@@ -146,19 +147,19 @@ fun PlaylistScreen(ui: UiState, vm: DuaViewModel, onOpen: (Dua) -> Unit) {
                         .padding(vertical = 8.dp),
                 ) {
                     Text("${i + 1}. ${d.title}", style = DuaType.title, color = c.ink)
-                    Text(if (now) "Playing" else d.tag, style = DuaType.caption, color = if (now) c.brand else c.inkMuted)
+                    Text(if (now) t("Playing", "En lecture") else d.tag, style = DuaType.caption, color = if (now) c.brand else c.inkMuted)
                 }
-                SmallIconButton(Icons.Rounded.KeyboardArrowUp, "Move up") { move(i, -1) }
-                SmallIconButton(Icons.Rounded.KeyboardArrowDown, "Move down") { move(i, 1) }
-                SmallIconButton(Icons.Rounded.Close, "Remove") { vm.setPlaylist(queue.map { it.id }.filter { it != d.id }) }
+                SmallIconButton(Icons.Rounded.KeyboardArrowUp, t("Move up", "Monter")) { move(i, -1) }
+                SmallIconButton(Icons.Rounded.KeyboardArrowDown, t("Move down", "Descendre")) { move(i, 1) }
+                SmallIconButton(Icons.Rounded.Close, t("Remove", "Retirer")) { vm.setPlaylist(queue.map { it.id }.filter { it != d.id }) }
             }
         }
-        item { SectionLabel("Add to playlist", Modifier.padding(top = 12.dp), badge = "${available.size}") }
+        item { SectionLabel(t("Add to playlist", "Ajouter à la liste"), Modifier.padding(top = 12.dp), badge = "${available.size}") }
         if (available.isEmpty()) {
-            item { Text("Everything is already in your playlist.", style = DuaType.body, color = c.inkMuted) }
+            item { Text(t("Everything is already in your playlist.", "Tout est déjà dans ta liste."), style = DuaType.body, color = c.inkMuted) }
         } else {
             item {
-                PillButton("Add all", filled = false, onClick = { vm.setPlaylist(queue.map { it.id } + available.map { it.id }) })
+                PillButton(t("Add all", "Tout ajouter"), filled = false, onClick = { vm.setPlaylist(queue.map { it.id } + available.map { it.id }) })
             }
         }
         itemsIndexed(available, key = { _, d -> "a-${d.id}" }) { _, d ->
@@ -178,7 +179,7 @@ fun PlaylistScreen(ui: UiState, vm: DuaViewModel, onOpen: (Dua) -> Unit) {
                     Text(d.title, style = DuaType.title, color = c.ink)
                     Text(d.tag, style = DuaType.caption, color = c.inkMuted)
                 }
-                SmallIconButton(Icons.Rounded.Add, "Add to playlist") { vm.setPlaylist(queue.map { it.id } + d.id) }
+                SmallIconButton(Icons.Rounded.Add, t("Add to playlist", "Ajouter à la liste")) { vm.setPlaylist(queue.map { it.id } + d.id) }
             }
         }
     }
@@ -206,19 +207,19 @@ fun MiniPlayer(onOpen: (Dua) -> Unit) {
             Text(dua.title, style = DuaType.caption.copy(fontWeight = FontWeight.Bold), color = c.ink, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
             val total = ps.queueIds.size
             Text(
-                if (total > 1) "Track ${ps.index + 1} of $total" else dua.tag,
+                if (total > 1) t("Track ${ps.index + 1} of $total", "Piste ${ps.index + 1} sur $total") else dua.tag,
                 style = DuaType.caption,
                 color = c.inkMuted,
                 maxLines = 1,
             )
         }
-        if (ps.hasPrevious) SmallIconButton(AppIcons.Previous, "Previous", 40.dp) { PlayerHub.previous() }
+        if (ps.hasPrevious) SmallIconButton(AppIcons.Previous, t("Previous", "Précédent"), 40.dp) { PlayerHub.previous() }
         Box(
             Modifier
                 .size(44.dp)
                 .clip(CircleShape)
                 .background(c.brand)
-                .clickable(role = Role.Button, onClickLabel = if (ps.isPlaying) "Pause" else "Play") { PlayerHub.toggle() },
+                .clickable(role = Role.Button, onClickLabel = if (ps.isPlaying) t("Pause", "Pause") else t("Play", "Lire")) { PlayerHub.toggle() },
             contentAlignment = Alignment.Center,
         ) {
             if (ps.isPlaying) {
@@ -227,8 +228,8 @@ fun MiniPlayer(onOpen: (Dua) -> Unit) {
                 Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = c.onBrand, modifier = Modifier.size(26.dp))
             }
         }
-        if (ps.hasNext) SmallIconButton(AppIcons.Next, "Next", 40.dp) { PlayerHub.next() }
-        SmallIconButton(androidx.compose.material.icons.Icons.Rounded.Close, "Close player", 44.dp) { PlayerHub.close() }
+        if (ps.hasNext) SmallIconButton(AppIcons.Next, t("Next", "Suivant"), 40.dp) { PlayerHub.next() }
+        SmallIconButton(androidx.compose.material.icons.Icons.Rounded.Close, t("Close player", "Fermer le lecteur"), 44.dp) { PlayerHub.close() }
         Spacer(Modifier.width(2.dp))
     }
 }

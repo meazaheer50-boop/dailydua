@@ -12,12 +12,12 @@ data class Reminder(
 ) {
     fun encode(): String = "$id|$hour|$minute|$days|${if (enabled) 1 else 0}|${duaId.orEmpty()}|$label"
 
-    fun timeText(): String = "${if (hour % 12 == 0) 12 else hour % 12}:${two(minute)} ${if (hour < 12) "AM" else "PM"}"
+    fun timeText(): String = if (Lang.french) "${two(hour)}:${two(minute)}" else "${if (hour % 12 == 0) 12 else hour % 12}:${two(minute)} ${if (hour < 12) "AM" else "PM"}"
 
     fun daysText(): String {
-        if (days == 127) return "Every day"
-        val names = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
-        return names.filterIndexed { i, _ -> days and (1 shl i) != 0 }.joinToString(" ").ifEmpty { "Never" }
+        if (days == 127) return t("Every day", "Tous les jours")
+        val names = Day.week
+        return names.filterIndexed { i, _ -> days and (1 shl i) != 0 }.joinToString(" ").ifEmpty { t("Never", "Jamais") }
     }
 
     companion object {
@@ -37,7 +37,7 @@ data class Reminder(
 
         const val MORNING_ID = "builtin-morning"
         const val EVENING_ID = "builtin-evening"
-        val morning = Reminder(MORNING_ID, "Morning duas", 6, 30, 127, "waking")
-        val evening = Reminder(EVENING_ID, "Evening duas", 18, 0, 127, "sleep")
+        val morning get() = Reminder(MORNING_ID, t("Morning duas", "Invocations du matin"), 6, 30, 127, "waking")
+        val evening get() = Reminder(EVENING_ID, t("Evening duas", "Invocations du soir"), 18, 0, 127, "sleep")
     }
 }

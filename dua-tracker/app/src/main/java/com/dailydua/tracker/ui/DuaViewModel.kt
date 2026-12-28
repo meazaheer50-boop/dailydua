@@ -1,5 +1,6 @@
 package com.dailydua.tracker.ui
 
+import kotlinx.coroutines.flow.first
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dailydua.tracker.data.Day
@@ -89,6 +90,7 @@ class DuaViewModel(app: AppContext) : ViewModel() {
     fun setKeepScreenOn(on: Boolean) = viewModelScope.launch { repo.setKeepScreenOn(on) }
     fun setPrayerTimes(on: Boolean) = viewModelScope.launch { repo.setPrayerTimes(on) }
     fun setDailyCard(on: Boolean) = viewModelScope.launch { repo.setDailyCard(on) }
+    fun setLanguage(choice: String) = viewModelScope.launch { repo.setLanguage(choice); repo.settings.first(); repo.rescheduleAll() }
     fun setEarlyAsr(on: Boolean) = viewModelScope.launch { repo.setEarlyAsr(on) }
     fun setHijriAdjust(days: Int) = viewModelScope.launch { repo.setHijriAdjust(days) }
     fun setTasbihTarget(n: Int) = viewModelScope.launch { repo.setTasbihTarget(n) }

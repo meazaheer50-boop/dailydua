@@ -1,5 +1,6 @@
 package com.dailydua.tracker.ui
 
+import com.dailydua.tracker.data.t
 import androidx.compose.material3.Icon
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
@@ -74,7 +75,7 @@ import com.dailydua.tracker.ui.theme.DuaType
 import com.dailydua.tracker.ui.theme.ThemeMode
 import com.dailydua.tracker.ui.theme.Tokens
 
-private val sizeOptions = listOf("Small" to 26, "Medium" to 32, "Large" to 40)
+private val sizeOptions get() = listOf(t("Small", "Petit") to 26, t("Medium", "Moyen") to 32, t("Large", "Grand") to 40)
 
 @Composable
 fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
@@ -96,8 +97,8 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
     ) {
         StaggeredEntrance(index = 0) {
             Column {
-                Text("Make it yours", style = DuaType.caption, color = c.inkMuted)
-                Text("Settings", style = DuaType.displayMd, color = c.ink)
+                Text(t("Make it yours", "À ta façon"), style = DuaType.caption, color = c.inkMuted)
+                Text(t("Settings", "Réglages"), style = DuaType.displayMd, color = c.ink)
                 if (com.dailydua.tracker.platform.Updates.available != null) Spacer(Modifier.height(16.dp))
                 UpdateCard(always = true)
             }
@@ -105,13 +106,22 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
 
         StaggeredEntrance(index = 1) {
             Column {
-                Group("Appearance") {
+                // The names of the languages stay in their own language, so anyone can find theirs.
+            Group(t("Language", "Langue")) {
+                Padded {
+                    Segmented(
+                        listOf(t("Phone", "Téléphone"), "English", "Français"),
+                        listOf("", "en", "fr").indexOf(settings.language).coerceAtLeast(0),
+                    ) { vm.setLanguage(listOf("", "en", "fr")[it]) }
+                }
+            }
+            Group(t("Appearance", "Apparence")) {
                     Padded {
-                        Text("Background", style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
+                        Text(t("Background", "Arrière-plan"), style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
                         Spacer(Modifier.height(12.dp))
                         BackgroundPicker(settings.background, vm::setBackground)
                         Spacer(Modifier.height(18.dp))
-                        Text("Design", style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
+                        Text(t("Design", "Dessin"), style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
                         Spacer(Modifier.height(10.dp))
                         Row(
                             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -122,10 +132,10 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
                             }
                         }
                         Spacer(Modifier.height(18.dp))
-                        Text("Theme", style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
+                        Text(t("Theme", "Thème"), style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
                         Spacer(Modifier.height(10.dp))
                         Segmented(
-                            options = listOf("System", "Light", "Dark"),
+                            options = listOf(t("System", "Système"), t("Light", "Clair"), t("Dark", "Sombre")),
                             selected = settings.theme.ordinal,
                             onSelect = { vm.setTheme(ThemeMode.entries[it]) },
                         )
@@ -136,10 +146,10 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
 
         StaggeredEntrance(index = 2) {
             Column {
-        Group("Reminders") {
-            SwitchRow("Morning reminder", Reminder.morning.timeText(), settings.morningReminder) { if (it) ask(); vm.setMorningReminder(it) }
+        Group(t("Reminders", "Rappels")) {
+            SwitchRow(t("Morning reminder", "Rappel du matin"), Reminder.morning.timeText(), settings.morningReminder) { if (it) ask(); vm.setMorningReminder(it) }
             HorizontalDivider(color = c.hairline)
-            SwitchRow("Evening reminder", Reminder.evening.timeText(), settings.eveningReminder) { if (it) ask(); vm.setEveningReminder(it) }
+            SwitchRow(t("Evening reminder", "Rappel du soir"), Reminder.evening.timeText(), settings.eveningReminder) { if (it) ask(); vm.setEveningReminder(it) }
             ui.reminders.forEach { r ->
                 HorizontalDivider(color = c.hairline)
                 Row(
@@ -152,7 +162,7 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text(r.label.ifBlank { "Reminder" }, style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
+                        Text(r.label.ifBlank { t("Reminder", "Rappel") }, style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
                         Text("${r.timeText()} \u00b7 ${r.daysText()}", style = DuaType.caption, color = c.inkMuted)
                     }
                     Box(
@@ -178,11 +188,11 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
                     .padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("+ Add a custom reminder", style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.brand)
+                Text(t("+ Add a custom reminder", "+ Ajouter un rappel"), style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.brand)
             }
         }
         Text(
-            "Reminders show a notification at the time you choose and open the dua you pick.",
+            t("Reminders show a notification at the time you choose and open the dua you pick.", "Les rappels affichent une notification à l’heure choisie et ouvrent l’invocation choisie."),
             style = DuaType.caption,
             color = c.inkMuted,
             modifier = Modifier.padding(top = 8.dp, start = 4.dp),
@@ -193,10 +203,10 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
 
         StaggeredEntrance(index = 3) {
             Column {
-                Group("Reading") {
+                Group(t("Reading", "Lecture")) {
                     Padded {
                         Text(
-                            "Arabic text size",
+                            t("Arabic text size", "Taille du texte arabe"),
                             style = DuaType.body.copy(fontWeight = FontWeight.SemiBold),
                             color = c.ink,
                         )
@@ -208,33 +218,33 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
                         )
                     }
                     HorizontalDivider(color = c.hairline)
-                    SwitchRow("Show transliteration", null, settings.showTransliteration, vm::setShowTransliteration)
+                    SwitchRow(t("Show transliteration", "Afficher la phonétique"), null, settings.showTransliteration, vm::setShowTransliteration)
                     HorizontalDivider(color = c.hairline)
-                    SwitchRow("Show translation", null, settings.showTranslation, vm::setShowTranslation)
+                    SwitchRow(t("Show translation", "Afficher la traduction"), null, settings.showTranslation, vm::setShowTranslation)
                     HorizontalDivider(color = c.hairline)
-                    SwitchRow("Keep screen on while reading", "Stops the screen from locking in the readers", settings.keepScreenOn, vm::setKeepScreenOn)
-                    SwitchRow("Salam greeting at start", "Writes \u201cAs-salamu alaykum\u201d in Arabic when the app opens", settings.salamIntro, vm::setSalamIntro)
+                    SwitchRow(t("Keep screen on while reading", "Garder l’écran allumé pendant la lecture"), t("Stops the screen from locking in the readers", "L’écran ne se verrouille pas pendant la lecture"), settings.keepScreenOn, vm::setKeepScreenOn)
+                    SwitchRow(t("Salam greeting at start", "Salam à l’ouverture"), t("Writes \u201cAs-salamu alaykum\u201d in Arabic when the app opens", "Écrit « As-salamu alaykum » en arabe à l’ouverture de l’application"), settings.salamIntro, vm::setSalamIntro)
                     HorizontalDivider(color = c.hairline)
-                    SwitchRow("Daily remembrance", "Shows how many duas you have done, on the Today page", settings.dailyCard, vm::setDailyCard)
+                    SwitchRow(t("Daily remembrance", "Rappel quotidien"), t("Shows how many duas you have done, on the Today page", "Montre combien d’invocations tu as faites, sur la page Aujourd’hui"), settings.dailyCard, vm::setDailyCard)
                     HorizontalDivider(color = c.hairline)
-                    SwitchRow("Prayer times", "Shows when each prayer starts, on the Today page", settings.prayerTimes, vm::setPrayerTimes)
+                    SwitchRow(t("Prayer times", "Heures de prière"), t("Shows when each prayer starts, on the Today page", "Montre le début de chaque prière, sur la page Aujourd’hui"), settings.prayerTimes, vm::setPrayerTimes)
                     AnimatedVisibility(
                         visible = settings.prayerTimes,
                         enter = fadeIn(tween(240)) + expandVertically(tween(240)),
                         exit = fadeOut(tween(180)) + shrinkVertically(tween(180)),
                     ) {
                         Padded {
-                            Text("Start of Asr", style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
+                            Text(t("Start of Asr", "Début d’Asr"), style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
                             Text(
-                                "Scholars differ. Shafi\u2019i is earlier. Hanafi is later, and the Jummah Mosque uses it.",
+                                t("Scholars differ. Shafi\u2019i is earlier. Hanafi is later, and the Jummah Mosque uses it.", "Les savants divergent. Chaféite est plus tôt. Hanafite est plus tard, et la mosquée Jummah l’utilise."),
                                 style = DuaType.caption,
                                 color = c.inkMuted,
                             )
                             Spacer(Modifier.height(10.dp))
-                            Segmented(listOf("Shafi\u2019i", "Hanafi"), if (settings.earlyAsr) 0 else 1) { vm.setEarlyAsr(it == 0) }
+                            Segmented(listOf(t("Shafi\u2019i", "Chaféite"), t("Hanafi", "Hanafite")), if (settings.earlyAsr) 0 else 1) { vm.setEarlyAsr(it == 0) }
                             Spacer(Modifier.height(10.dp))
                             Text(
-                                "Prayer times are worked out for Port Louis and the coast. On high ground such as Curepipe, Maghrib can be a few minutes later. If your mosque gives another time, follow your mosque.",
+                                t("Prayer times are worked out for Port Louis and the coast. On high ground such as Curepipe, Maghrib can be a few minutes later. If your mosque gives another time, follow your mosque.", "Les heures sont calculées pour Port-Louis et la côte. En hauteur, comme à Curepipe, Maghrib peut être quelques minutes plus tard. Si ta mosquée donne une autre heure, suis ta mosquée."),
                                 style = DuaType.caption,
                                 color = c.inkMuted,
                             )
@@ -242,10 +252,10 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
                     }
                     HorizontalDivider(color = c.hairline)
                     Padded {
-                        Text("Islamic date", style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
+                        Text(t("Islamic date", "Date islamique"), style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
                         Text(
-                            "Today shows as ${com.dailydua.tracker.data.IslamicDate.text(com.dailydua.tracker.data.Day.today(), settings.hijriAdjust)}. " +
-                                "This is the date in Mauritius. If the moon is seen on another day, move it here.",
+                            t("Today shows as ${com.dailydua.tracker.data.IslamicDate.text(com.dailydua.tracker.data.Day.today(), settings.hijriAdjust)}. ", "Aujourd’hui s’affiche : ${com.dailydua.tracker.data.IslamicDate.text(com.dailydua.tracker.data.Day.today(), settings.hijriAdjust)}. ") +
+                                t("This is the date in Mauritius. If the moon is seen on another day, move it here.", "C’est la date à Maurice. Si la lune est vue un autre jour, change-la ici."),
                             style = DuaType.caption,
                             color = c.inkMuted,
                         )
@@ -262,7 +272,7 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
 
         StaggeredEntrance(index = 4) {
             Column {
-                SectionLabel("Live preview", Modifier.padding(top = 24.dp, bottom = 8.dp))
+                SectionLabel(t("Live preview", "Aperçu"), Modifier.padding(top = 24.dp, bottom = 8.dp))
                 Column(
                     Modifier
                         .fillMaxWidth()
@@ -301,7 +311,7 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
                         Column {
                             Spacer(Modifier.height(8.dp))
                             Text(
-                                "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+                                t("In the name of Allah, the Entirely Merciful, the Especially Merciful.", "Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux."),
                                 style = DuaType.body,
                                 color = c.ink,
                             )
@@ -310,7 +320,7 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
                 }
             }
         }
-        if (com.dailydua.tracker.platform.Updates.SUPPORTED) Group("About the app") { Padded { AppVersion() } }
+        if (com.dailydua.tracker.platform.Updates.SUPPORTED) Group(t("About the app", "À propos de l’application")) { Padded { AppVersion() } }
         Text(
             SAVED_NOTE,
             style = DuaType.caption,
@@ -319,7 +329,7 @@ fun SettingsScreen(ui: UiState, vm: DuaViewModel) {
         )
         RestoreBackup()
         Text(
-            "Quran text from Tanzil.net (Uthmani). English translation: Saheeh International. The other duas were typed by hand and the recited duas were written down by ear, so check any wording you rely on against a trusted source.",
+            t("Quran text from Tanzil.net (Uthmani). English translation: Saheeh International. The other duas were typed by hand and the recited duas were written down by ear, so check any wording you rely on against a trusted source.", "Texte du Coran : Tanzil.net (Uthmani). Français : Muhammad Hamidullah. Les invocations en français viennent de HadeethEnc.com, des Jardins des vertueux (Rachid Maach) et de livres d’IslamHouse, comme indiqué sous chacune. Le Qounout et l’invocation du Khatm sont notre traduction. Vérifie auprès d’une source sûre toute formule sur laquelle tu t’appuies."),
             style = DuaType.caption,
             color = c.inkMuted,
             modifier = Modifier.padding(top = 24.dp, start = 4.dp),
@@ -351,7 +361,7 @@ private fun DesignCard(id: String, label: String, style: BackgroundStyle, select
     Column(
         Modifier
             .testTag("design_$id")
-            .bounceClick(role = androidx.compose.ui.semantics.Role.RadioButton, onClickLabel = "Use this background", onClick = onClick)
+            .bounceClick(role = androidx.compose.ui.semantics.Role.RadioButton, onClickLabel = t("Use this background", "Utiliser cet arrière-plan"), onClick = onClick)
             .semantics { this.selected = selected },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -417,14 +427,14 @@ private fun TimeWheel(value: String, label: String, onUp: () -> Unit, onDown: ()
     val c = Tokens.colors
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
-            Modifier.size(48.dp).clip(CircleShape).background(c.hairline).clickable(onClickLabel = "Increase $label", onClick = onUp),
+            Modifier.size(48.dp).clip(CircleShape).background(c.hairline).clickable(onClickLabel = t("Increase $label", "Augmenter : $label"), onClick = onUp),
             contentAlignment = Alignment.Center,
-        ) { Icon(Icons.Rounded.KeyboardArrowUp, contentDescription = "Increase $label", tint = c.ink) }
+        ) { Icon(Icons.Rounded.KeyboardArrowUp, contentDescription = t("Increase $label", "Augmenter : $label"), tint = c.ink) }
         Text(value, style = DuaType.displayLg, color = c.ink, modifier = Modifier.padding(vertical = 4.dp))
         Box(
-            Modifier.size(48.dp).clip(CircleShape).background(c.hairline).clickable(onClickLabel = "Decrease $label", onClick = onDown),
+            Modifier.size(48.dp).clip(CircleShape).background(c.hairline).clickable(onClickLabel = t("Decrease $label", "Diminuer : $label"), onClick = onDown),
             contentAlignment = Alignment.Center,
-        ) { Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = "Decrease $label", tint = c.ink) }
+        ) { Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = t("Decrease $label", "Diminuer : $label"), tint = c.ink) }
     }
 }
 
@@ -442,18 +452,18 @@ internal fun ReminderDialog(
     var minute by remember { mutableIntStateOf(initial.minute) }
     var days by remember { mutableIntStateOf(initial.days) }
     var duaIndex by remember { mutableIntStateOf(SampleDuas.all.indexOfFirst { it.id == initial.duaId }) } // -1 = none
-    val dayNames = listOf("Mo", "Tu", "We", "Th", "Fr", "Sa", "Su")
+    val dayNames = listOf(t("Mo", "Lu"), t("Tu", "Ma"), t("We", "Me"), t("Th", "Je"), t("Fr", "Ve"), t("Sa", "Sa"), t("Su", "Di"))
 
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = c.surface200,
-        title = { Text(if (isNew) "New reminder" else "Edit reminder", style = DuaType.title, color = c.ink) },
+        title = { Text(if (isNew) t("New reminder", "Nouveau rappel") else t("Edit reminder", "Modifier le rappel"), style = DuaType.title, color = c.ink) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = label,
                     onValueChange = { label = it.take(40) },
-                    label = { Text("Name, e.g. Dua for success") },
+                    label = { Text(t("Name, e.g. Dua for success", "Nom, par ex. Invocation du matin")) },
                     singleLine = true,
                 )
                 Row(
@@ -461,9 +471,9 @@ internal fun ReminderDialog(
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    TimeWheel(two(hour), "hour", { hour = (hour + 1) % 24 }, { hour = (hour + 23) % 24 })
+                    TimeWheel(two(hour), t("hour", "heure"), { hour = (hour + 1) % 24 }, { hour = (hour + 23) % 24 })
                     Text(":", style = DuaType.displayLg, color = c.inkMuted, modifier = Modifier.padding(horizontal = 10.dp))
-                    TimeWheel(two(minute), "minute", { minute = (minute + 5) % 60 }, { minute = (minute + 55) % 60 })
+                    TimeWheel(two(minute), t("minute", "minute"), { minute = (minute + 5) % 60 }, { minute = (minute + 55) % 60 })
                 }
                 Text(
                     Reminder("", "", hour, minute).timeText(),
@@ -485,7 +495,7 @@ internal fun ReminderDialog(
                         ) { Text(n, style = DuaType.caption.copy(fontWeight = FontWeight.Bold), color = if (on) c.onBrand else c.ink) }
                     }
                 }
-                val duaTitle = SampleDuas.all.getOrNull(duaIndex)?.title ?: "None, just open the app"
+                val duaTitle = SampleDuas.all.getOrNull(duaIndex)?.title ?: t("None, just open the app", "Aucune, ouvrir seulement l’application")
                 var menuOpen by remember { mutableStateOf(false) }
                 Box(Modifier.fillMaxWidth()) {
                     Row(
@@ -498,10 +508,10 @@ internal fun ReminderDialog(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(Modifier.weight(1f)) {
-                            Text("Opens", style = DuaType.label.copy(letterSpacing = 0.1.sp), color = c.inkMuted)
+                            Text(t("Opens", "Ouvre"), style = DuaType.label.copy(letterSpacing = 0.1.sp), color = c.inkMuted)
                             Text(duaTitle, style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink, maxLines = 1)
                         }
-                        Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = "Choose a dua", tint = c.inkMuted)
+                        Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = t("Choose a dua", "Choisir une invocation"), tint = c.inkMuted)
                     }
                     DropdownMenu(
                         expanded = menuOpen,
@@ -509,7 +519,7 @@ internal fun ReminderDialog(
                         modifier = Modifier.heightIn(max = 320.dp).background(c.surface200),
                     ) {
                         DropdownMenuItem(
-                            text = { Text("None, just open the app", color = c.ink) },
+                            text = { Text(t("None, just open the app", "Aucune, ouvrir seulement l’application"), color = c.ink) },
                             onClick = { duaIndex = -1; menuOpen = false },
                         )
                         SampleDuas.all.forEachIndexed { i, d ->
@@ -537,12 +547,12 @@ internal fun ReminderDialog(
                         ),
                     )
                 },
-            ) { Text("Save", color = c.brand) }
+            ) { Text(t("Save", "Enregistrer"), color = c.brand) }
         },
         dismissButton = {
             Row {
-                if (!isNew) TextButton(onClick = onDelete) { Text("Delete", color = c.ink) }
-                TextButton(onClick = onDismiss) { Text("Cancel", color = c.inkMuted) }
+                if (!isNew) TextButton(onClick = onDelete) { Text(t("Delete", "Supprimer"), color = c.ink) }
+                TextButton(onClick = onDismiss) { Text(t("Cancel", "Annuler"), color = c.inkMuted) }
             }
         },
     )
@@ -559,7 +569,7 @@ private fun BackgroundPicker(selected: String, onSelect: (String) -> Unit) {
         BackgroundStyle.all.forEach { st ->
             val on = st.id == selected
             Column(
-                Modifier.bounceClick(role = Role.RadioButton, onClickLabel = st.label) { onSelect(st.id) },
+                Modifier.bounceClick(role = Role.RadioButton, onClickLabel = st.shown) { onSelect(st.id) },
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Box(
@@ -574,7 +584,7 @@ private fun BackgroundPicker(selected: String, onSelect: (String) -> Unit) {
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    st.label, style = DuaType.caption,
+                    st.shown, style = DuaType.caption,
                     color = if (on) c.brand else c.inkMuted,
                     fontWeight = if (on) FontWeight.Bold else FontWeight.Normal,
                 )

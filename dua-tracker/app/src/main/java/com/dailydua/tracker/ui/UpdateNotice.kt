@@ -1,5 +1,6 @@
 package com.dailydua.tracker.ui
 
+import com.dailydua.tracker.data.t
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -54,8 +55,8 @@ fun UpdateCheck() {
     }
 }
 
-/** The notice at the top of Today. "Later" hides it until the version after this one.
- * Settings shows it at the top [always], without "Later". */
+/** The notice at the top of Today. t("Later", "Plus tard") hides it until the version after this one.
+ * Settings shows it at the top [always], without t("Later", "Plus tard"). */
 @Composable
 fun UpdateCard(always: Boolean = false) {
     val info = Updates.available
@@ -78,13 +79,13 @@ fun UpdateCard(always: Boolean = false) {
                 .glassSurface(shape = RoundedCornerShape(24.dp), variant = GlassVariant.ELEVATED)
                 .padding(16.dp),
         ) {
-            Text("A new version is ready", style = DuaType.title, color = c.ink)
+            Text(t("A new version is ready", "Une nouvelle version est prête"), style = DuaType.title, color = c.ink)
             Spacer(Modifier.height(4.dp))
             Text(shown.notes.firstOrNull() ?: "Version ${shown.version}", style = DuaType.body, color = c.inkMuted)
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Pill("Update", filled = true) { asking = true }
-                if (!always) Pill("Later", filled = false) { Updates.notNow(context) }
+                Pill(t("Update", "Mettre à jour"), filled = true) { asking = true }
+                if (!always) Pill(t("Later", "Plus tard"), filled = false) { Updates.notNow(context) }
             }
         }
     }
@@ -106,13 +107,13 @@ fun UpdateDialog(onClose: () -> Unit) {
                 info.notes.forEach { Text("\u2022 $it", style = DuaType.body, color = c.ink, modifier = Modifier.padding(bottom = 6.dp)) }
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "Your browser downloads it. When it is done, open the file and tap Install or Update. Don\u2019t uninstall the app first. Your reminders, favourites and settings stay.",
+                    t("Your browser downloads it. When it is done, open the file and tap Install or Update. Don\u2019t uninstall the app first. Your reminders, favourites and settings stay.", "Ton navigateur la télécharge. Une fois terminé, ouvre le fichier et touche Installer ou Mettre à jour. Ne désinstalle pas l’application avant. Tes rappels, favoris et réglages restent."),
                     style = DuaType.body, color = c.inkMuted,
                 )
             }
         },
-        confirmButton = { TextButton(onClick = { Updates.download(context); onClose() }) { Text("Download", color = c.brand) } },
-        dismissButton = { TextButton(onClick = onClose) { Text("Not now", color = c.inkMuted) } },
+        confirmButton = { TextButton(onClick = { Updates.download(context); onClose() }) { Text(t("Download", "Télécharger"), color = c.brand) } },
+        dismissButton = { TextButton(onClick = onClose) { Text(t("Not now", "Pas maintenant"), color = c.inkMuted) } },
     )
 }
 
@@ -127,17 +128,17 @@ fun AppVersion() {
     Text("Version ${Updates.version}", style = DuaType.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
     Spacer(Modifier.height(4.dp))
     Text(
-        if (info != null) "Version ${info.version} is ready to download." else "A new version shows here and on the Today page.",
+        if (info != null) t("Version ${info.version} is ready to download.", "La version ${info.version} est prête à télécharger.") else t("A new version shows here and on the Today page.", "Une nouvelle version s’affiche ici et sur la page Aujourd’hui."),
         style = DuaType.caption, color = c.inkMuted,
     )
     Spacer(Modifier.height(12.dp))
     when {
-        info != null -> Pill("Update", filled = true) { asking = true }
-        else -> Pill(if (Updates.checking) "Checking\u2026" else "Check for updates", filled = false) {
+        info != null -> Pill(t("Update", "Mettre à jour"), filled = true) { asking = true }
+        else -> Pill(if (Updates.checking) t("Checking\u2026", "Vérification\u2026") else t("Check for updates", "Chercher une mise à jour"), filled = false) {
             scope.launch {
                 val ok = Updates.check(context, force = true)
-                if (!ok) showMessage(context, "Could not check. Is the internet on?")
-                else if (Updates.available == null) showMessage(context, "You have the latest version")
+                if (!ok) showMessage(context, t("Could not check. Is the internet on?", "Vérification impossible. Internet est-il activé ?"))
+                else if (Updates.available == null) showMessage(context, t("You have the latest version", "Tu as la dernière version"))
             }
         }
     }

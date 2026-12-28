@@ -107,3 +107,6 @@ fun SystemBarsHidden(hidden: Boolean) {
         onDispose { controller?.show(WindowInsetsCompat.Type.systemBars()) }
     }
 }
+
+/** The phone's language, such as "fr". */
+fun phoneLanguage(): String = java.util.Locale.getDefault().language

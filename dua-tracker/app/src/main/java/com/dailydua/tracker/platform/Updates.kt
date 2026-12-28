@@ -1,5 +1,6 @@
 package com.dailydua.tracker.platform
 
+import com.dailydua.tracker.data.t
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -42,7 +43,7 @@ object Updates {
 
     fun parse(text: String): UpdateInfo? = runCatching {
         val o = JSONObject(text)
-        val notes = o.getJSONArray("notes")
+        val notes = (if (com.dailydua.tracker.data.Lang.french) o.optJSONArray("notes_fr") else null) ?: o.getJSONArray("notes")
         UpdateInfo(o.getInt("release"), o.getString("version"), List(notes.length()) { notes.getString(it) }, o.getString("url"))
             .takeIf { it.url.startsWith(TRUSTED) }
     }.getOrNull()
@@ -95,6 +96,6 @@ object Updates {
     fun download(context: AppContext) {
         val url = available?.url ?: return
         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-            .onFailure { showMessage(context, "No browser found to download with") }
+            .onFailure { showMessage(context, t("No browser found to download with", "Aucun navigateur trouvé pour télécharger")) }
     }
 }

@@ -1,5 +1,6 @@
 package com.dailydua.tracker.ui
 
+import com.dailydua.tracker.data.t
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -200,10 +201,10 @@ fun DuaSheet(
             StaggeredEntrance(index = 2) {
                 // Side by side, so the dua gets the room a second row of buttons would take.
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    OutlinedButton("Close", onClick = onDismiss, modifier = Modifier.weight(1f))
+                    OutlinedButton(t("Close", "Fermer"), onClick = onDismiss, modifier = Modifier.weight(1f))
                     PrimaryButton(
                         modifier = Modifier.weight(1.6f),
-                        text = if (done) "Mark as not done" else "Mark as done",
+                        text = if (done) t("Mark as not done", "Marquer non fait") else t("Mark as done", "Marquer fait"),
                         onClick = {
                             onToggleDone()
                             onDismiss()
@@ -257,14 +258,14 @@ private fun MoreBelow(scroll: androidx.compose.foundation.ScrollState, modifier:
             .testTag("moreBelow")
             .clip(CircleShape)
             .background(c.brand)
-            .bounceClick(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = "Scroll down") {
+            .bounceClick(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = t("Scroll down", "Faire défiler")) {
                 scope.launch { scroll.animateScrollTo(scroll.value + (scroll.viewportSize * 0.7f).toInt()) }
             }
             .padding(start = 16.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            "Scroll for more",
+            t("Scroll for more", "Fais défiler pour la suite"),
             style = DuaType.caption.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
             color = c.onBrand,
         )
@@ -308,7 +309,7 @@ private fun TapCounter(id: String, title: String, total: Int, canRestart: Boolea
             Modifier
                 .size(76.dp)
                 .then(androidx.compose.ui.Modifier.testTag("tapCounter"))
-                .bounceClick(pressedScale = 0.9f, role = androidx.compose.ui.semantics.Role.Button, onClickLabel = "Count one") {
+                .bounceClick(pressedScale = 0.9f, role = androidx.compose.ui.semantics.Role.Button, onClickLabel = t("Count one", "Compter un")) {
                     if (complete) com.dailydua.tracker.playback.ZikrCounter.reset(id) else countOne()
                 }
                 .androidx_drawRing(progress, c.brand, c.hairline),
@@ -323,25 +324,25 @@ private fun TapCounter(id: String, title: String, total: Int, canRestart: Boolea
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                if (complete) "Done, all $total" else "$count of $total",
+                if (complete) t("Done, all $total", "Fini, les $total") else t("$count of $total", "$count sur $total"),
                 style = DuaType.title,
                 color = c.ink,
             )
             Text(
-                if (complete) "Tap the circle to count again." else COUNTER_HINT,
+                if (complete) t("Tap the circle to count again.", "Touche le cercle pour recommencer.") else COUNTER_HINT,
                 style = DuaType.caption,
                 color = c.inkMuted,
             )
         }
         if (canRestart && count > 0 && !complete) {
             Text(
-                "Reset",
+                t("Reset", "Remettre à zéro"),
                 style = DuaType.caption.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
                 color = c.brand,
                 modifier = Modifier
                     .testTag("tasbihReset")
                     .clip(CircleShape)
-                    .bounceClick(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = "Start again from zero") {
+                    .bounceClick(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = t("Start again from zero", "Recommencer à zéro")) {
                         com.dailydua.tracker.playback.ZikrCounter.reset(id)
                     }
                     .padding(horizontal = 12.dp, vertical = 16.dp),
@@ -359,7 +360,7 @@ private fun TargetPicker(target: Int, onTarget: (Int) -> Unit) {
     var typing by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     val own = target !in targets
     Segmented(
-        options = targets.map { "$it" } + if (own) "$target" else "Other",
+        options = targets.map { "$it" } + if (own) "$target" else t("Other", "Autre"),
         selected = if (own) targets.size else targets.indexOf(target),
         onSelect = { if (it < targets.size) onTarget(targets[it]) else typing = true },
     )
@@ -369,23 +370,23 @@ private fun TargetPicker(target: Int, onTarget: (Int) -> Unit) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { typing = false },
             containerColor = c.surface200,
-            title = { Text("How many times?", style = DuaType.title, color = c.ink) },
+            title = { Text(t("How many times?", "Combien de fois ?"), style = DuaType.title, color = c.ink) },
             text = {
                 androidx.compose.material3.OutlinedTextField(
                     value = text,
                     onValueChange = { new -> text = new.filter { it in '0'..'9' }.take(6) },
                     singleLine = true,
-                    label = { Text("1 to 100000") },
+                    label = { Text(t("1 to 100000", "1 à 100000")) },
                     keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number),
                     modifier = Modifier.testTag("tasbihTarget"),
                 )
             },
             confirmButton = {
                 androidx.compose.material3.TextButton(onClick = { number?.let(onTarget); typing = false }, enabled = number != null) {
-                    Text("Set target")
+                    Text(t("Set target", "Valider"))
                 }
             },
-            dismissButton = { androidx.compose.material3.TextButton(onClick = { typing = false }) { Text("Cancel") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { typing = false }) { Text(t("Cancel", "Annuler")) } },
         )
     }
 }

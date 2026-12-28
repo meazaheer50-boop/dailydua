@@ -1,5 +1,6 @@
 package com.dailydua.tracker.ui
 
+import com.dailydua.tracker.data.t
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -50,7 +51,7 @@ fun FavoritesScreen(ui: UiState, onOpen: (Dua) -> Unit, onFavorite: (String) -> 
     // 0 = everything, 1 = duas, 2 = surahs
     var filter by rememberSaveable { mutableIntStateOf(0) }
     var menuOpen by remember { mutableStateOf(false) }
-    val labels = listOf("All", "Duas", "Surahs")
+    val labels = listOf(t("All", "Tout"), t("Duas", "Invocations"), t("Surahs", "Sourates"))
     val favs = when (filter) {
         1 -> saved.filter { it.id !in surahIds }
         2 -> saved.filter { it.id in surahIds }
@@ -65,11 +66,11 @@ fun FavoritesScreen(ui: UiState, onOpen: (Dua) -> Unit, onFavorite: (String) -> 
             StaggeredEntrance(index = 0) {
                 Row(verticalAlignment = Alignment.Top) {
                     Column(Modifier.weight(1f)) {
-                        Text("Your collection", style = DuaType.caption, color = c.inkMuted)
-                        Text("Favourites", style = DuaType.displayMd, color = c.ink)
+                        Text(t("Your collection", "Ta collection"), style = DuaType.caption, color = c.inkMuted)
+                        Text(t("Favourites", "Favoris"), style = DuaType.displayMd, color = c.ink)
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            if (favs.isEmpty()) "Nothing here yet." else "${favs.size} saved · tap the heart to remove one.",
+                            if (favs.isEmpty()) t("Nothing here yet.", "Rien ici pour l’instant.") else t("${favs.size} saved · tap the heart to remove one.", "${favs.size} enregistrés · touche le cœur pour en retirer un."),
                             style = DuaType.caption,
                             color = c.inkMuted,
                         )
@@ -79,7 +80,7 @@ fun FavoritesScreen(ui: UiState, onOpen: (Dua) -> Unit, onFavorite: (String) -> 
                             Modifier
                                 .testTag("favFilter")
                                 .glassSurface(shape = RoundedCornerShape(50), variant = GlassVariant.FROST)
-                                .bounceClick(role = Role.Button, onClickLabel = "Choose what to show") { menuOpen = true }
+                                .bounceClick(role = Role.Button, onClickLabel = t("Choose what to show", "Choisir ce qui s’affiche")) { menuOpen = true }
                                 .padding(horizontal = 16.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
@@ -116,10 +117,10 @@ fun FavoritesScreen(ui: UiState, onOpen: (Dua) -> Unit, onFavorite: (String) -> 
                             contentAlignment = Alignment.Center,
                         ) { Icon(Icons.Rounded.Favorite, contentDescription = null, tint = c.goldInk, modifier = Modifier.size(30.dp)) }
                         Spacer(Modifier.height(16.dp))
-                        Text(if (saved.isEmpty()) "No favourites yet" else "No ${labels[filter].lowercase()} saved", style = DuaType.title, color = c.ink)
+                        Text(if (saved.isEmpty()) t("No favourites yet", "Pas encore de favoris") else t("No ${labels[filter].lowercase()} saved", "Rien d’enregistré ici"), style = DuaType.title, color = c.ink)
                         Spacer(Modifier.height(6.dp))
                         Text(
-                            "Tap the heart on any dua, surah or the 99 Names and it will be kept here for quick reading.",
+                            t("Tap the heart on any dua, surah or the 99 Names and it will be kept here for quick reading.", "Touche le cœur d’une invocation, d’une sourate ou des 99 Noms pour les garder ici et les lire rapidement."),
                             style = DuaType.caption,
                             color = c.inkMuted,
                             textAlign = TextAlign.Center,

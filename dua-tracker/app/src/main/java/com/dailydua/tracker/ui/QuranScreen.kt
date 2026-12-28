@@ -1,5 +1,6 @@
 package com.dailydua.tracker.ui
 
+import com.dailydua.tracker.data.t
 import com.dailydua.tracker.platform.*
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.runtime.DisposableEffect
@@ -115,11 +116,11 @@ fun QuranScreen(ui: UiState, onRead: (MushafSurah) -> Unit, onOpenDua: (String) 
         item(key = "header") {
             StaggeredEntrance(index = 0) {
                 Column {
-                    Text("Read", style = DuaType.caption, color = c.inkMuted)
-                    Text("Quran", style = DuaType.displayMd, color = c.ink)
+                    Text(t("Read", "Lire"), style = DuaType.caption, color = c.inkMuted)
+                    Text(t("Quran", "Coran"), style = DuaType.displayMd, color = c.ink)
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        "Read from the printed mushaf pages, or verse by verse with the English beside it.",
+                        t("Read from the printed mushaf pages, or verse by verse with the English beside it.", "Lis sur les pages du mushaf imprimé, ou verset par verset avec le français à côté."),
                         style = DuaType.caption,
                         color = c.inkMuted,
                     )
@@ -131,8 +132,8 @@ fun QuranScreen(ui: UiState, onRead: (MushafSurah) -> Unit, onOpenDua: (String) 
                 val page = ui.lastPages[s.id] ?: 0
                 val verse = ui.lastVerses[s.id] ?: 0
                 val place = when {
-                    ui.settings.pagesMode -> if (page > 0) "page ${page + 1} of ${s.pages(ui.settings.cleanPages)}" else null
-                    else -> if (verse > 0) "verse ${verse + 1} of ${s.verses}" else null
+                    ui.settings.pagesMode -> if (page > 0) t("page ${page + 1} of ${s.pages(ui.settings.cleanPages)}", "page ${page + 1} sur ${s.pages(ui.settings.cleanPages)}") else null
+                    else -> if (verse > 0) t("verse ${verse + 1} of ${s.verses}", "verset ${verse + 1} sur ${s.verses}") else null
                 }
                 SurahCard(s, place, onRead)
             }
@@ -155,7 +156,7 @@ private fun NamesCard(onOpenDua: (String) -> Unit) {
             .fillMaxWidth()
             .glassSurface(shape = RoundedCornerShape(28.dp), variant = GlassVariant.FROST)
             .shimmerSweep()
-            .bounceClick(pressedScale = 0.98f, role = Role.Button, onClickLabel = "Read the 99 Names") { onOpenDua(dua.id) }
+            .bounceClick(pressedScale = 0.98f, role = Role.Button, onClickLabel = t("Read the 99 Names", "Lire les 99 Noms")) { onOpenDua(dua.id) }
             .padding(20.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -167,16 +168,16 @@ private fun NamesCard(onOpenDua: (String) -> Unit) {
             ) { Text("99", style = DuaType.caption.copy(fontWeight = FontWeight.Bold), color = c.goldInk) }
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
-                Text("The 99 Names of Allah", style = DuaType.title, color = c.ink)
-                Text("Arabic and English · with recitation", style = DuaType.caption, color = c.inkMuted)
+                Text(t("The 99 Names of Allah", "Les 99 Noms d’Allah"), style = DuaType.title, color = c.ink)
+                Text(t("Arabic and English · with recitation", "Arabe et français · avec récitation"), style = DuaType.caption, color = c.inkMuted)
             }
             Text("أَسْمَاءُ اللَّهِ الْحُسْنَى", style = DuaType.arabic(20), color = c.brand)
         }
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Pill(text = "Read the names", filled = true, modifier = Modifier.weight(1f)) { onOpenDua(dua.id) }
+            Pill(text = t("Read the names", "Lire les noms"), filled = true, modifier = Modifier.weight(1f)) { onOpenDua(dua.id) }
             Pill(
-                text = if (playing) "Pause" else "Listen",
+                text = if (playing) t("Pause", "Pause") else t("Listen", "Écouter"),
                 filled = false,
                 icon = if (playing) AppIcons.Pause else Icons.Rounded.PlayArrow,
             ) { ask(); if (ps.mediaId == dua.id) PlayerHub.toggle() else PlayerHub.playDua(dua) }
@@ -200,7 +201,7 @@ private fun BenefitsLabel(open: Boolean) {
         Icon(Icons.Rounded.Star, contentDescription = null, tint = c.brand, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(6.dp))
         Text(
-            if (open) "Hide benefits" else "Benefits",
+            if (open) t("Hide benefits", "Masquer les bienfaits") else t("Benefits", "Bienfaits"),
             style = DuaType.caption.copy(fontWeight = FontWeight.Bold),
             color = c.brand,
             maxLines = 1,
@@ -231,7 +232,7 @@ private fun SurahCard(s: MushafSurah, place: String?, onRead: (MushafSurah) -> U
             .padding(20.dp),
     ) {
         Row(
-            Modifier.bounceClick(pressedScale = 0.98f, role = Role.Button, onClickLabel = "Read ${s.nameEn}") { onRead(s) },
+            Modifier.bounceClick(pressedScale = 0.98f, role = Role.Button, onClickLabel = t("Read ${s.nameEn}", "Lire ${s.nameEn}")) { onRead(s) },
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
@@ -243,7 +244,7 @@ private fun SurahCard(s: MushafSurah, place: String?, onRead: (MushafSurah) -> U
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(s.nameEn, style = DuaType.title, color = c.ink)
-                Text("${s.meaning} · ${s.verses} verses", style = DuaType.caption, color = c.inkMuted)
+                Text(t("${s.meaning} · ${s.verses} verses", "${s.meaning} · ${s.verses} versets"), style = DuaType.caption, color = c.inkMuted)
             }
             Text(s.nameAr, style = DuaType.arabic(26), color = c.brand)
         }
@@ -253,12 +254,12 @@ private fun SurahCard(s: MushafSurah, place: String?, onRead: (MushafSurah) -> U
                 .clip(CircleShape)
                 .glassSurface(shape = CircleShape, variant = GlassVariant.GOLD)
                 .padding(horizontal = 12.dp, vertical = 6.dp),
-        ) { Text("Read: ${s.whenToRead}", style = DuaType.caption.copy(fontWeight = FontWeight.Bold), color = c.goldInk) }
+        ) { Text(t("Read: ${s.whenToRead}", "À lire : ${s.whenToRead}"), style = DuaType.caption.copy(fontWeight = FontWeight.Bold), color = c.goldInk) }
         Spacer(Modifier.height(6.dp))
         Box(
             Modifier
                 .heightIn(min = 52.dp)
-                .bounceClick(role = Role.Button, onClickLabel = "Show benefits") { showBenefits = !showBenefits }
+                .bounceClick(role = Role.Button, onClickLabel = t("Show benefits", "Voir les bienfaits")) { showBenefits = !showBenefits }
                 .padding(vertical = 6.dp),
             contentAlignment = Alignment.CenterStart,
         ) { BenefitsLabel(showBenefits) }
@@ -270,13 +271,13 @@ private fun SurahCard(s: MushafSurah, place: String?, onRead: (MushafSurah) -> U
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             Pill(
-                text = if (place != null) "Continue · $place" else "Start reading",
+                text = if (place != null) t("Continue · $place", "Continuer · $place") else t("Start reading", "Commencer"),
                 filled = true,
                 modifier = Modifier.weight(1f),
             ) { onRead(s) }
             if (dua != null) {
                 Pill(
-                    text = if (playingThis) "Pause" else "Listen",
+                    text = if (playingThis) t("Pause", "Pause") else t("Listen", "Écouter"),
                     filled = false,
                     icon = if (playingThis) AppIcons.Pause else Icons.Rounded.PlayArrow,
                 ) {
@@ -421,7 +422,7 @@ private fun MushafReaderBody(
                         .border(1.dp, gold.copy(alpha = 0.5f), RoundedCornerShape(8.dp))
                         .padding(horizontal = 22.dp, vertical = 4.dp),
                 ) { Text(surah.nameAr, style = DuaType.arabic(22), color = c.ink) }
-                Text("Surah ${surah.number}", style = DuaType.caption, color = c.inkMuted, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
+                Text(t("Surah ${surah.number}", "Sourate ${surah.number}"), style = DuaType.caption, color = c.inkMuted, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
             }
             }
 
@@ -479,9 +480,9 @@ private fun MushafReaderBody(
                             .size(44.dp)
                             .glassSurface(shape = CircleShape, variant = GlassVariant.FROST)
                             .testTag("fullscreen")
-                            .bounceClick(role = Role.Button, onClickLabel = "Full screen") { fullscreen = true; chrome = false },
+                            .bounceClick(role = Role.Button, onClickLabel = t("Full screen", "Plein écran")) { fullscreen = true; chrome = false },
                         contentAlignment = Alignment.Center,
-                    ) { Icon(AppIcons.Fullscreen, contentDescription = "Full screen", tint = c.ink) }
+                    ) { Icon(AppIcons.Fullscreen, contentDescription = t("Full screen", "Plein écran"), tint = c.ink) }
                         Spacer(Modifier.weight(1f))
                         TextSizeControl(arabicSize, onSize)
                     }
@@ -499,18 +500,18 @@ private fun MushafReaderBody(
                         Modifier
                             .size(48.dp)
                             .glassSurface(shape = CircleShape, variant = GlassVariant.FROST)
-                            .bounceClick(role = Role.Button, onClickLabel = "Back", onClick = onClose),
+                            .bounceClick(role = Role.Button, onClickLabel = t("Back", "Retour"), onClick = onClose),
                         contentAlignment = Alignment.Center,
-                    ) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = c.ink) }
+                    ) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = t("Back", "Retour"), tint = c.ink) }
                     Pill(
-                        text = if (pagesMode) "Text" else "Pages",
+                        text = if (pagesMode) t("Text", "Texte") else t("Pages", "Pages"),
                         filled = false,
                         modifier = Modifier.weight(1f).testTag("verseToggle"),
                         horizontalPadding = 8.dp,
                     ) { onPagesMode(!pagesMode) }
                     if (!pagesMode) {
                         Pill(
-                            text = if (showEnglish) "Arabic" else "English",
+                            text = if (showEnglish) t("Arabic", "Arabe") else t("English", "Français"),
                             filled = false,
                             modifier = Modifier.weight(1f).testTag("englishToggle"),
                             horizontalPadding = 8.dp,
@@ -524,19 +525,19 @@ private fun MushafReaderBody(
                             .size(48.dp)
                             .glassSurface(shape = CircleShape, variant = GlassVariant.FROST)
                             .testTag("toneToggle")
-                            .bounceClick(role = Role.Button, onClickLabel = "Change reading brightness") {
+                            .bounceClick(role = Role.Button, onClickLabel = t("Change reading brightness", "Changer la luminosité de lecture")) {
                                 onCycleTone()
-                                showMessage(toneContext, listOf("Light", "Mid", "Dark")[(readerTone + 1) % 3])
+                                showMessage(toneContext, listOf(t("Light", "Clair"), t("Mid", "Moyen"), t("Dark", "Sombre"))[(readerTone + 1) % 3])
                             },
                         contentAlignment = Alignment.Center,
-                    ) { Icon(listOf(AppIcons.Sun, AppIcons.Contrast, AppIcons.Moon)[readerTone], contentDescription = "Reading brightness", tint = c.ink) }
+                    ) { Icon(listOf(AppIcons.Sun, AppIcons.Contrast, AppIcons.Moon)[readerTone], contentDescription = t("Reading brightness", "Luminosité de lecture"), tint = c.ink) }
                     if (dua != null) {
                         Box(
                             Modifier
                                 .size(48.dp)
                                 .clip(CircleShape)
                                 .background(c.brand)
-                                .bounceClick(role = Role.Button, onClickLabel = if (playingThis) "Pause" else "Listen") {
+                                .bounceClick(role = Role.Button, onClickLabel = if (playingThis) t("Pause", "Pause") else t("Listen", "Écouter")) {
                                     ask(); if (ps.mediaId == dua.id) PlayerHub.toggle() else PlayerHub.playDua(dua)
                                 },
                             contentAlignment = Alignment.Center,
@@ -555,9 +556,9 @@ private fun MushafReaderBody(
                     .size(44.dp)
                     .glassSurface(shape = CircleShape, variant = GlassVariant.FROST)
                     .testTag("exitFullscreen")
-                    .bounceClick(role = Role.Button, onClickLabel = "Exit full screen") { fullscreen = false; chrome = true },
+                    .bounceClick(role = Role.Button, onClickLabel = t("Exit full screen", "Quitter le plein écran")) { fullscreen = false; chrome = true },
                 contentAlignment = Alignment.Center,
-            ) { Icon(AppIcons.FullscreenExit, contentDescription = "Exit full screen", tint = c.ink) }
+            ) { Icon(AppIcons.FullscreenExit, contentDescription = t("Exit full screen", "Quitter le plein écran"), tint = c.ink) }
         }
     }
 }
@@ -571,10 +572,10 @@ private fun PageStyleSwitch(clean: Boolean, onChange: (Boolean) -> Unit, modifie
             .testTag("pageStyle")
             .border(1.dp, c.brand.copy(alpha = 0.6f), CircleShape)
             .clip(CircleShape)
-            .bounceClick(role = Role.Button, onClickLabel = "Change page style") { onChange(!clean) }
+            .bounceClick(role = Role.Button, onClickLabel = t("Change page style", "Changer le style des pages")) { onChange(!clean) }
             .padding(3.dp),
     ) {
-        listOf("Clean" to true, "Lined" to false).forEach { (label, value) ->
+        listOf(t("Clean", "Simple") to true, t("Lined", "Encadré") to false).forEach { (label, value) ->
             val on = clean == value
             Box(
                 Modifier.clip(CircleShape).background(if (on) c.brand else Color.Transparent).padding(horizontal = 11.dp, vertical = 9.dp),
@@ -690,12 +691,12 @@ private fun TextReader(surah: MushafSurah, startVerse: Int, onVerseChange: (Int)
                     .fillMaxWidth()
                     .border(1.dp, gold.copy(alpha = 0.6f), RoundedCornerShape(16.dp))
                     .clip(RoundedCornerShape(16.dp))
-                    .bounceClick(role = Role.Button, onClickLabel = "Show benefits") { open = !open }
+                    .bounceClick(role = Role.Button, onClickLabel = t("Show benefits", "Voir les bienfaits")) { open = !open }
                     .padding(14.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "Read: ${surah.whenToRead}",
+                        t("Read: ${surah.whenToRead}", "À lire : ${surah.whenToRead}"),
                         style = DuaType.caption.copy(fontWeight = FontWeight.Bold),
                         color = gold,
                         modifier = Modifier.weight(1f),
@@ -803,7 +804,7 @@ private fun MushafPage(surah: MushafSurah, page: Int, clean: Boolean, onZoomChan
         } else {
             Image(
                 bitmap = bmp,
-                contentDescription = "${surah.nameEn}, page ${page + 1}",
+                contentDescription = t("${surah.nameEn}, page ${page + 1}", "${surah.nameEn}, page ${page + 1}"),
                 colorFilter = ColorFilter.tint(c.ink),
                 contentScale = ContentScale.Fit,
                 modifier = Modifier

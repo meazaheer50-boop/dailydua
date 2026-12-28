@@ -1,5 +1,6 @@
 package com.dailydua.tracker.platform
 
+import com.dailydua.tracker.data.t
 import android.app.KeyguardManager
 import android.app.Notification
 import android.app.NotificationChannel
@@ -94,7 +95,7 @@ class ZikrCounterService : Service() {
     override fun onCreate() {
         super.onCreate()
         getSystemService(NotificationManager::class.java).createNotificationChannel(
-            NotificationChannel(CHANNEL, "Zikr counter", NotificationManager.IMPORTANCE_LOW),
+            NotificationChannel(CHANNEL, t("Zikr counter", "Compteur de zikr"), NotificationManager.IMPORTANCE_LOW),
         )
         session = MediaSession(this, "zikr").apply {
             setPlaybackState(PlaybackState.Builder().setState(PlaybackState.STATE_PLAYING, 0L, 1f).build())
@@ -200,7 +201,7 @@ class ZikrCounterService : Service() {
         return NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(com.dailydua.tracker.R.drawable.ic_launcher_monochrome)
             .setContentTitle(title)
-            .setContentText(if (n >= total) "Done, all $total" else "$n of $total \u00b7 volume down counts with the screen off")
+            .setContentText(if (n >= total) t("Done, all $total", "Fini, les $total") else t("$n of $total \u00b7 volume down counts with the screen off", "$n sur $total \u00b7 volume bas compte écran éteint"))
             .setContentIntent(open)
             .setOngoing(true)
             .setSilent(true)

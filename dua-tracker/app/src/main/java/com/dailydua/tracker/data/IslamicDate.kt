@@ -14,6 +14,11 @@ object IslamicDate {
         "Rajab", "Sha\u2019ban", "Ramadan", "Shawwal", "Dhul Qa\u2019dah", "Dhul Hijjah",
     )
 
+    private val mois = listOf(
+        "Mouharram", "Safar", "Rabi\u2019 al-Awwal", "Rabi\u2019 al-Thani", "Joumada al-Oula", "Joumada al-Akhira",
+        "Rajab", "Chaabane", "Ramadan", "Chawwal", "Dhoul Qi\u2019da", "Dhoul Hijja",
+    )
+
     /** 1 Muharram 1448 in Mauritius, then the length of each month after it: 0 is 29 days, 1 is 30. */
     private val first = Day.of(2026, 6, 17).epoch
     private const val LENGTHS = "001101111010000101111100100010111101001001011101010101010101010110" +
@@ -32,6 +37,6 @@ object IslamicDate {
 
     fun text(day: Day, adjust: Int): String {
         val (y, m, d) = mauritius(day.epoch + adjust) ?: return "" // outside the years the calendar covers
-        return "$d ${months[m - 1]} $y"
+        return "$d ${(if (Lang.french) mois else months)[m - 1]} $y"
     }
 }

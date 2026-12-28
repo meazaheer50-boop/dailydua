@@ -1,5 +1,6 @@
 package com.dailydua.tracker.ui
 
+import com.dailydua.tracker.data.t
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -34,7 +35,7 @@ fun PosterDialog() {
                     .clip(RoundedCornerShape(24.dp)),
             )
             Spacer(Modifier.height(16.dp))
-            Pill("Close", filled = true, horizontalPadding = 36.dp) { Posters.seen(context) }
+            Pill(t("Close", "Fermer"), filled = true, horizontalPadding = 36.dp) { Posters.seen(context) }
         }
     }
 }

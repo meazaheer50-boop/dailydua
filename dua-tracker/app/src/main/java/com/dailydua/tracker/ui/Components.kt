@@ -1,5 +1,6 @@
 package com.dailydua.tracker.ui
 
+import com.dailydua.tracker.data.t
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.ui.draw.drawWithCache
@@ -589,7 +590,7 @@ fun DuaRow(dua: Dua, done: Boolean, favorite: Boolean = false, onFavorite: (() -
                     enter = fadeIn(tween(220)) + expandHorizontally(tween(220)),
                     exit = fadeOut(tween(160)) + shrinkHorizontally(tween(160)),
                 ) {
-                    Text("· Done", style = DuaType.caption.copy(fontWeight = FontWeight.SemiBold), color = c.brand)
+                    Text(t("· Done", "· Fait"), style = DuaType.caption.copy(fontWeight = FontWeight.SemiBold), color = c.brand)
                 }
             }
         }
@@ -783,12 +784,12 @@ fun FavoriteButton(favorite: Boolean, onClick: () -> Unit, size: androidx.compos
             .size(size)
             .testTag("favorite")
             .glassSurface(shape = CircleShape, variant = if (favorite) GlassVariant.GOLD else GlassVariant.FROST)
-            .bounceClick(pressedScale = 0.88f, role = Role.Button, onClickLabel = if (favorite) "Remove from favourites" else "Add to favourites", onClick = onClick),
+            .bounceClick(pressedScale = 0.88f, role = Role.Button, onClickLabel = if (favorite) t("Remove from favourites", "Retirer des favoris") else t("Add to favourites", "Ajouter aux favoris"), onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             if (favorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-            contentDescription = if (favorite) "Favourite" else "Not a favourite",
+            contentDescription = if (favorite) t("Favourite", "Favori") else t("Not a favourite", "Pas en favori"),
             tint = if (favorite) c.goldInk else c.ink,
             modifier = Modifier
                 .size(size * 0.5f)
@@ -825,9 +826,9 @@ fun TextSizeControl(size: Int, onChange: (Int) -> Unit) {
                 )
             }
         }
-        step("Smaller text", false, size > MIN_ARABIC, -2)
+        step(t("Smaller text", "Texte plus petit"), false, size > MIN_ARABIC, -2)
         Text("$size", style = DuaType.caption, color = c.inkMuted, modifier = Modifier.padding(horizontal = 6.dp))
-        step("Larger text", true, size < MAX_ARABIC, 2)
+        step(t("Larger text", "Texte plus grand"), true, size < MAX_ARABIC, 2)
     }
 }
 
@@ -840,10 +841,10 @@ fun ReminderButton(onClick: () -> Unit, size: androidx.compose.ui.unit.Dp = 44.d
             .size(size)
             .testTag("setReminder")
             .glassSurface(shape = CircleShape, variant = GlassVariant.FROST)
-            .bounceClick(pressedScale = 0.88f, role = Role.Button, onClickLabel = "Set a reminder", onClick = onClick),
+            .bounceClick(pressedScale = 0.88f, role = Role.Button, onClickLabel = t("Set a reminder", "Créer un rappel"), onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(AppIcons.Clock, contentDescription = "Set a reminder", tint = c.ink, modifier = Modifier.size(size * 0.5f))
+        Icon(AppIcons.Clock, contentDescription = t("Set a reminder", "Créer un rappel"), tint = c.ink, modifier = Modifier.size(size * 0.5f))
     }
 }
 
@@ -862,7 +863,7 @@ fun RepeatButton(modifier: Modifier = Modifier, alwaysLabel: Boolean = false) {
     val on = ps.rounds != 1
     val total = if (ps.rounds == 0) "\u221E" else "${ps.rounds}"
     val label = when {
-        !on -> "Repeat"
+        !on -> t("Repeat", "Répéter")
         ps.queueIds.isNotEmpty() -> "${ps.round} / $total"
         else -> if (ps.rounds == 0) "\u221E" else "${ps.rounds}\u00D7"
     }
@@ -872,12 +873,12 @@ fun RepeatButton(modifier: Modifier = Modifier, alwaysLabel: Boolean = false) {
                 .heightIn(min = 44.dp)
                 .testTag("repeat")
                 .glassSurface(shape = CircleShape, variant = if (on) GlassVariant.SOFT_EMERALD else GlassVariant.FROST)
-                .bounceClick(pressedScale = 0.92f, role = Role.Button, onClickLabel = "Choose how many times to repeat") { open = true }
+                .bounceClick(pressedScale = 0.92f, role = Role.Button, onClickLabel = t("Choose how many times to repeat", "Choisir combien de fois répéter")) { open = true }
                 .padding(horizontal = if (on || alwaysLabel) 14.dp else 13.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Icon(AppIcons.Repeat, contentDescription = "Repeat", tint = if (on) c.brand else c.ink, modifier = Modifier.size(18.dp))
+            Icon(AppIcons.Repeat, contentDescription = t("Repeat", "Répéter"), tint = if (on) c.brand else c.ink, modifier = Modifier.size(18.dp))
             if (on || alwaysLabel) Text(label, style = DuaType.caption.copy(fontWeight = FontWeight.Bold), color = if (on) c.brand else c.ink, maxLines = 1)
         }
         androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.background(c.surface200)) {
@@ -885,7 +886,7 @@ fun RepeatButton(modifier: Modifier = Modifier, alwaysLabel: Boolean = false) {
                 androidx.compose.material3.DropdownMenuItem(
                     text = {
                         Text(
-                            when (n) { 1 -> "No repeat"; 0 -> "Repeat forever"; else -> "Repeat $n times" },
+                            when (n) { 1 -> t("No repeat", "Ne pas répéter"); 0 -> t("Repeat forever", "Répéter sans fin"); else -> t("Repeat $n times", "Répéter $n fois") },
                             color = if (n == ps.rounds) c.brand else c.ink,
                             fontWeight = if (n == ps.rounds) FontWeight.Bold else FontWeight.Normal,
                         )
