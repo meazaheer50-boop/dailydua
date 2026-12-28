@@ -1,0 +1,67 @@
+--- before uninstall
+total 8
+-rwxrwx--- 1 u0_a119 media_rw 1246 2026-12-28 10:52 daily-dua-backup.json
+backup_started
+intro_seen
+tasbih_target
+arabic_size
+	favorites
+mulk
+pages_mode
+	page_mulk
+page_clean_mulk
+clean_pages
+reading_tone3
+verse_kahf
+playlist
+g*equnoot,khatm,waqiah,mulk,kahf,yasin,rahman,dhuha,ikhlas,nas,fatihah,baqarah-end,kafirun,falaq,names99
+	early_asr
+prayer_times
+daily_card
+hijri_adjust_mu
+theme
+DARK
+background_design
+dunes
+language
+Success
+Performing Streamed Install
+Success
+--- after reinstall
+cat: files/datastore/dua_prefs.preferences_pb: No such file or directory
+--------- beginning of main
+12-28 10:52:46.134  4071  4099 W AutoBackup: start: fresh=true
+12-28 10:52:46.139  4071  4099 W AutoBackup: start: access=false fileVisible=true
+12-28 10:52:46.158  4071  4099 W AutoBackup: start: a backup file is on the phone, waiting for access
+--- after access allowed
+intro_seen
+tasbih_target
+arabic_size
+	favorites
+mulk
+pages_mode
+	page_mulk
+page_clean_mulk
+clean_pages
+reading_tone3
+verse_kahf
+playlist
+g*equnoot,khatm,waqiah,mulk,kahf,yasin,rahman,dhuha,ikhlas,nas,fatihah,baqarah-end,kafirun,falaq,names99
+	early_asr
+prayer_times
+daily_card
+hijri_adjust_mu
+theme
+DARK
+background_design
+dunes
+language
+backup_started
+--------- beginning of main
+12-28 10:52:46.134  4071  4099 W AutoBackup: start: fresh=true
+12-28 10:52:46.139  4071  4099 W AutoBackup: start: access=false fileVisible=true
+12-28 10:52:46.158  4071  4099 W AutoBackup: start: a backup file is on the phone, waiting for access
+12-28 10:52:53.958  4156  4186 W AutoBackup: start: fresh=true
+12-28 10:52:53.960  4156  4186 W AutoBackup: start: access=true fileVisible=true
+12-28 10:52:54.066  4156  4186 W AutoBackup: start: restored from the backup file=true
+12-28 10:52:54.095  4156  4185 W AutoBackup: saved to file
